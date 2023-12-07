@@ -6,7 +6,48 @@
         <description>Recent content in Javascript on Markdown 파일 정리하기</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Wed, 08 Jan 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://expiator8.github.io/tags/javascript/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 22 Jul 2026 12:00:00 +0900</lastBuildDate><atom:link href="https://expiator8.github.io/tags/javascript/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>버튼을 눌렀는데 폼도 제출되는 이유</title>
+        <link>https://expiator8.github.io/p/dom-submit-and-propagation/</link>
+        <pubDate>Wed, 22 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/dom-submit-and-propagation/</guid>
+        <description>&lt;p&gt;설문 폼에 ‘도움말’ 버튼을 추가했더니 도움말과 함께 설문이 제출됐습니다. 버튼의 클릭이 부모 폼으로 전파된 탓이라고 생각해서 &lt;code&gt;stopPropagation()&lt;/code&gt;을 넣어도 여전히 제출됩니다. 한 번의 클릭에서 이벤트가 이동하는 일과 브라우저가 수행하는 동작이 각각 일어나기 때문입니다.&lt;/p&gt;
+&lt;h2 id="버튼의-역할부터-정합니다"&gt;버튼의 역할부터 정합니다&lt;/h2&gt;
+&lt;pre&gt;&lt;code class="language-html"&gt;&amp;lt;form id=&amp;quot;survey&amp;quot;&amp;gt;
+  &amp;lt;label&amp;gt;관심 주제 &amp;lt;input name=&amp;quot;topic&amp;quot; required&amp;gt;&amp;lt;/label&amp;gt;
+  &amp;lt;button type=&amp;quot;button&amp;quot; id=&amp;quot;help&amp;quot;&amp;gt;도움말&amp;lt;/button&amp;gt;
+  &amp;lt;button type=&amp;quot;submit&amp;quot;&amp;gt;응답 보내기&amp;lt;/button&amp;gt;
+&amp;lt;/form&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;일반적인 폼 안에서 &lt;code&gt;type&lt;/code&gt;을 생략한 버튼은 제출 버튼으로 동작할 수 있습니다. 도움말 버튼에 &lt;code&gt;type=&amp;quot;button&amp;quot;&lt;/code&gt;을 주면 클릭을 관찰하는 상위 요소도 그대로 쓸 수 있고 폼 제출은 일어나지 않습니다. 자바스크립트로 제출을 처리할 때는 제출 버튼의 &lt;code&gt;click&lt;/code&gt;보다 폼의 &lt;code&gt;submit&lt;/code&gt;을 받는 편이 정확합니다. 그러면 텍스트 입력 중 Enter 키로 제출하는 경로도 함께 처리합니다. &lt;a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"&gt;HTML 버튼 명세&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="두-메서드는-다른-질문에-답합니다"&gt;두 메서드는 다른 질문에 답합니다&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;원하는 동작&lt;/th&gt;
+&lt;th&gt;사용할 방법&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;제출 시 브라우저의 페이지 이동을 취소하고 현재 화면에 결과를 표시합니다.&lt;/td&gt;
+&lt;td&gt;폼의 &lt;code&gt;submit&lt;/code&gt; 리스너에서 &lt;code&gt;event.preventDefault()&lt;/code&gt;를 호출합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;자식 요소 클릭을 이미 처리했고 버블링 단계에서 부모의 클릭 리스너가 작동하면 안 됩니다.&lt;/td&gt;
+&lt;td&gt;자식 리스너에서 &lt;code&gt;event.stopPropagation()&lt;/code&gt;을 호출합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;부모가 어느 버튼에서 클릭이 시작됐는지 알고 싶습니다.&lt;/td&gt;
+&lt;td&gt;전파를 유지하고 부모 리스너에서 &lt;code&gt;event.target&lt;/code&gt;으로 최초 대상을 확인합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;code&gt;preventDefault()&lt;/code&gt;는 취소할 수 있는 이벤트에만 효과가 있고, &lt;code&gt;passive&lt;/code&gt; 리스너에서는 기본 동작을 막을 수 없습니다. &lt;code&gt;stopPropagation()&lt;/code&gt;은 같은 요소의 다른 리스너 실행까지 막지는 않습니다. 또 자식이 처리할 때에는 이미 부모의 캡처 단계 리스너가 실행됐을 수 있습니다. &lt;a href="https://dom.spec.whatwg.org/#interface-event"&gt;DOM 이벤트 명세&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;비동기 제출에서는 취소 시점도 중요합니다. 폼 리스너의 첫 부분에서 &lt;code&gt;event.preventDefault()&lt;/code&gt;를 호출한 뒤 서버 응답을 기다립니다. 첫 &lt;code&gt;await&lt;/code&gt;를 지나서 취소하려 하면 브라우저가 이미 기본 동작을 실행할 수 있습니다. 확인할 때는 도움말 클릭, 제출 버튼 클릭, 입력칸에서 Enter의 세 경로를 따로 시도합니다. 세 경로를 나누면 ‘버튼 종류가 잘못됐다’와 ‘폼 리스너가 기본 동작을 취소하지 않았다’를 바로 구분할 수 있습니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
         <title>Event loop</title>
         <link>https://expiator8.github.io/p/event-loop/</link>
         <pubDate>Wed, 08 Jan 2025 00:00:00 +0000</pubDate>

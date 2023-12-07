@@ -1,17 +1,56 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
-        <title>Git on juhyeong 정리 블로그</title>
-        <link>http://localhost:1313/tags/git/</link>
-        <description>Recent content in Git on juhyeong 정리 블로그</description>
+        <title>Git on Markdown 파일 정리하기</title>
+        <link>https://expiator8.github.io/tags/git/</link>
+        <description>Recent content in Git on Markdown 파일 정리하기</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Tue, 27 Aug 2024 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/git/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 26 Nov 2026 12:00:00 +0900</lastBuildDate><atom:link href="https://expiator8.github.io/tags/git/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>개발 중인 변경을 보존하면서 핫픽스 내기</title>
+        <link>https://expiator8.github.io/p/hotfix-in-a-worktree/</link>
+        <pubDate>Thu, 26 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/hotfix-in-a-worktree/</guid>
+        <description>&lt;p&gt;한창 코드를 고치는 중에 운영 버전의 날짜 표기가 잘못됐다는 연락이 왔습니다. 현재 폴더에는 아직 서로 분리하기 어려운 수정이 섞여 있습니다. 이럴 때는 배포된 태그를 출발점으로 별도 작업 폴더를 열면, 원래 폴더를 그대로 둔 채 오류가 발생한 버전을 재현할 수 있습니다.&lt;/p&gt;
+&lt;h2 id="운영-버전을-별도-폴더에-엽니다"&gt;운영 버전을 별도 폴더에 엽니다&lt;/h2&gt;
+&lt;p&gt;운영 버전이 실제로 &lt;code&gt;v2.4.1&lt;/code&gt;인지 배포 기록에서 먼저 확인합니다. 아래 명령은 로컬에 그 태그가 이미 있다는 가정입니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-bash"&gt;git worktree add -b fix/date-format ../date-format-fix v2.4.1
+git -C ../date-format-fix status --short --branch
+git worktree list
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;두 폴더는 커밋과 일반 브랜치 참조를 공유합니다. 작업 파일, 인덱스, 현재 체크아웃한 브랜치는 따로 관리합니다. 새 폴더에는 원래 폴더의 추적되지 않은 설정이나 설치된 패키지가 자동 복사되지 않습니다. Python은 프로젝트에서 정한 인터프리터로 가상환경을 만들고 잠금 파일에 따라 복원합니다. Node 프로젝트에서는 &lt;code&gt;.nvmrc&lt;/code&gt;가 있다면 &lt;code&gt;nvm use&lt;/code&gt;로 버전을 맞춘 뒤 잠금 파일에 맞게 설치합니다. 개발 폴더의 의존성을 그대로 가리키면 애초에 재현하려던 환경이 달라질 수 있습니다. &lt;a href="https://git-scm.com/docs/git-worktree"&gt;Git worktree&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="수정이-끝나는-조건을-정합니다"&gt;수정이 끝나는 조건을 정합니다&lt;/h2&gt;
+&lt;p&gt;재현 입력을 작게 하나 고릅니다. 예를 들어 화면에 ‘2026-01-09’로 보여야 하는 날짜가 한 자리 월과 일에서도 제대로 나오는지 확인합니다. 팀원이나 코딩 에이전트에게 위임할 때도 기준 태그, 이 입력, 기대 출력, 실행할 검사를 함께 넘깁니다. 작업을 이어받을 때는 대화 기록과 별도로 실제 브랜치와 변경 파일을 확인합니다.&lt;/p&gt;
+&lt;p&gt;커밋은 검토자가 변경을 되짚을 수 있을 만큼 좁게 만듭니다. 이 예에서는 &lt;code&gt;fix(calendar): 한 자리 월과 일의 날짜 표기 수정&lt;/code&gt; 정도면 수정 이유를 찾을 수 있습니다. &lt;code&gt;git diff --cached&lt;/code&gt;로 담긴 변경을 확인하고, 저장소가 사용하는 릴리스 절차를 거쳐 배포합니다.&lt;/p&gt;
+&lt;h2 id="다음-릴리스에서도-같은-입력을-확인합니다"&gt;다음 릴리스에서도 같은 입력을 확인합니다&lt;/h2&gt;
+&lt;p&gt;현재 운영 브랜치와 다음 릴리스 브랜치가 갈라져 있다면 수정이 양쪽에 들어갔는지 확인합니다. 머지로 이력을 공유할 수 있으면 수정 커밋이 다음 릴리스의 조상인지 확인할 수 있습니다. 체리픽한 커밋에는 새 해시가 생기므로 이 경우에는 해당 브랜치에서 변경 내용과 재현 입력의 결과를 확인합니다.&lt;/p&gt;
+&lt;p&gt;공유 브랜치에 반영한 수정을 취소할 때 &lt;code&gt;git revert &amp;lt;커밋&amp;gt;&lt;/code&gt;은 반대 변경을 새 커밋으로 남깁니다. 긴급 수정이 취소되어야 할 브랜치도 각각 확인합니다. 마지막으로 새 폴더의 수정이 모두 커밋되고 필요한 브랜치에 반영됐는지 확인한 뒤 &lt;code&gt;git worktree remove ../date-format-fix&lt;/code&gt;로 작업 폴더를 정리합니다. &lt;a href="https://git-scm.com/docs/git-revert"&gt;Git revert&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>.gitignore에 적은 파일이 계속 변경 목록에 뜨는 이유</title>
+        <link>https://expiator8.github.io/p/git-index-and-working-tree/</link>
+        <pubDate>Thu, 19 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/git-index-and-working-tree/</guid>
+        <description>&lt;p&gt;실행할 때마다 달라지는 &lt;code&gt;local-report.json&lt;/code&gt;을 &lt;code&gt;.gitignore&lt;/code&gt;에 적었습니다. 그런데 다음 날에도 VS Code가 수정된 파일로 표시합니다. 이때 가장 먼저 확인할 정보는 이 파일이 이미 Git의 인덱스에 들어 있는지입니다.&lt;/p&gt;
+&lt;h2 id="두-비교의-기준점"&gt;두 비교의 기준점&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;git status --short&lt;/code&gt;의 두 칸은 순서대로 인덱스와 마지막 커밋의 차이, 작업 폴더와 인덱스의 차이를 보여 줍니다. &lt;code&gt; M&lt;/code&gt;이면 파일을 고친 뒤 아직 그 변경을 스테이징하지 않은 상태입니다. &lt;code&gt;MM&lt;/code&gt;도 가능합니다. 일부 수정을 스테이징한 뒤 같은 파일을 더 수정하면 두 비교 모두 차이가 생깁니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-sh"&gt;git ls-files -- local-report.json
+git diff -- local-report.json
+git diff --cached -- local-report.json
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;첫 명령에 파일명이 나오면 Git이 추적하는 파일입니다. 아래 두 명령을 나란히 보면 커밋할 변경과 아직 폴더에만 있는 변경을 구별할 수 있습니다. 편집기에서 추가·수정·삭제 표시의 색을 바꿔도 이 상태는 그대로입니다. &lt;a href="https://git-scm.com/docs/git-status"&gt;Git status&lt;/a&gt; · &lt;a href="https://code.visualstudio.com/docs/sourcecontrol/overview"&gt;VS Code 소스 제어&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="다음-커밋부터-추적을-끝내는-경우"&gt;다음 커밋부터 추적을 끝내는 경우&lt;/h2&gt;
+&lt;p&gt;팀이 생성 파일을 공유하지 않기로 했다면 &lt;code&gt;.gitignore&lt;/code&gt;에 규칙을 적고 &lt;code&gt;git rm --cached -- local-report.json&lt;/code&gt;으로 해당 경로만 인덱스에서 제거합니다. 현재 폴더의 파일은 남지만, 다음 커밋에는 추적 중이던 파일을 삭제하는 변경이 들어갑니다. 이 커밋을 받는 다른 작업 폴더에는 저장소 버전의 파일 삭제가 반영되므로, 각자 보관해야 하는 파일이라면 적용 전에 사본을 준비합니다. &lt;a href="https://git-scm.com/docs/gitignore"&gt;Git ignore&lt;/a&gt; · &lt;a href="https://git-scm.com/docs/git-rm"&gt;Git rm&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;아직 추적되지 않은 파일이 어떤 규칙에 해당하는지만 알고 싶다면 &lt;code&gt;git check-ignore -v -- local-report.json&lt;/code&gt;을 씁니다. 출력에는 규칙을 적은 파일과 줄이 함께 나옵니다. 팀 전체에 필요한 규칙은 저장소의 &lt;code&gt;.gitignore&lt;/code&gt;, 나만 쓰는 도구의 생성 파일은 로컬의 &lt;code&gt;.git/info/exclude&lt;/code&gt;에 두면 됩니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
         <title>git pull 에러 - error: Your local changes to the following files would be overwritten by merge</title>
-        <link>http://localhost:1313/p/git-pull-%EC%97%90%EB%9F%AC-error-your-local-changes-to-the-following-files-would-be-overwritten-by-merge/</link>
+        <link>https://expiator8.github.io/p/git-pull-%EC%97%90%EB%9F%AC-error-your-local-changes-to-the-following-files-would-be-overwritten-by-merge/</link>
         <pubDate>Tue, 27 Aug 2024 00:00:00 +0000</pubDate>
         
-        <guid>http://localhost:1313/p/git-pull-%EC%97%90%EB%9F%AC-error-your-local-changes-to-the-following-files-would-be-overwritten-by-merge/</guid>
+        <guid>https://expiator8.github.io/p/git-pull-%EC%97%90%EB%9F%AC-error-your-local-changes-to-the-following-files-would-be-overwritten-by-merge/</guid>
         <description>&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -29,10 +68,10 @@
         </item>
         <item>
         <title>git push 에러 - error: src refspec master does not match any. error: failed to push some refs to &#39;ssh://xxxxx.com/project.git&#39;</title>
-        <link>http://localhost:1313/p/git-push-%EC%97%90%EB%9F%AC-error-src-refspec-master-does-not-match-any.-error-failed-to-push-some-refs-to-ssh/xxxxx.com/project.git/</link>
+        <link>https://expiator8.github.io/p/git-push-%EC%97%90%EB%9F%AC-error-src-refspec-master-does-not-match-any.-error-failed-to-push-some-refs-to-ssh/xxxxx.com/project.git/</link>
         <pubDate>Tue, 27 Aug 2024 00:00:00 +0000</pubDate>
         
-        <guid>http://localhost:1313/p/git-push-%EC%97%90%EB%9F%AC-error-src-refspec-master-does-not-match-any.-error-failed-to-push-some-refs-to-ssh/xxxxx.com/project.git/</guid>
+        <guid>https://expiator8.github.io/p/git-push-%EC%97%90%EB%9F%AC-error-src-refspec-master-does-not-match-any.-error-failed-to-push-some-refs-to-ssh/xxxxx.com/project.git/</guid>
         <description>&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -46,10 +85,10 @@
         </item>
         <item>
         <title>Git 명령어 간단 정리</title>
-        <link>http://localhost:1313/p/git-%EB%AA%85%EB%A0%B9%EC%96%B4-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC/</link>
+        <link>https://expiator8.github.io/p/git-%EB%AA%85%EB%A0%B9%EC%96%B4-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC/</link>
         <pubDate>Tue, 27 Aug 2024 00:00:00 +0000</pubDate>
         
-        <guid>http://localhost:1313/p/git-%EB%AA%85%EB%A0%B9%EC%96%B4-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC/</guid>
+        <guid>https://expiator8.github.io/p/git-%EB%AA%85%EB%A0%B9%EC%96%B4-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC/</guid>
         <description>&lt;h2 id=&#34;git-명령어-간단-정리&#34;&gt;Git 명령어 간단 정리
 &lt;/h2&gt;&lt;h3 id=&#34;git-저장소로-초기화&#34;&gt;Git 저장소로 초기화
 &lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;

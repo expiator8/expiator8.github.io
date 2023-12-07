@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="AI가 만든 변경과 사람이 만든 변경 모두에 적용할 수 있는 리뷰 질문을 재현성, 책임, 이력으로 정리합니다.">
+<title>코드 리뷰에서 어떤 증거를 요구할까</title>
+
+<link rel='canonical' href='https://expiator8.github.io/p/software-review-and-evidence/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="코드 리뷰에서 어떤 증거를 요구할까">
+<meta property='og:description' content="AI가 만든 변경과 사람이 만든 변경 모두에 적용할 수 있는 리뷰 질문을 재현성, 책임, 이력으로 정리합니다.">
+<meta property='og:url' content='https://expiator8.github.io/p/software-review-and-evidence/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-12-04T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-04T12:00:00+09:00'/>
+<meta name="twitter:title" content="코드 리뷰에서 어떤 증거를 요구할까">
+<meta name="twitter:description" content="AI가 만든 변경과 사람이 만든 변경 모두에 적용할 수 있는 리뷰 질문을 재현성, 책임, 이력으로 정리합니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#%ED%86%B5%EA%B3%BC%ED%95%9C-%ED%85%8C%EC%8A%A4%ED%8A%B8%EA%B0%80-%EB%86%93%EC%B9%9C-%EC%9E%85%EB%A0%A5">통과한 테스트가 놓친 입력</a></li>
+<li><a href="#%EC%9D%BD%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EC%BD%94%EB%93%9C%EC%99%80-%EB%A6%AC%EB%B7%B0-%EC%B1%85%EC%9E%84">읽기 좋은 코드와 리뷰 책임</a></li>
+<li><a href="#%EC%98%A4%EB%9E%98-%EA%B1%B8%EB%A6%AC%EB%8A%94-%EC%9D%BC%EC%9D%B4-%EB%AC%B4%EC%97%87%EC%9D%B8%EC%A7%80-%EB%A8%BC%EC%A0%80-%EB%B4%85%EB%8B%88%EB%8B%A4">오래 걸리는 일이 무엇인지 먼저 봅니다</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+
+    <header class="article-category"><a href="/categories/software/">Software</a></header>
+
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/software-review-and-evidence/">코드 리뷰에서 어떤 증거를 요구할까</a>
+        </h2>
+
+
+        <h3 class="article-subtitle">
+            AI가 만든 변경과 사람이 만든 변경 모두에 적용할 수 있는 리뷰 질문을 재현성, 책임, 이력으로 정리합니다.
+        </h3>
+
+    </div>
+
+
+
+
+
+    <footer class="article-time">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-12-04T12:00:00+09:00">Dec 04, 2026</time>
+            </div>
+
+
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span class="article-time--reading">읽는 시간 3분</span>
+            </div>
+
+    </footer>
+
+
+
+</div>
+
+</header>
+
+    <section class="article-content">
+<p>메시지를 처리하는 함수를 고쳤더니 표본 하나에서 처리량이 크게 늘었습니다. 그 표본에는 중복 메시지도, 처리 중 연결이 끊기는 경우도 없습니다. ‘빠르게 끝났다’에서 ‘안전하게 합칠 수 있다’로 넘어가려면 변경이 보존해야 하는 동작을 먼저 표현해야 합니다.</p>
+<h2 id="통과한-테스트가-놓친-입력">통과한 테스트가 놓친 입력</h2>
+<p>처리량과 함께 보낸 개수, 받은 개수, 중복과 누락을 셉니다. 또 작은 정적 데이터로 확인한 결과는 실제 업데이트가 겹치는 경우와 구분합니다. 같은 구현도 어떤 입력 집합과 기대값을 주느냐에 따라 전혀 다른 성적표를 받습니다.</p>
+<ul>
+<li>서로 다른 검사에서 속도 향상과 메시지 유실이 각각 발견된 사례를 들어 어느 성질을 측정했는지 되묻습니다. <a href="https://levelup.gitconnected.com/i-barely-read-my-ais-code-anymore-here-s-what-i-check-instead-d0ca8e4573af">빠르지만 메시지를 잃은 재작성 · 공개 미리보기</a></li>
+<li>정해진 입력의 호환성 검사와 새 입력을 만들어 보는 검사가 서로 다른 결함을 찾는다는 사례입니다. <a href="https://canartuc.medium.com/40-years-built-this-database-ai-copied-it-46-000-tests-passed-one-query-broke-it-7c8e308f5d84">데이터베이스 호환성 테스트의 빈틈 · 공개 미리보기</a></li>
+<li>주말 동안 만든 서비스가 정식 공개 때 데이터베이스 문제를 겪은 경험을 소개합니다. 데모에서 쓰지 않은 동시 요청을 직접 모델링해 볼 계기가 됩니다. <a href="https://levelup.gitconnected.com/the-vibe-coding-trap-why-ai-generated-mvps-are-quietly-bankrupting-early-stage-startups-f6d06065348e">빠르게 만든 MVP의 데이터 처리 · 공개 미리보기</a></li>
+<li>작동하는 시제품을 만드는 일에서 운영 가능한 소프트웨어를 전달하는 일로 넘어가는 기준으로 검증을 제시합니다. <a href="https://medium.com/data-science-collective/googles-new-sdlc-guide-draws-a-hard-line-between-vibe-coding-and-agentic-engineering-29ee5514c48c">개발 수명 주기에 검증을 넣는 방법 · 공개 미리보기</a></li>
+<li>코드를 만드는 속도가 사람이 읽는 속도보다 빠를 때 리뷰를 어떻게 설계할지 묻는 의견 글입니다. <a href="https://medium.com/@lordmoma/stop-reading-the-code-94ec2d9c7bfa">생성 속도와 검토 속도의 차이 · 공개 미리보기</a></li>
+<li>언어 수준의 타입이나 계약을 검사하는 컴파일러와 코드를 생성하는 도구가 맡는 일을 비교합니다. <a href="https://aiadvances.org/this-changes-everything-you-thought-about-ai-coding-03f9f295eef3">컴파일러가 확인할 수 있는 성질 · 공개 미리보기</a></li>
+<li>대규모 오픈소스의 유지보수 경험을 다룬 칼럼입니다. 변경을 읽는 사람과 해당 하위 시스템을 책임질 사람의 역할을 생각해 볼 수 있습니다. <a href="https://levelup.gitconnected.com/linus-torvalds-said-the-quiet-part-out-loud-about-ai-and-code-quality-934b2d4be398">유지보수자가 코드 품질을 판단하는 맥락 · 공개 미리보기</a></li>
+</ul>
+<h2 id="읽기-좋은-코드와-리뷰-책임">읽기 좋은 코드와 리뷰 책임</h2>
+<p>리뷰 의견을 남길 때는 다음 개발자가 어느 입력이나 상태를 잘못 이해할지 적어 봅니다. 승인자 수를 늘리는 것만으로는 어떤 사람이 데이터 손실 가능성을 검토했는지 알 수 없습니다.</p>
+<ul>
+<li>표면적으로 깔끔해진 변경이 실제 코드의 이해에도 도움이 되는지 묻습니다. <a href="https://medium.com/codeelevation/7-clean-code-truths-that-look-wrong-until-you-gain-experience-c0b3734c6ded">클린 코드 원칙이 맞지 않는 순간 · 공개 미리보기</a></li>
+<li>시간이 지난 뒤 읽어도 대상을 알아볼 수 있게 변수와 함수의 축약 이름을 역할 이름으로 바꾸는 예를 보여줍니다. <a href="https://medium.com/skillstuff/10-clean-code-rules-i-never-break-d71351868a6e">클린 코드의 가독성 원칙 · 공개 미리보기</a></li>
+<li>두 리뷰어가 상대방이 살폈으리라 믿었던 사례를 통해 확인할 범위를 드러내는 방식을 생각하게 합니다. <a href="https://medium.com/javarevisited/10-popular-code-review-practices-that-are-actually-toxic-fc5ad8f0f8c6">승인자가 둘인데 버그가 통과한 이유 · 공개 미리보기</a></li>
+<li>타입으로 이미 알 수 있는 내용보다 현재 단계에서 이 목록이 왜 필요한지를 이름으로 표현하는 사례입니다. <a href="https://medium.com/javarevisited/10-proven-clean-code-truths-i-know-that-are-best-as-a-senior-developer-14e753309f15">변수 이름에 남겨야 할 정보 · 공개 미리보기</a></li>
+<li>시니어가 어떤 변경을 요청했는지와 그 배경을 따라가며, 문법상 올바른 코드가 운영에서 보이는 행동을 살펴봅니다. <a href="https://medium.com/futura-creative/5-coding-patterns-i-quietly-stole-from-senior-developers-757c9586c17d">리뷰 코멘트에서 배운 구현 패턴 · 공개 미리보기</a></li>
+<li>PR에 변경을 담는 방식, 과거 변경을 추적하는 방법, 기본 브랜치 보호를 한 흐름으로 연결합니다. <a href="https://medium.com/@rupalsinghal/i-used-git-wrong-for-years-634cb758ac9e">Git 이력을 나중의 조사에 쓰기</a></li>
+</ul>
+<h2 id="오래-걸리는-일이-무엇인지-먼저-봅니다">오래 걸리는 일이 무엇인지 먼저 봅니다</h2>
+<p>요청이 들어온 날부터 배포까지의 시간을 코드 작성, 의사결정 대기, 리뷰, 검증으로 나눠 기록합니다. 그래야 작성 시간을 줄였을 때 전체 전달 시간이 어느 정도 달라졌는지 알 수 있습니다.</p>
+<ul>
+<li>동작하는 앱을 만드는 시간이 짧아졌을 때 엔지니어의 역할이 어떻게 바뀌는지를 실무자의 관점에서 묻습니다. <a href="https://levelup.gitconnected.com/the-collapse-of-software-engineer-9796a96b8022">소프트웨어 엔지니어의 역할에 관한 전망 · 공개 미리보기</a></li>
+<li>작성자가 자신의 리뷰 대기열을 예로 들어 코드 작성 외의 판단과 조정에 쓰는 시간을 설명합니다. <a href="https://medium.com/@patrickkoss/ai-cant-do-95-of-my-job-and-i-m-a-software-engineer-1c4976d6055b">엔지니어의 하루에서 코드가 차지하는 부분 · 공개 미리보기</a></li>
+<li>바쁘게 일하는 팀에서 성과가 늦어질 때 개인에게 속도를 요구하기 전에 작업 여건을 살피는 경험담입니다. <a href="https://medium.com/@jekaterina.jegoscenko/your-developers-arent-slow-your-organization-is-7a4b225af271">개발 속도와 조직 내 대기</a></li>
+<li>인프라 담당자가 기술 설명을 남긴 사례로 문서, 개인 경험, 조직이 보유한 운영 지식 사이의 차이를 묻습니다. <a href="https://levelup.gitconnected.com/atlassian-laid-him-off-after-8-years-he-responded-by-giving-away-everything-he-knew-46ff04017019">운영 지식은 어디에 남는가 · 공개 미리보기</a></li>
+<li>제품 정의, 테스트, 배포에 참여하는 사람이 다른 도구로 정보를 옮기는 과정에서 맥락이 흩어지는 문제를 다룹니다. <a href="https://medium.com/@balajibal/the-death-of-agile-jira-and-confluence-re-architecting-software-delivery-370044e5976a">티켓과 실행 맥락을 연결하기</a></li>
+</ul>
+</section>
+
+
+    <footer class="article-footer">
+
+    <section class="article-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/">개발 노트</a></section>
+
+
+
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+
+</article>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://utteranc.es/client.js"
+        repo="expiator8/expiator8.github.io"
+        issue-term="url"
+
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

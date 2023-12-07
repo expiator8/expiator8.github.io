@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="추적할 사실을 정하고 조회 비용과 접근 권한을 확인하는 순서로 데이터 설계 글을 읽습니다.">
+<title>테이블 관계에서 실행 계획까지, 데이터 설계 읽기</title>
+
+<link rel='canonical' href='https://expiator8.github.io/p/relational-design-reading-notes/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="테이블 관계에서 실행 계획까지, 데이터 설계 읽기">
+<meta property='og:description' content="추적할 사실을 정하고 조회 비용과 접근 권한을 확인하는 순서로 데이터 설계 글을 읽습니다.">
+<meta property='og:url' content='https://expiator8.github.io/p/relational-design-reading-notes/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-12-04T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-04T12:00:00+09:00'/>
+<meta name="twitter:title" content="테이블 관계에서 실행 계획까지, 데이터 설계 읽기">
+<meta name="twitter:description" content="추적할 사실을 정하고 조회 비용과 접근 권한을 확인하는 순서로 데이터 설계 글을 읽습니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#%EC%82%AC%EC%8B%A4-%ED%95%98%EB%82%98%EA%B0%80-%EB%AA%87-%ED%96%89%EC%97%90-%EC%A0%80%EC%9E%A5%EB%90%A0%EA%B9%8C">사실 하나가 몇 행에 저장될까</a></li>
+<li><a href="#%ED%95%9C-%EC%9A%94%EC%B2%AD%EC%97%90-%ED%95%84%EC%9A%94%ED%95%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%99%80-%EA%B6%8C%ED%95%9C">한 요청에 필요한 데이터와 권한</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+
+    <header class="article-category"><a href="/categories/software/">Software</a></header>
+
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/relational-design-reading-notes/">테이블 관계에서 실행 계획까지, 데이터 설계 읽기</a>
+        </h2>
+
+
+        <h3 class="article-subtitle">
+            추적할 사실을 정하고 조회 비용과 접근 권한을 확인하는 순서로 데이터 설계 글을 읽습니다.
+        </h3>
+
+    </div>
+
+
+
+
+
+    <footer class="article-time">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-12-04T12:00:00+09:00">Dec 04, 2026</time>
+            </div>
+
+
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span class="article-time--reading">읽는 시간 3분</span>
+            </div>
+
+    </footer>
+
+
+
+</div>
+
+</header>
+
+    <section class="article-content">
+<p>도서관에서 대출일과 반납일을 기록한다면 ‘책’이라는 이름만으로는 행의 의미가 정해지지 않습니다. 같은 판본이 두 권 있을 때 어떤 실물을 빌렸는지, 과거 대출 기록까지 남겨야 하는지를 정해야 합니다. 스키마 다이어그램을 그리기 전에 이처럼 나중에 답해야 할 질문을 먼저 적어 봅니다.</p>
+<h2 id="사실-하나가-몇-행에-저장될까">사실 하나가 몇 행에 저장될까</h2>
+<p>한 번의 대출은 하나의 실물과 한 명의 대출자를 참조합니다. 한 이용자가 여러 권을 빌리더라도 실물 식별자를 쉼표로 이어 붙이기보다 대출을 행으로 표현하면 각각의 관계에 외래 키와 제약을 적용할 수 있습니다.</p>
+<ul>
+<li>주문과 주문 항목을 예로 들어 한 열에 여러 식별자를 넣을 때 잃는 참조 무결성을 설명합니다. <a href="https://medium.com/beyond-localhost/sql-database-schema-design-one-to-one-one-to-many-many-to-many-and-foreign-keys-d207960028ec">관계 수와 외래 키 위치 · 공개 미리보기</a></li>
+<li>여러 운영 스키마를 리뷰한 저자는 키와 정규화 규칙을 갖춘 설계라도 실제 조회와 변경이 시작된 뒤 문제가 드러날 수 있다고 설명합니다. <a href="https://medium.com/javarevisited/how-i-design-database-schemas-as-a-senior-developer-for-better-results-ae5cf17e575d">정규형을 갖춘 스키마도 실패하는 이유 · 공개 미리보기</a></li>
+<li>중복을 줄이는 설계로 시작한 뒤 실제 측정에서 느린 연산이 확인됐을 때 특정 조회를 위해 중복을 도입하는 접근입니다. <a href="https://medium.com/production-ready/how-i-design-database-schemas-that-scale-normalisation-denormalisation-and-when-to-break-the-26f2a187a678">정규화와 비정규화의 시점 · 공개 미리보기</a></li>
+<li>레이크하우스, 단계별 정제, 이벤트 흐름은 서로 다른 문제에 적용될 수 있습니다. 도구 이름보다 소유권과 흐름을 먼저 놓고 비교합니다. <a href="https://medium.com/data-science-collective/the-12-data-architecture-patterns-every-data-engineer-should-master-in-2026-3598315879c0">데이터 아키텍처 패턴이 답하는 질문 · 공개 미리보기</a></li>
+</ul>
+<h2 id="한-요청에-필요한-데이터와-권한">한 요청에 필요한 데이터와 권한</h2>
+<p>목록 화면이 읽을 열과 행을 정하고, 해당 사용자가 볼 수 있는 행인지도 같은 경로에서 확인합니다. 집계 SQL은 중간 결과에 사건의 이름을 붙여 두면 어떤 조건 때문에 건수가 달라졌는지 좁히기 쉽습니다.</p>
+<ul>
+<li>여러 하위 쿼리와 시행 시점을 알기 어려운 필터 때문에 지표의 오류를 찾기 힘들었던 사례입니다. <a href="https://medium.com/codetodeploy/the-sql-habit-that-quietly-made-me-a-better-developer-5e6213d043ca">중간 결과에 이름을 붙이는 SQL · 공개 미리보기</a></li>
+<li>필드가 많은 테이블에서 화면이 요구하는 몇 개의 값만 반환하는 예로 데이터베이스의 불필요한 일을 찾습니다. <a href="https://cachecowboy.medium.com/sql-tricks-every-backend-engineer-should-know-ad733c100488">SQL이 읽고 반환하는 열 줄이기 · 공개 미리보기</a></li>
+<li>요청을 클라이언트에서 저장소까지 따라가며 각 계층이 막으려는 고장을 중심으로 설계 개념을 설명합니다. <a href="https://medium.com/womenintechnology/28-core-system-design-concepts-explained-through-the-failures-they-prevent-35af0377520f">요청 하나가 지나는 시스템 구성 · 공개 미리보기</a></li>
+<li>인덱스를 선택하는 비용, 트랜잭션과 MVCC, 백업과 특정 시점 복구를 데이터베이스의 서로 다른 책임으로 나눕니다. <a href="https://medium.com/@abineshsiva1998/system-design-zero-to-architect-part-7-databases-data-models-schema-design-indexes-query-18984dc275ed">실행 계획, 동시성, 복구를 함께 읽기</a></li>
+<li>외부 로그인 뒤 누구인지 확인하는 일과 어떤 작업을 허용할지 결정하는 일이 어떻게 다른지 설명합니다. <a href="https://medium.com/@TusharKanjariya/authentication-concepts-every-developer-gets-wrong-c09ace851e8b">인증과 인가에서 답하는 질문 · 공개 미리보기</a></li>
+<li>인증된 요청이라도 그 사용자가 요청한 계정이나 리소스를 읽을 수 있는지 별도 판정이 필요하다는 사례를 다룹니다. <a href="https://medium.com/codetodeploy/i-asked-100-senior-engineers-one-api-security-question-most-got-it-wrong-38bf1c3a1184">API에서 객체별 권한을 확인하는 이유 · 공개 미리보기</a></li>
+<li>중간 실패와 사용자 간 데이터 분리가 있는 작은 과제를 고르면 저장 모델과 오류 처리의 선택 이유를 연습할 수 있습니다. <a href="https://medium.com/me-n-stack-development/stop-following-tutorials-build-these-5-backend-projects-instead-4e69a1718cbf">백엔드 연습 문제에 실패 조건 넣기 · 공개 미리보기</a></li>
+</ul>
+</section>
+
+
+    <footer class="article-footer">
+
+    <section class="article-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/">개발 노트</a></section>
+
+
+
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+
+</article>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://utteranc.es/client.js"
+        repo="expiator8/expiator8.github.io"
+        issue-term="url"
+
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

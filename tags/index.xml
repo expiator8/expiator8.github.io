@@ -6,20 +6,130 @@
         <description>Recent content in Tags on Markdown 파일 정리하기</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Thu, 06 Feb 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://expiator8.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0900</lastBuildDate><atom:link href="https://expiator8.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>개발 노트</title>
+        <link>https://expiator8.github.io/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/</link>
+        <pubDate>Fri, 04 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>AWS</title>
+        <link>https://expiator8.github.io/tags/aws/</link>
+        <pubDate>Thu, 03 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/aws/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>DDD</title>
+        <link>https://expiator8.github.io/tags/ddd/</link>
+        <pubDate>Thu, 03 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/ddd/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Celery</title>
+        <link>https://expiator8.github.io/tags/celery/</link>
+        <pubDate>Fri, 27 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/celery/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>서버 운영</title>
+        <link>https://expiator8.github.io/tags/%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81/</link>
+        <pubDate>Fri, 27 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Git</title>
+        <link>https://expiator8.github.io/tags/git/</link>
+        <pubDate>Thu, 26 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/git/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Django</title>
+        <link>https://expiator8.github.io/tags/django/</link>
+        <pubDate>Thu, 19 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/django/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>Docker</title>
         <link>https://expiator8.github.io/tags/docker/</link>
-        <pubDate>Thu, 06 Feb 2025 00:00:00 +0000</pubDate>
-        
+        <pubDate>Thu, 19 Nov 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/tags/docker/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Python</title>
+        <link>https://expiator8.github.io/tags/python/</link>
+        <pubDate>Thu, 19 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/python/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>PostgreSQL</title>
+        <link>https://expiator8.github.io/tags/postgresql/</link>
+        <pubDate>Wed, 19 Aug 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/postgresql/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>데이터베이스</title>
+        <link>https://expiator8.github.io/tags/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4/</link>
+        <pubDate>Wed, 19 Aug 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>FastAPI</title>
+        <link>https://expiator8.github.io/tags/fastapi/</link>
+        <pubDate>Mon, 27 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/fastapi/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>DOM</title>
+        <link>https://expiator8.github.io/tags/dom/</link>
+        <pubDate>Wed, 22 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/dom/</guid>
         <description></description>
         </item>
         <item>
         <title>Javascript</title>
         <link>https://expiator8.github.io/tags/javascript/</link>
-        <pubDate>Wed, 08 Jan 2025 00:00:00 +0000</pubDate>
-        
+        <pubDate>Wed, 22 Jul 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/tags/javascript/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>JWT</title>
+        <link>https://expiator8.github.io/tags/jwt/</link>
+        <pubDate>Fri, 19 Jun 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/jwt/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>인증</title>
+        <link>https://expiator8.github.io/tags/%EC%9D%B8%EC%A6%9D/</link>
+        <pubDate>Fri, 19 Jun 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/%EC%9D%B8%EC%A6%9D/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>ORM</title>
+        <link>https://expiator8.github.io/tags/orm/</link>
+        <pubDate>Mon, 01 Jun 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/orm/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>SQLAlchemy</title>
+        <link>https://expiator8.github.io/tags/sqlalchemy/</link>
+        <pubDate>Mon, 01 Jun 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/tags/sqlalchemy/</guid>
         <description></description>
         </item>
         <item>
@@ -28,14 +138,6 @@
         <pubDate>Wed, 08 Jan 2025 00:00:00 +0000</pubDate>
         
         <guid>https://expiator8.github.io/tags/nodejs/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Python</title>
-        <link>https://expiator8.github.io/tags/python/</link>
-        <pubDate>Wed, 08 Jan 2025 00:00:00 +0000</pubDate>
-        
-        <guid>https://expiator8.github.io/tags/python/</guid>
         <description></description>
         </item>
         <item>
@@ -92,22 +194,6 @@
         <pubDate>Wed, 11 Dec 2024 00:00:00 +0000</pubDate>
         
         <guid>https://expiator8.github.io/tags/thread/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Celery</title>
-        <link>https://expiator8.github.io/tags/celery/</link>
-        <pubDate>Fri, 15 Nov 2024 00:00:00 +0000</pubDate>
-        
-        <guid>https://expiator8.github.io/tags/celery/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>FastAPI</title>
-        <link>https://expiator8.github.io/tags/fastapi/</link>
-        <pubDate>Fri, 15 Nov 2024 00:00:00 +0000</pubDate>
-        
-        <guid>https://expiator8.github.io/tags/fastapi/</guid>
         <description></description>
         </item>
         <item>
