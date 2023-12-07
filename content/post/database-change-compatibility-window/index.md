@@ -22,6 +22,8 @@ tags: [개발 노트]
 
 두 값을 쓴다는 약속만으로 이미 실행 중인 옛 배치가 사라지지는 않습니다. 배포 기록, 작업 실행 이력, 예전 클라이언트가 직접 쓰는 경로를 따로 확인해야 합니다. [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html)
 
+모든 서버를 새 버전으로 교체한 뒤에도 어긋날 수 있습니다. Developer Awam의 Laravel 사례에서는 모델의 저장 이벤트에 이중 쓰기를 넣었지만, Eloquent의 일괄 갱신은 개별 모델의 저장 이벤트를 호출하지 않습니다. 대여 정책을 운영자가 한 건 바꿀 때는 두 값이 맞는데 야간 일괄 갱신 뒤에만 3일·48시간이 남는다면 이 차이를 의심할 수 있습니다. 단건 편집과 일괄 갱신을 한 번씩 실행한 뒤 같은 행을 비교하면 어느 경로가 새 값을 쓰지 않았는지 드러납니다.
+
 ## 빈 행과 틀린 행을 한꺼번에 찾기
 
 다음은 PostgreSQL에서 호환 기간 동안 검사할 수 있는 읽기 전용 예시입니다. 기존 일수는 비어 있지 않고 시간 컬럼이 곱셈 결과를 담을 수 있다고 가정합니다.
@@ -44,6 +46,6 @@ LIMIT 100;
 
 ## 함께 읽은 글
 
-- **이중 표현과 백필**  [Laravel의 확장·수축 마이그레이션 · 미리보기](https://medium.com/codex/zero-downtime-database-migration-in-laravel-changing-your-schema-on-a-live-production-database-6f82aa8b6343) · [Spring Boot와 구버전 호환 · 미리보기](https://medium.com/@theturtlecode/zero-downtime-database-migrations-how-to-change-a-production-schema-without-breaking-your-spring-457146b12fe2) · [호환 기간과 분할 백필 · 미리보기](https://medium.com/codex/zero-downtime-database-migrations-change-a-production-schema-without-breaking-your-app-24512fc27232) · [큰 테이블의 잠금 대기와 백필 · 미리보기](https://levelup.gitconnected.com/zero-downtime-database-migrations-how-to-alter-50m-row-tables-without-locking-production-e179ce9dc23a)
+- **이중 표현과 백필**  [Laravel의 확장·수축 마이그레이션 · 저자 공유 전문](https://medium.com/codex/zero-downtime-database-migration-in-laravel-changing-your-schema-on-a-live-production-database-6f82aa8b6343) · [Spring Boot와 구버전 호환 · 미리보기](https://medium.com/@theturtlecode/zero-downtime-database-migrations-how-to-change-a-production-schema-without-breaking-your-spring-457146b12fe2) · [호환 기간과 분할 백필 · 미리보기](https://medium.com/codex/zero-downtime-database-migrations-change-a-production-schema-without-breaking-your-app-24512fc27232) · [큰 테이블의 잠금 대기와 백필 · 미리보기](https://levelup.gitconnected.com/zero-downtime-database-migrations-how-to-alter-50m-row-tables-without-locking-production-e179ce9dc23a)
 - **운영 전환·변경 이력**  [Drizzle·Prisma Postgres 변경 이력 전달](https://medium.com/@usman_qb/ship-database-changes-safely-a-zero-downtime-dev-to-prod-migration-pipeline-with-next-js-3c1d7b244e3e) · [운영 중 변경 실패를 분석한 사례 · 미리보기](https://javascript.plainenglish.io/zero-downtime-database-migrations-the-strategy-that-stopped-waking-me-up-at-night-e9e1f4e101b9) · [서비스를 유지하면서 데이터 옮기기 · 미리보기](https://mdjamilkashemporosh.medium.com/zero-downtime-database-migration-how-to-change-the-engine-while-the-plane-is-flying-f4f4a86804c0) · [PostgreSQL 변경과 큰 테이블 유지보수 · 미리보기](https://githubdaily.medium.com/postgresql-19-coming-soon-maintain-200gb-tables-with-zero-downtime-new-features-at-a-glance-50f15a77cc49)
 - **클러스터·데이터 검증**  [Cassandra 클러스터의 운영체제 전환 · 미리보기](https://medium.com/hepsiburadatech/zero-downtime-cluster-migration-in-apache-cassandra-6276cc47e2a2) · [Databricks 전환 전 업무 지표 검증](https://pub.towardsai.net/the-7-step-databricks-migration-checklist-every-data-team-needs-before-cutover-95c6f72ade27) · [RDS PostgreSQL 블루·그린 업그레이드 · 미리보기](https://anandtripathi5.medium.com/upgrading-postgresql-with-zero-downtime-using-blue-green-deployment-in-rds-5b60363c3239)

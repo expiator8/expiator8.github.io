@@ -21,6 +21,8 @@ tags: [개발 노트]
 
 첫 행만 명세에 적으면 코드의 `<`와 `<=` 가운데 무엇이 맞는지 리뷰하기 어렵습니다. 마지막 행은 성공 응답을 보지 못해 사용자가 다시 눌렀을 때의 약속입니다. 거절된 사람에게 어떤 안내를 보낼지 결정하지 않았다면 표 아래에 질문으로 남깁니다. 코드 생성기가 그 답까지 임의로 정하지 않도록 하기 위해서입니다.
 
+기한을 정했다고 좌석의 다음 주인까지 결정된 것은 아닙니다. 14시 정각에 첫 신청자의 수락을 거절한 뒤, 두 번째 신청자에게 새 제안을 즉시 보낼까요, 운영자의 확인을 기다릴까요? 운영자가 다음 선택을 정하면 그때 두 번째 사람의 화면과 남은 좌석 수를 기대 결과에 적습니다. 이 결정이 열려 있는 동안에는 첫 신청자의 기한만 구현하고 다음 사람의 예약이 저절로 생기지 않는지 확인할 수 있습니다.
+
 ## 명세가 변경을 따라다니게 하기
 
 이 표는 해당 기능의 요구사항과 함께 두고, 구현 PR에서 변경한 행을 가리킵니다. 모든 작업에 적용되는 프로젝트 문서에는 공통으로 쓰는 검사 명령과 테스트 데이터 위치를 둡니다. 기한이 두 시간으로 바뀔 때 프로젝트 문서, 프롬프트, 화면 설명에서 각각 다른 값을 찾아 고쳐야 한다면 규칙의 원본이 너무 많습니다.
@@ -33,8 +35,10 @@ tags: [개발 노트]
 
 오타 수정마다 이 정도의 명세를 쓸 필요는 없습니다. 이 예에서 표 한 장이 값을 하는 이유는 경계의 한 초가 두 사람 중 누가 좌석을 얻는지를 바꾸기 때문입니다.
 
+실행 기록에는 에이전트가 명세를 읽고 테스트를 몇 번 돌렸는지 남습니다. 세 번의 요청이 모두 성공했다고 보고해도, 수락 재전송 뒤 실제 예약이 두 건이라면 표의 마지막 행은 실패입니다. 검토자는 테스트 명령의 실행 횟수와 함께 각 입력 뒤 조회한 예약 수를 봅니다. 그래야 작업량이 늘어난 것이 규칙을 지킨 것으로 집계되지 않습니다.
+
 ## 더 읽기
 
-실제 코드 작업에 명세를 연결한 기록은 [Claude Code와 명세 기반 작업](https://heeki.medium.com/using-spec-driven-development-with-claude-code-4a1ebe5d9f29)에 있습니다. 시작 조건을 합의하는 방식은 [스크럼·칸반에서 명세를 두는 위치 · 공개 부분](https://levelup.gitconnected.com/spec-driven-development-in-scrum-and-kanban-where-the-spec-actually-lives-b4cc7025d971)과 [명세 주도 개발의 한계 · 공개 부분](https://medium.com/activated-thinker/the-method-that-replaces-spec-driven-development-idsd-66e921f6cdf7), 문서의 규모를 결정하는 기준은 [명세 프레임워크 비교 · 공개 부분](https://medium.com/@wasowski.jarek/comparing-15-spec-driven-development-frameworks-sdd-c052df529274)과 [CLAUDE.md의 프로젝트 지침 · 공개 부분](https://uxplanet.org/claude-md-best-practices-1ef4f861ce7c)에서 비교할 수 있습니다.
+실제 코드 작업에 명세를 연결한 기록은 [Claude Code와 명세 기반 작업](https://heeki.medium.com/using-spec-driven-development-with-claude-code-4a1ebe5d9f29)에 있습니다. 시작 조건을 합의하는 방식은 [스크럼·칸반에서 명세를 두는 위치 · 공개 부분](https://levelup.gitconnected.com/spec-driven-development-in-scrum-and-kanban-where-the-spec-actually-lives-b4cc7025d971)과 [명세 주도 개발의 한계 · 저자 공유 전문](https://medium.com/activated-thinker/the-method-that-replaces-spec-driven-development-idsd-66e921f6cdf7), 문서의 규모를 결정하는 기준은 [명세 프레임워크 비교 · 공개 부분](https://medium.com/@wasowski.jarek/comparing-15-spec-driven-development-frameworks-sdd-c052df529274)과 [CLAUDE.md의 프로젝트 지침 · 공개 부분](https://uxplanet.org/claude-md-best-practices-1ef4f861ce7c)에서 비교할 수 있습니다.
 
-구현 후 삭제된 조건을 찾는 리뷰에는 [검토에서 빠진 널 검사 · 공개 부분](https://levelup.gitconnected.com/ai-isnt-replacing-developers-it-s-doing-something-worse-2d18fb595362)와 [AI 출력과 소프트웨어 기본기](https://ai.gopubby.com/code-is-not-cheap-how-to-multiply-your-ais-output-with-software-fundamentals-40fff5a00f9f)가 어울립니다. 빠른 시제품을 완성된 제품과 구별하는 관점은 [빠른 프로토타입과 제품 코드 · 공개 부분](https://michalmalewicz.medium.com/you-only-have-weeks-left-to-vibe-code-09a89c3d3f9b)와 [도구를 넘어서는 에이전트 개념 · 공개 부분](https://medium.com/lets-code-future/30-core-agentic-engineering-concepts-every-developer-should-know-5066b3117f69)에 담겨 있습니다.
+구현 후 삭제된 조건을 찾는 리뷰에는 [검토에서 빠진 널 검사 · 공개 부분](https://levelup.gitconnected.com/ai-isnt-replacing-developers-it-s-doing-something-worse-2d18fb595362)와 [AI 출력과 소프트웨어 기본기](https://ai.gopubby.com/code-is-not-cheap-how-to-multiply-your-ais-output-with-software-fundamentals-40fff5a00f9f)가 어울립니다. 빠른 시제품을 완성된 제품과 구별하는 관점은 [빠른 프로토타입과 제품 코드 · 공개 부분](https://michalmalewicz.medium.com/you-only-have-weeks-left-to-vibe-code-09a89c3d3f9b)에 담겨 있습니다. [도구를 넘어서는 에이전트 개념 · 확인한 부분](https://medium.com/lets-code-future/30-core-agentic-engineering-concepts-every-developer-should-know-5066b3117f69)에서는 작업량을 보여 주는 지표와 확인된 결과를 가르는 대목을 읽을 수 있습니다.

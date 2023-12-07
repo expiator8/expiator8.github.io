@@ -27,8 +27,19 @@ tags: [개발 노트]
 
 이를 면접에서 설명할 때에도 “캐시를 도입했다”보다 세 문장이 더 많은 것을 전한다. 어떤 요청이 같은지 밝히고, 원본 호출을 얼마까지 줄일 수 있는지 가정과 함께 계산한 뒤, 새로운 실패를 잡을 관찰을 하나 제시한다. 사용자별 접근성 설정까지 원본 응답에 들어간다면 공유할 수 있는 것은 공통 차량 정보까지다. 이 조건 하나가 바뀌면 캐시 키나 데이터를 조립하는 위치도 다시 결정해야 한다. [Google SRE의 사용자 관점 모니터링과 지연 분포](https://sre.google/sre-book/monitoring-distributed-systems/)
 
+## 같은 구현을 두고 면접관이 다르게 물을 때
+
+Adarsh Gupta는 멘토와 나눈 대화와 일부 스타트업 창업자의 경험을 소개한다. 그가 든 대기업 면접에서는 자료구조와 알고리즘을 물었고, 창업자들은 도구를 고른 이유, AI가 작성한 코드의 문제를 찾는 과정, 실제로 출시할 수 있는지를 물었다. 앞의 정류장 예제로 두 종류의 질문을 만들어 보면 그 차이를 연습할 수 있다.
+
+“정류장이 늘어나도 진행 중인 갱신을 빠르게 찾으려면 무엇을 저장하겠습니까?” 여기서는 정류장 ID를 키로, 진행 중인 요청을 값으로 삼은 해시 맵을 그려 볼 수 있다. 같은 ID로 들어온 두 번째 조회는 첫 요청의 결과를 기다린다. 요청이 끝나면 성공과 실패 어느 쪽이든 맵에서 항목을 지운다. 실패한 요청을 남겨 두면 다음 버스가 들어와도 같은 오류를 되받기 때문이다.
+
+“AI가 이 방식으로 만든 코드는 테스트를 통과했습니다. 서버 세 대에 오늘 배포해도 될까요?” 이번에는 맵이 어디에 있는지부터 확인해야 한다. 프로세스마다 맵을 하나씩 두면 같은 정류장의 캐시가 만료될 때 서버 세 대가 각각 원본을 부를 수 있다. 테스트 환경에서 각 서버에 동시에 요청을 보내 원본 호출 수를 센다. 원본이 이 세 건을 감당한다면 단순한 구현으로 출시할 근거가 생긴다. 한 건만 허용된다면 프로세스 사이에서 누가 갱신을 맡을지 정하고 다시 시험해야 한다. 첫 질문에서 익힌 자료구조의 유효 범위가 두 번째 질문의 출시 판단에 그대로 쓰인다.
+
+리뷰가 끝나면 다음 사람이 재사용할 수 있는 실패 기록을 한 줄 남긴다. 가령 “서버 세 대의 캐시가 한꺼번에 만료되자 원본 호출도 세 건이었다. 진행 중인 요청은 프로세스마다 따로 보관했다.” 이 두 문장을 다음 기능을 맡은 동료에게 주면, 그 사람은 새 정류장이 늘었을 때 어느 시각에 무엇을 세어야 할지 스스로 시험할 수 있다.
+
 ## 더 읽기
 
+- Adarsh Gupta가 소개한 면접의 질문 차이와 기본기·전문성을 쌓는 데 대한 조언은 [채용 담당자와 나눈 개발 역량 이야기 · 저자 공유 전문](https://medium.com/write-a-catalyst/an-honest-recruiter-told-me-why-average-developers-are-slowly-disappearing-85a015d65d56)에서 읽을 수 있다.
 - [여러 기술 면접에서 발견한 차이](https://blog.stackademic.com/i-got-laid-off-and-did-11-technical-interviews-in-60-days-here-is-the-pattern-nobody-tells-you-1bc2d2ca6097)은 코딩·설계·행동 면접에서 받은 서로 다른 평가, [시스템 설계 면접에서 놓친 요구 · 공개 부분](https://medium.com/@kakamber07/senior-developers-are-becoming-the-new-juniors-and-no-ones-ready-7aad68260584)은 확장성 답변이 원래 요구를 놓치는 경우, [기술을 실제 작업에 옮기는 학습법](https://medium.com/womenintechnology/how-i-learn-new-technical-skills-fast-81f8275efe48)은 작은 과제를 끝내며 배우는 경험을 다룬다.
-- [소프트웨어 팀의 기술적 의사결정](https://medium.com/@jankammerath/fake-it-until-you-break-it-the-end-of-non-technical-managers-in-software-engineering-dawns-271f42b66f39)은 관리자와 기술 제약을 논의하는 문제, [코드 검토에 쏠린 시니어 업무](https://blog.stackademic.com/my-best-senior-engineer-quit-last-month-her-exit-interview-was-scheduled-for-forty-minutes-5f2e1d29180d)는 코드 생성 이후 늘어난 검토 부담, [숙련 개발자가 맡아 온 일 · 공개 부분](https://medium.com/realworld-ai-use-cases/senior-developers-the-world-owes-you-an-apology-514f6ee92101)는 숙련자가 계속 맡는 판단을 조명한다.
-- [기술 직무와 역량 수요에 대한 칼럼 · 공개 부분](https://medium.com/write-a-catalyst/over-126-000-tech-jobs-gone-in-2025-heres-exactly-which-skills-are-now-untouchable-1ecfce1b80dc)은 직무 수요, [채용 담당자와 나눈 개발 역량 이야기 · 공개 부분](https://medium.com/write-a-catalyst/an-honest-recruiter-told-me-why-average-developers-are-slowly-disappearing-85a015d65d56)은 이력서에서 읽히는 역량, [개발자의 역할에 대한 전망 · 공개 부분](https://javascript.plainenglish.io/software-developers-will-be-thriving-in-5-years-despite-what-your-youtube-feed-says-4898d4af4663)은 개발자 역할에 대한 전망, [코딩을 배울 이유에 대한 현업자의 질문 · 공개 부분](https://medium.com/data-science-collective/should-you-still-learn-to-code-in-2026-034685e17707)는 도구를 쓰면서 무엇을 배울지에 관한 개인적 관점이다.
+- [소프트웨어 팀의 기술적 의사결정](https://medium.com/@jankammerath/fake-it-until-you-break-it-the-end-of-non-technical-managers-in-software-engineering-dawns-271f42b66f39)은 관리자와 기술 제약을 논의하는 문제, [코드 검토에 쏠린 시니어 업무](https://blog.stackademic.com/my-best-senior-engineer-quit-last-month-her-exit-interview-was-scheduled-for-forty-minutes-5f2e1d29180d)는 코드 생성 이후 늘어난 검토 부담, [숙련 개발자가 맡아 온 일 · 저자 공유 전문](https://medium.com/realworld-ai-use-cases/senior-developers-the-world-owes-you-an-apology-514f6ee92101)은 숙련자의 장애 기록과 동료 교육을 다룬다.
+- [기술 직무와 역량 수요에 대한 칼럼 · 공개 부분](https://medium.com/write-a-catalyst/over-126-000-tech-jobs-gone-in-2025-heres-exactly-which-skills-are-now-untouchable-1ecfce1b80dc)은 직무 수요, [개발자의 역할에 대한 전망 · 공개 부분](https://javascript.plainenglish.io/software-developers-will-be-thriving-in-5-years-despite-what-your-youtube-feed-says-4898d4af4663)은 개발자 역할에 대한 전망, [코딩을 배울 이유에 대한 현업자의 질문 · 공개 부분](https://medium.com/data-science-collective/should-you-still-learn-to-code-in-2026-034685e17707)는 도구를 쓰면서 무엇을 배울지에 관한 개인적 관점이다.

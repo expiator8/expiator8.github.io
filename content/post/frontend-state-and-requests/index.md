@@ -40,7 +40,18 @@ async function searchEvents(query) {
 }
 ```
 
-A가 성공하는 경우뿐 아니라 늦게 실패하는 경우에도 B의 정상 결과가 오류 화면으로 덮이지 않아야 합니다. 검색 화면을 떠날 때는 현재 실행을 무효화하고, `fetch`를 사용한다면 `AbortController`로 불필요한 응답 수신을 중단할 수도 있습니다. 취소가 서버에서 이미 시작된 처리를 되돌린다는 보장은 없습니다. 브라우저가 CORS 때문에 응답을 읽지 못했다면 실행 번호를 고쳐도 해결되지 않으므로 네트워크 패널에서 사전 요청과 실제 응답을 따로 봅니다. [MDN의 요청 취소](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort) · [CORS 동작](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
+A가 성공하는 경우뿐 아니라 늦게 실패하는 경우에도 B의 정상 결과가 오류 화면으로 덮이지 않아야 합니다. 검색 화면을 떠날 때는 현재 실행을 무효화하고, `fetch`를 사용한다면 `AbortController`로 불필요한 응답 수신을 중단할 수도 있습니다. 취소가 서버에서 이미 시작된 처리를 되돌린다는 보장은 없습니다. [MDN의 요청 취소](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort)
+
+### 최신 요청의 응답도 읽을 수 없는 경우
+
+일정 목록은 뜨는데 응답 헤더로 보낸 ‘남은 검색 횟수’만 비어 있다고 해봅시다. 화면과 API의 출처가 다릅니다. Edgars Garsneks가 구분한 두 헤더를 이용하면 어디를 확인할지 좁힐 수 있습니다.
+
+| 브라우저에서 확인한 결과 | 검색 API에서 살펴볼 설정 |
+| --- | --- |
+| 추적용 `X-Request-Id`를 붙인 뒤 `OPTIONS`만 보이고 실제 `GET`은 없음 | 사전 요청의 응답에서 화면의 출처를 허용하고 `Access-Control-Allow-Headers`에 `X-Request-Id`를 포함하는지 확인합니다. |
+| `GET` 본문을 화면에 표시했고 네트워크 패널에는 `X-RateLimit-Remaining`도 있음. JavaScript로 이 헤더를 읽으면 `null` | 실제 응답의 `Access-Control-Expose-Headers`에 읽을 헤더 이름이 있는지 확인합니다. |
+
+첫 경우에는 실제 검색 요청이 API까지 도달하지 않았고, 둘째 경우에는 최신 결과가 이미 도착했습니다. 둘 다 실행 번호를 바꿔도 고쳐지지 않습니다. 이 규칙은 브라우저가 응답을 공유하는 범위를 정합니다. 검색 권한은 API에서 요청마다 확인합니다. [MDN의 CORS 동작](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
 
 ## 값마다 권위 있는 출처가 다르다
 
@@ -50,5 +61,5 @@ A가 성공하는 경우뿐 아니라 늦게 실패하는 경우에도 B의 정�
 
 - **브라우저 상태와 타입**  [CSS 색상 모드를 TypeScript 토큰으로 옮기기](https://www.designsystemscollective.com/how-i-built-csss-light-dark-in-typescript-a0acea6aac66) · [같은 문자열인 ID를 구분하는 타입 · 공개 미리보기](https://nagibaba.medium.com/typescript-patterns-that-made-my-code-self-documenting-3c0fe8bcd002) · [기본 JavaScript로 표현하는 패턴 · 미리보기](https://javascript.plainenglish.io/5-vanilla-js-patterns-that-replace-entire-libraries-3d22445bfbc0)
 - **화면 구조와 프레임워크**  [상태를 어디에 둘지 결정하기 · 미리보기](https://medium.com/@hritvikom/senior-frontend-developer-best-practices-df7f4a5fcb94) · [React 컴포넌트와 기능 경계 · 미리보기](https://medium.com/@hritvikom/how-senior-frontend-developers-think-about-react-architecture-d6ef1db7f852) · [Marko와 React를 비교한 계기 · 미리보기](https://medium.com/@arnoldgunter/why-im-ditching-react-ff9eb90734eb)
-- **요청과 실시간 갱신**  [프런트엔드 요청 부하 · 미리보기](https://javascript.plainenglish.io/how-frontend-developers-can-handle-millions-of-api-requests-without-crashing-everything-dc464a82c46d) · [브라우저의 CORS 오류 · 미리보기](https://levelup.gitconnected.com/cors-explained-stop-struggling-with-cross-origin-errors-48ebeafcb5df) · [React와 NestJS의 실시간 변경 알림](https://medium.com/sisalhubs/real-time-communication-with-websockets-in-react-js-and-nestjs-842337fbade3)
+- **요청과 실시간 갱신**  [프런트엔드 요청 부하 · 미리보기](https://javascript.plainenglish.io/how-frontend-developers-can-handle-millions-of-api-requests-without-crashing-everything-dc464a82c46d) · [브라우저의 CORS 오류 · 저자 공유 전문](https://levelup.gitconnected.com/cors-explained-stop-struggling-with-cross-origin-errors-48ebeafcb5df) · [React와 NestJS의 실시간 변경 알림](https://medium.com/sisalhubs/real-time-communication-with-websockets-in-react-js-and-nestjs-842337fbade3)
 - **삭제 표시가 남은 주소**  [TypeScript 실수에 관한 원래 주소 · 삭제 표시](https://medium.com/@Krishnajlathi/10-typescript-mistakes-that-make-you-look-like-a-beginner-9cdc49d396f1)

@@ -27,6 +27,8 @@ tags: [개발 노트]
 
 이 구조에서는 모델을 교체해도 충돌 정책은 그대로 시험할 수 있습니다. 새 모델이 좋은 파일명을 더 잘 제안하는지는 사람이 대응표를 보고 평가합니다. 같은 경로를 두 번 써도 되는지, 실패를 복구할 수 있는지는 실행기가 책임집니다.
 
+검토 절차 둘을 구별하면 새 모델을 도입할 때 무엇을 다시 측정할지도 보입니다. 이름 제안 뒤에 둔 두 번째 모델이 중복 이름을 찾아주는지는 사본에서 그 단계를 켰을 때와 껐을 때 비교할 수 있습니다. 반면 파일 보존은 실행기의 약속이므로 같은 실험에서도 충돌 거부와 마지막 지문 검사를 항상 돌립니다. 로컬 모델을 시험한다면 첫 이름을 제안하기까지의 시간과 40행 대응표가 완성되는 시간도 각각 기록합니다. 앞의 몇 줄이 빨리 보이는 것과 전체 계획을 정해진 시간 안에 검토할 수 있는 것은 다른 작업 조건입니다.
+
 ## 17번째 파일 다음에서 멈춰 보기
 
 사본으로 검증할 때는 17번째 이름 변경 직후, 완료 기록을 쓰기 전에 중단시킵니다. 다시 실행했을 때 앞의 17개는 기존 결과와 일치하고 나머지 23개만 이동해야 합니다. 마지막에 원본 지문 40개와 최종 파일 지문 40개를 대조합니다. 파일 개수만 세면 서로 다른 파일 하나를 같은 내용으로 덮어쓴 경우를 놓칠 수 있어 중복 횟수까지 비교합니다.
@@ -35,8 +37,10 @@ tags: [개발 노트]
 
 *17번을 다시 실행하기 전에 디스크와 기록이 어긋난 이유를 확인합니다. 이 예에서는 파일 지문이 이미 수행한 변경을 판별하는 단서입니다.*
 
+Fareed Khan의 교육용 구현에서는 모델의 도구 요청과 실행기가 돌려준 결과를 같은 호출 ID로 잇습니다. 사진 예시에서도 17번에 대해 ‘변경 요청을 받음’까지만 기록됐다면 그 행만 보고 성공이나 실패를 단정할 수 없습니다. 재시작 후 두 경로와 지문을 읽어 확인한 결과를 같은 요청에 연결합니다. 이렇게 남긴 실행 기록은 중단 지점을 찾는 데 쓰고, 사용자가 부탁한 촬영일 순서인지와 원본 40장이 보존됐는지는 완성된 파일 목록으로 따로 평가합니다.
+
 ## 더 읽기
 
-도구를 고르고 결과를 돌려받는 루프의 구성은 [도구 실행 루프를 만드는 과정 · 공개 부분](https://levelup.gitconnected.com/building-claude-code-with-harness-engineering-d2e8c0da85f0), 컨테이너에 맡길 파일 작업의 범위는 [컨테이너 안에서 코드 수정](https://levelup.gitconnected.com/stop-babysitting-claude-code-get-work-done-10x-faster-with-code-container-fcd515381751)와 [MCP 계층의 비용 · 공개 부분](https://uxplanet.org/mcp-is-dead-cf16b667ba6d)에서 살펴볼 수 있습니다. 반복되는 약속을 환경에 두는 논의는 [코딩 세션에 남길 공통 설정 · 공개 부분](https://levelup.gitconnected.com/claude-code-best-practices-12-patterns-agentic-engineers-use-65264e3eb919), [에이전트 실행 환경 설계 · 공개 부분](https://ai.gopubby.com/harness-engineering-what-every-ai-engineer-needs-to-know-in-2026-0ab649e5686a), [모델 변경과 실행 환경의 책임 · 공개 부분](https://medium.com/data-science-collective/what-anthropic-didnt-say-about-opus-4-8-it-s-anthropic-absorbing-your-harness-6d4ea10bf66d)로 이어집니다.
+도구 호출과 실행 결과가 오가는 순서는 [도구 실행 루프를 만드는 과정 · 저자 공유 전문](https://levelup.gitconnected.com/building-claude-code-with-harness-engineering-d2e8c0da85f0)에서, 컨테이너에 맡길 파일 작업과 도구 연결 비용은 [컨테이너 안에서 코드 수정](https://levelup.gitconnected.com/stop-babysitting-claude-code-get-work-done-10x-faster-with-code-container-fcd515381751), [MCP 계층의 비용 · 공개 부분](https://uxplanet.org/mcp-is-dead-cf16b667ba6d)에서 살펴볼 수 있습니다. 세션마다 필요한 공통 설정을 다룬 글은 [코딩 세션에 남길 공통 설정 · 공개 부분](https://levelup.gitconnected.com/claude-code-best-practices-12-patterns-agentic-engineers-use-65264e3eb919)입니다.
 
-모델과 실행기를 각각 평가할 때는 [로컬 코딩 모델을 고르는 조건 · 공개 부분](https://medium.com/data-science-collective/what-is-the-best-local-llm-for-coding-in-2026-8dab3619ff89), [로컬 모델 실행기 비교 · 공개 부분](https://blog.gopenai.com/why-you-should-completely-avoid-ollama-in-2026-6135d9e8591e), [에이전트 기반 코드 개발의 검증](https://ai.plainenglish.io/vibe-coding-is-dead-heres-what-replaced-it-aa7d2889b05a), [새로운 개발 도구 목록 · 공개 부분](https://medium.com/lets-code-future/top-5-emerging-dev-tools-to-watch-in-2026-2f2607e8f6b9)이 참고가 됩니다.
+보조 검토 단계를 껐을 때 품질이 달라지는지 보는 방법은 [에이전트 실행 환경 설계 · 저자 공유 전문](https://ai.gopubby.com/harness-engineering-what-every-ai-engineer-needs-to-know-in-2026-0ab649e5686a)에서, 모델을 교체한 뒤에도 팀이 맡아야 할 평가 기준은 [모델 변경과 실행 환경의 책임 · 저자 공유 전문](https://medium.com/data-science-collective/what-anthropic-didnt-say-about-opus-4-8-it-s-anthropic-absorbing-your-harness-6d4ea10bf66d)에서 다룹니다. 로컬 장치에서 응답 지연을 재는 예시는 [로컬 코딩 모델을 고르는 조건 · 저자 공유 전문](https://medium.com/data-science-collective/what-is-the-best-local-llm-for-coding-in-2026-8dab3619ff89)에 있습니다. 실행기와 개발 도구를 비교할 때는 [로컬 모델 실행기 비교 · 공개 부분](https://blog.gopenai.com/why-you-should-completely-avoid-ollama-in-2026-6135d9e8591e), [에이전트 기반 코드 개발의 검증](https://ai.plainenglish.io/vibe-coding-is-dead-heres-what-replaced-it-aa7d2889b05a), [새로운 개발 도구 목록 · 공개 부분](https://medium.com/lets-code-future/top-5-emerging-dev-tools-to-watch-in-2026-2f2607e8f6b9)도 참고할 수 있습니다.

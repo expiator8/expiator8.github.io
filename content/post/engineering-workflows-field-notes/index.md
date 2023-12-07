@@ -29,6 +29,8 @@ tags: [개발 노트]
 
 요청 식별자와 조회 결과의 종류만 연결해 두면 운영 기록에서도 세 경우를 구별할 수 있습니다. 정상 응답의 빈 목록 비율만 수집하면 장애 동안 오히려 ‘매진일이 많았던 날’로 보일 수 있습니다. 반대로 데이터가 0건일 때마다 경보를 울리면 진짜 매진 날이 매번 장애로 기록됩니다.
 
+화면이 서버의 한국어 오류 문구에서 ‘시간표’라는 단어를 찾아 분기한다면, 번역을 고치는 것만으로 다시 시도 버튼이 사라질 수 있습니다. 저장소 조회 실패는 클라이언트가 구분할 수 있는 고정 오류 코드로 전달하고 안내 문구는 화면이 선택하게 합니다. 이전 조회 결과가 남아 있을 때는 ‘18시 10분에 확인한 시간표’라고 표시할 수 있습니다. 방금 조회에 실패했다면 그 표만 보고 예약을 확정할 수 없다는 점도 함께 보여 줍니다. 이런 변경을 리뷰할 때는 안내 문구를 바꾸고도 다시 시도가 가능한지 눌러 봅니다.
+
 ## 리뷰에서 잡을 한 줄
 
 `catch`를 발견하면 먼저 **이 호출자는 실패 뒤에 올바른 결과를 스스로 만들 수 있는가?**라고 묻습니다. 빈 시간의 진실을 아는 곳이 저장소뿐이라면 그곳을 읽지 못한 호출자는 ‘자리 없음’을 단정할 근거가 없습니다. 실패를 화면의 사용 가능한 행동으로 바꾸는 일과 실패를 정상 데이터로 바꾸는 일은 이 지점에서 갈립니다.
@@ -37,4 +39,4 @@ tags: [개발 노트]
 
 오류가 보인 곳에서 원인까지 거슬러 가려면 [보이는 문제와 원인 · 공개 부분](https://medium.com/skillstuff/most-developers-are-solving-the-wrong-problem-a436641f9148)과 [자바 예외 처리 · 공개 부분](https://blog.stackademic.com/junior-devs-use-try-catch-everywhere-senior-devs-use-these-4-exception-handling-patterns-dcd869ed6551)을 이어 읽을 수 있습니다. 정책이 여러 호출부에서 달라지는 경우는 [반복해서 생기는 코드 구조 · 공개 부분](https://medium.com/skillstuff/the-dirty-code-pattern-developers-keep-rebuilding-462fd69024af), 서버와 화면 사이의 권한 경계는 [인증 검사의 위치 · 공개 부분](https://medium.com/skillstuff/the-authentication-mistake-that-created-a-security-hole-9ec525d88545)에서 다룹니다.
 
-[유지보수에서 드러나는 코드 패턴 · 공개 부분](https://medium.com/skillstuff/7-coding-patterns-i-stole-from-senior-engineers-c95f757e52a6), [구현 전에 남겨 두는 질문 · 공개 부분](https://medium.com/skillstuff/9-coding-habits-i-learned-from-senior-engineers-eaff0937e100), [단순한 코드의 유지보수 · 공개 부분](https://medium.com/skillstuff/simple-code-is-what-senior-engineers-fight-for-562867675c48)은 다음 수정자가 변경 의도를 읽을 수 있는지를 묻습니다. 검토할 규칙을 작게 정하는 관점은 [오류에 강한 코딩 규칙과 AI · 공개 부분](https://medium.com/@lordmoma/the-rules-nasa-uses-to-write-code-that-cant-fail-your-ai-tools-break-all-of-them-8d0377998efb)에 이어집니다.
+[유지보수에서 드러나는 코드 패턴 · 저자 공유 전문](https://medium.com/skillstuff/7-coding-patterns-i-stole-from-senior-engineers-c95f757e52a6)에서는 오류 코드를 안내 문구와 나누는 이유를 다룹니다. [구현 전에 남겨 두는 질문 · 저자 공유 전문](https://medium.com/skillstuff/9-coding-habits-i-learned-from-senior-engineers-eaff0937e100)에서는 재시도 후 화면에 남길 상태를 누가 맡는지 살펴봅니다. [단순한 코드의 유지보수 · 공개 부분](https://medium.com/skillstuff/simple-code-is-what-senior-engineers-fight-for-562867675c48)은 다음 수정자가 변경 의도를 읽을 수 있는지를 묻습니다. 검토할 규칙을 작게 정하는 관점은 [오류에 강한 코딩 규칙과 AI · 공개 부분](https://medium.com/@lordmoma/the-rules-nasa-uses-to-write-code-that-cant-fail-your-ai-tools-break-all-of-them-8d0377998efb)에 이어집니다.

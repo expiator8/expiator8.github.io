@@ -10,7 +10,7 @@
 <meta property='og:description' content="색상 모드, 입력 중인 값, 서버 데이터, 실시간 갱신을 예로 들어 프런트엔드에서 상태가 바뀌는 지점을 찾습니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/frontend-state-and-requests/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-02-05T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T10:13:53+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-02-05T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T12:13:38+09:00'/>
 <meta name="twitter:title" content="화면의 상태를 누가 소유할까?">
 <meta name="twitter:description" content="색상 모드, 입력 중인 값, 서버 데이터, 실시간 갱신을 예로 들어 프런트엔드에서 상태가 바뀌는 지점을 찾습니다.">
     <link rel="shortcut icon" href="/favicon.png" />
@@ -312,7 +312,28 @@ async function searchEvents(query) {
   }
 }
 </code></pre>
-<p>A가 성공하는 경우뿐 아니라 늦게 실패하는 경우에도 B의 정상 결과가 오류 화면으로 덮이지 않아야 합니다. 검색 화면을 떠날 때는 현재 실행을 무효화하고, <code>fetch</code>를 사용한다면 <code>AbortController</code>로 불필요한 응답 수신을 중단할 수도 있습니다. 취소가 서버에서 이미 시작된 처리를 되돌린다는 보장은 없습니다. 브라우저가 CORS 때문에 응답을 읽지 못했다면 실행 번호를 고쳐도 해결되지 않으므로 네트워크 패널에서 사전 요청과 실제 응답을 따로 봅니다. <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort">MDN의 요청 취소</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS">CORS 동작</a></p>
+<p>A가 성공하는 경우뿐 아니라 늦게 실패하는 경우에도 B의 정상 결과가 오류 화면으로 덮이지 않아야 합니다. 검색 화면을 떠날 때는 현재 실행을 무효화하고, <code>fetch</code>를 사용한다면 <code>AbortController</code>로 불필요한 응답 수신을 중단할 수도 있습니다. 취소가 서버에서 이미 시작된 처리를 되돌린다는 보장은 없습니다. <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort">MDN의 요청 취소</a></p>
+<h3 id="최신-요청의-응답도-읽을-수-없는-경우">최신 요청의 응답도 읽을 수 없는 경우</h3>
+<p>일정 목록은 뜨는데 응답 헤더로 보낸 ‘남은 검색 횟수’만 비어 있다고 해봅시다. 화면과 API의 출처가 다릅니다. Edgars Garsneks가 구분한 두 헤더를 이용하면 어디를 확인할지 좁힐 수 있습니다.</p>
+<div class="reading-table"><table>
+<thead>
+<tr>
+<th>브라우저에서 확인한 결과</th>
+<th>검색 API에서 살펴볼 설정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>추적용 <code>X-Request-Id</code>를 붙인 뒤 <code>OPTIONS</code>만 보이고 실제 <code>GET</code>은 없음</td>
+<td>사전 요청의 응답에서 화면의 출처를 허용하고 <code>Access-Control-Allow-Headers</code>에 <code>X-Request-Id</code>를 포함하는지 확인합니다.</td>
+</tr>
+<tr>
+<td><code>GET</code> 본문을 화면에 표시했고 네트워크 패널에는 <code>X-RateLimit-Remaining</code>도 있음. JavaScript로 이 헤더를 읽으면 <code>null</code></td>
+<td>실제 응답의 <code>Access-Control-Expose-Headers</code>에 읽을 헤더 이름이 있는지 확인합니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>첫 경우에는 실제 검색 요청이 API까지 도달하지 않았고, 둘째 경우에는 최신 결과가 이미 도착했습니다. 둘 다 실행 번호를 바꿔도 고쳐지지 않습니다. 이 규칙은 브라우저가 응답을 공유하는 범위를 정합니다. 검색 권한은 API에서 요청마다 확인합니다. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS">MDN의 CORS 동작</a></p>
 <h2 id="값마다-권위-있는-출처가-다르다">값마다 권위 있는 출처가 다르다</h2>
 <p>시스템의 밝은·어두운 모드는 색상 체계에 따라 브라우저가 표현할 수 있습니다. 창마다 선택값을 복제하면 운영체제 설정 변경을 모두 따라가야 합니다. 반대로 여러 사람이 편집하는 일정 제목은 최초 조회 뒤 WebSocket 알림으로도 바뀔 수 있습니다. 그때는 이 예시의 ‘마지막으로 시작한 내 요청’만으로 최신 제목을 정하지 못합니다. 응답과 알림이 공유하는 서버 버전이 필요한지 질문해야 합니다. 상태를 어디에 둘지 정할 때에는 누가 값을 결정하는지와 <strong>어떤 변경이 이전 변경보다 나중인지 어떻게 알 수 있는지</strong>를 함께 적어 봅니다.</p>
 <h2 id="함께-읽은-글">함께 읽은 글</h2>
@@ -321,7 +342,7 @@ async function searchEvents(query) {
 <ul>
 <li><strong>브라우저 상태와 타입</strong>  <a href="https://www.designsystemscollective.com/how-i-built-csss-light-dark-in-typescript-a0acea6aac66">CSS 색상 모드를 TypeScript 토큰으로 옮기기</a> · <a href="https://nagibaba.medium.com/typescript-patterns-that-made-my-code-self-documenting-3c0fe8bcd002">같은 문자열인 ID를 구분하는 타입 · 공개 미리보기</a> · <a href="https://javascript.plainenglish.io/5-vanilla-js-patterns-that-replace-entire-libraries-3d22445bfbc0">기본 JavaScript로 표현하는 패턴 · 미리보기</a></li>
 <li><strong>화면 구조와 프레임워크</strong>  <a href="https://medium.com/@hritvikom/senior-frontend-developer-best-practices-df7f4a5fcb94">상태를 어디에 둘지 결정하기 · 미리보기</a> · <a href="https://medium.com/@hritvikom/how-senior-frontend-developers-think-about-react-architecture-d6ef1db7f852">React 컴포넌트와 기능 경계 · 미리보기</a> · <a href="https://medium.com/@arnoldgunter/why-im-ditching-react-ff9eb90734eb">Marko와 React를 비교한 계기 · 미리보기</a></li>
-<li><strong>요청과 실시간 갱신</strong>  <a href="https://javascript.plainenglish.io/how-frontend-developers-can-handle-millions-of-api-requests-without-crashing-everything-dc464a82c46d">프런트엔드 요청 부하 · 미리보기</a> · <a href="https://levelup.gitconnected.com/cors-explained-stop-struggling-with-cross-origin-errors-48ebeafcb5df">브라우저의 CORS 오류 · 미리보기</a> · <a href="https://medium.com/sisalhubs/real-time-communication-with-websockets-in-react-js-and-nestjs-842337fbade3">React와 NestJS의 실시간 변경 알림</a></li>
+<li><strong>요청과 실시간 갱신</strong>  <a href="https://javascript.plainenglish.io/how-frontend-developers-can-handle-millions-of-api-requests-without-crashing-everything-dc464a82c46d">프런트엔드 요청 부하 · 미리보기</a> · <a href="https://levelup.gitconnected.com/cors-explained-stop-struggling-with-cross-origin-errors-48ebeafcb5df">브라우저의 CORS 오류 · 저자 공유 전문</a> · <a href="https://medium.com/sisalhubs/real-time-communication-with-websockets-in-react-js-and-nestjs-842337fbade3">React와 NestJS의 실시간 변경 알림</a></li>
 <li><strong>삭제 표시가 남은 주소</strong>  <a href="https://medium.com/@Krishnajlathi/10-typescript-mistakes-that-make-you-look-like-a-beginner-9cdc49d396f1">TypeScript 실수에 관한 원래 주소 · 삭제 표시</a></li>
 </ul>
 </details>
