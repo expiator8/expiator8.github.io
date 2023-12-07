@@ -1,0 +1,73 @@
+/* Keep a Korean paragraph and its example within the same reading column. */
+.article-content.reading-notes {
+    box-sizing: border-box;
+    max-width: calc(41em + var(--card-padding) + var(--card-padding));
+    margin-inline: auto;
+    line-height: 1.85;
+    overflow-wrap: break-word;
+}
+.reading-notes h2 {
+    margin: 1.8em 0 .65em;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+.reading-notes p { margin-block: .9em; }
+.reading-notes figure.reading-figure,
+.reading-notes pre,
+.reading-notes .reading-table .table-wrapper {
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    margin-inline: 0;
+}
+.reading-notes pre {
+    padding: 1em;
+    border-radius: .45em;
+    font-size: .9em;
+}
+.reading-notes .reading-table {
+    margin-block: 1.2em;
+    overflow-x: auto;
+}
+.reading-notes .reading-table table { margin: 0; }
+.reading-notes .reading-table .table-wrapper { padding: 0; }
+.reading-notes figure.reading-figure {
+    margin: 1.4em 0;
+    text-align: start;
+}
+.reading-notes .reading-figure > a {
+    display: block;
+    background: #fff;
+    box-shadow: none;
+    border: 1px solid #b7bdc3;
+    border-radius: .5em;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+.reading-notes .reading-figure img {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+    height: auto;
+}
+.reading-notes .reading-figure figcaption {
+    margin: .6em 0 0;
+    font-size: .86em;
+    line-height: 1.6;
+    color: var(--card-text-color-secondary);
+}
+.reading-notes .reading-references {
+    margin-block: .6em 1.5em;
+    padding: .7em 1em;
+    border: 1px solid var(--card-separator-color);
+    border-radius: .45em;
+}
+.reading-notes .reading-references summary {
+    color: var(--card-text-color-main);
+    cursor: pointer;
+}
+.reading-notes .reading-references ul { padding-inline-start: 1.15em; }
+.reading-notes .reading-references li { margin-block: .65em; }
+.reading-notes .reading-references li strong { display: block; }

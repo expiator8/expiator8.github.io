@@ -7,25 +7,52 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
+10GB짜리 계량기 사용량 CSV를 메모리 512MiB인 작업에서 집계해야 합니다. 필요한 출력은 날짜별 총사용량(Wh)입니다. 전체 파일을 데이터프레임으로 만드는 데 실패해서 서버를 늘리면 당장의 오류는 달라질 수 있습니다. 하지만 파일을 70%쯤 읽은 뒤 작업이 중단됐을 때 이미 더한 값을 또 더하는 문제는 그대로입니다. **이 작업에는 메모리의 경계와 재시도의 경계가 둘 다 필요합니다.**
 
-처리가 느릴 때 서버를 늘리기 전에 어떤 자원이 먼저 소진되는지 기록합니다. 파일 하나가 메모리보다 큰지, 처리기가 네트워크 응답을 기다리는지, 저장소의 검색이 병목인지에 따라 나눌 대상이 달라집니다.
+## 무엇을 메모리에 유지해야 할까
 
-## 데이터와 처리 단위
+예시 입력의 세 필드는 관측일, 정수 사용량, 비고입니다. 같은 날에 120Wh와 80Wh가 있으면 결과는 200Wh입니다. 비고에는 쉼표나 줄바꿈이 들어갈 수 있습니다. 파일의 한 줄과 CSV 레코드 하나가 항상 같지는 않으므로 CSV 파서가 레코드를 구분하도록 합니다.
 
-한 레코드씩 읽거나 제한된 배치로 묶으면 전체 입력을 메모리에 올릴 필요가 없습니다. 이미 처리한 레코드를 기록하면 오류 뒤에 어디서 이어갈지도 정할 수 있습니다. [메모리보다 큰 CSV 처리](https://medium.com/@sarveshkhamkar321/i-have-a-10gb-csv-file-and-only-512mb-ram-the-interview-question-that-stumped-me-f5c5c0994d3a)
+```python
+import csv
+from collections import Counter
+from itertools import islice
 
-여러 작업을 번갈아 진행하는 것, 실제로 동시에 실행하는 것, 결과를 기다리는 동안 제어를 돌려주는 것은 구분할 수 있습니다. 네트워크 대기와 CPU 계산을 따로 측정해야 할 이유입니다. [동시성·병렬성·비동기 처리 · 공개 부분](https://code.likeagirl.io/concurrency-parallelism-async-47312e0be553)
+with open("readings.csv", encoding="utf-8", newline="") as source:
+    readings = csv.DictReader(source)
+    while True:
+        daily_totals = Counter()
+        for reading in islice(readings, 1000):
+            daily_totals[reading["day"]] += int(reading["watt_hours"])
+        if not daily_totals:
+            break
+        print(dict(daily_totals))
+```
 
-기존 관계형 DB와 같은 곳에서 임베딩을 검색할 수 있게 하는 pgvector를 전용 저장소와 비교한 글입니다. 자료형과 인덱스가 제공되더라도 필요한 재현율과 응답 시간은 보유한 데이터로 측정해야 합니다. [PostgreSQL 벡터 검색 · 공개 부분](https://medium.com/@ArkProtocol1/the-new-postgres-feature-that-just-killed-the-vector-database-hype-cycle-556146ed5961)
+이 코드는 1,000개씩 읽어 부분합을 출력합니다. 예시의 두 건이 한 배치에 있다면 해당 날짜에는 200이 찍힙니다. 이 출력 자리에 아래의 트랜잭션을 연결하면 됩니다. 그렇다고 아무 입력이나 512MiB 안에 들어온다는 뜻은 아닙니다. 레코드 한 개의 최대 크기와 한 배치 안에 나타날 서로 다른 날짜 수도 제한해야 합니다. 예시 파일처럼 날짜 수가 작으면 날짜별 부분합만 유지할 수 있습니다. 고유한 기기 ID마다 집계하도록 요구가 바뀌면 입력 크기가 같아도 누적 상태가 훨씬 커집니다. [Python CSV 모듈의 레코드 처리](https://docs.python.org/3/library/csv.html)
 
-## 서비스를 나눌 때 생기는 작업
+## 3번째 배치에서 정지 버튼을 누르면
 
-프로세스 안의 호출을 네트워크 너머로 옮기면 직렬화, 시간 초과 처리, 서비스 간 추적까지 필요합니다. 실제로 독립 확장이 필요한 기능부터 찾는 편이 판단하기 쉽습니다. [모놀리스와 서비스 경계 · 공개 부분](https://medium.com/@yashbatra11111/how-netflix-accidentally-proved-monoliths-scale-better-than-microservices-f2d66f0a0bb5)
+파서가 돌려준 **레코드 1,000개**를 한 배치로 묶습니다. 재시도에도 같은 입력을 읽도록 파일 버전을 고정하고, 원본 버전과 배치 번호를 합쳐 고유 키를 만듭니다. 마지막 배치는 1,000개보다 적어도 처리합니다. 한 배치를 반영하는 DB 트랜잭션은 다음 순서로 동작합니다.
 
-Kubernetes 운영에 드는 구성과 유지보수 비용을 지적하는 의견입니다. 작은 서비스를 올리는 팀이라면 장애 원인을 찾고 설정을 갱신할 사람의 시간도 계산에 넣습니다. [컨테이너 오케스트레이션 비용 · 공개 부분](https://medium.com/the-tech-notes/kubernetes-is-officially-doomed-and-linus-torvalds-warned-us-6f0532202ee8)
+1. 고유 키로 완료 표식을 삽입합니다. 이미 존재한다면 그 배치는 건너뜁니다.
+2. 처음 삽입했다면 날짜별 부분합을 최종 합계에 더합니다.
+3. 표식과 합계를 함께 커밋합니다. 중간 오류가 나면 둘 다 취소합니다.
 
-다중 노드 클러스터에 GitOps, 비밀 관리, 관측 도구를 붙인 실습 회고입니다. 배포 명령이 성공한 뒤 장애 원인을 추적할 수 있는지도 별도의 결과로 확인합니다. [Kubernetes 구축 회고](https://medium.com/@yawgyamfiprempeh27/i-built-a-production-grade-kubernetes-platform-in-48-hours-db5629fba0e3)
+세 번째 배치에서 중단됐다면 처음 2,000개 레코드의 합은 먼저 커밋된 상태입니다. 세 번째 트랜잭션이 커밋되기 전에 죽으면 다음 실행에서 다시 더합니다. 커밋 직후에 죽었다면 표식도 이미 있으므로 건너뜁니다. 완료 표식을 파일에 먼저 쓰고 DB 합계를 따로 쓰는 방식은 이 두 경우를 구분할 수 없습니다.
 
-요청 하나가 많은 대상에 알림을 보낼 때는 애플리케이션·저장소·외부 발송 업체 각각의 처리 한도가 다릅니다. 접수량과 실제 전송 속도를 구분합니다. [대량 알림 전송 설계 · 공개 부분](https://codefarm0.medium.com/system-design-interview-how-would-you-send-1-million-notifications-without-overwhelming-your-5a59b723127d)
+처음부터 CSV를 다시 파싱해 완료 배치를 지나가는 방식은 단순하지만 앞부분을 읽는 시간이 듭니다. 그 시간이 문제라면 처음부터 재개 가능한 독립 파일들로 나눠 저장할 수 있습니다. 따옴표 안 줄바꿈을 고려하지 않은 임의의 바이트 위치에서 읽기를 재개하면 레코드 중간부터 시작할 수 있습니다.
 
-데이터가 쌓인 뒤 기본키 인덱스를 사용하는 같은 쿼리의 지연이 커진 사례입니다. 실행 계획과 버퍼 읽기 수를 먼저 비교해야 키 형식 변경이 실제 문제를 해결할지 판단할 수 있습니다. [UUID 기본키와 저장 비용 · 공개 부분](https://medium.com/@ArkProtocol1/after-3-years-and-200m-rows-i-finally-stopped-using-uuids-as-primary-keys-36f1f48f291b)
+![처음 두 배치가 커밋되고 세 번째 처리 중 중단된 뒤의 재시작 위치](/img/development-notes/batch-boundaries.webp)
+
+*결과와 완료 표식이 같은 트랜잭션에 있으면 커밋 직후에 멈춰도 이전 배치의 합계를 다시 더하지 않습니다.*
+
+## 처리량보다 먼저 볼 두 숫자
+
+같은 날짜 두 건을 넣은 작은 입력을 여러 번 실행해도 합계가 200Wh인지 봅니다. 이어서 2,000번째와 2,001번째 레코드 사이에 같은 날짜를 넣어 배치 경계를 넘겨 봅니다. 파일 전체를 돌릴 때는 최대 메모리와 커밋당 소요 시간을 따로 관찰합니다. 배치 크기를 키우면 왕복 횟수는 줄어도 실패했을 때 다시 처리할 데이터와 트랜잭션 시간은 늘어납니다.
+
+## 더 읽기
+
+큰 파일을 읽고 재개하는 문제는 [메모리보다 큰 CSV 처리](https://medium.com/@sarveshkhamkar321/i-have-a-10gb-csv-file-and-only-512mb-ram-the-interview-question-that-stumped-me-f5c5c0994d3a), 동시에 여러 일을 진행하는 방식은 [동시성·병렬성·비동기 처리 · 공개 부분](https://code.likeagirl.io/concurrency-parallelism-async-47312e0be553)에서 다룹니다. 저장소를 나누기 전 고려할 선택지에는 [PostgreSQL 벡터 검색 · 공개 부분](https://medium.com/@ArkProtocol1/the-new-postgres-feature-that-just-killed-the-vector-database-hype-cycle-556146ed5961), [UUID 기본키와 저장 비용 · 공개 부분](https://medium.com/@ArkProtocol1/after-3-years-and-200m-rows-i-finally-stopped-using-uuids-as-primary-keys-36f1f48f291b)이 있습니다.
+
+프로세스나 서버를 나눌 때 새로 생기는 비용은 [모놀리스와 서비스 경계 · 공개 부분](https://medium.com/@yashbatra11111/how-netflix-accidentally-proved-monoliths-scale-better-than-microservices-f2d66f0a0bb5), [컨테이너 오케스트레이션 비용 · 공개 부분](https://medium.com/the-tech-notes/kubernetes-is-officially-doomed-and-linus-torvalds-warned-us-6f0532202ee8), [Kubernetes 구축 회고](https://medium.com/@yawgyamfiprempeh27/i-built-a-production-grade-kubernetes-platform-in-48-hours-db5629fba0e3), [대량 알림 전송 설계 · 공개 부분](https://codefarm0.medium.com/system-design-interview-how-would-you-send-1-million-notifications-without-overwhelming-your-5a59b723127d)에서 비교할 수 있습니다.

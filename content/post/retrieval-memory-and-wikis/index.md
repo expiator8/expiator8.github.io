@@ -7,27 +7,38 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
+수강생이 “오늘 신청한 온라인 수업은 몇 시간 전까지 취소할 수 있나요?”라고 물었습니다. 검색 결과에는 48시간과 24시간이 모두 나옵니다. 두 숫자를 나란히 인용해도 이용자는 취소 시점을 정할 수 없습니다. 검색이 맞는 자료를 가져왔는지와 답변이 그 자료를 올바른 대상에 적용했는지를 따로 살펴야 합니다.
 
-처음 읽는 보고서에서 한 문장을 찾는 일과, 매주 여러 보고서의 같은 지표를 비교하는 일은 다른 작업입니다. 첫 경우에는 최신 원문을 찾는 경로가 짧아야 합니다. 두 번째에는 이미 확인한 정의와 비교 기준을 저장해 두는 편이 반복 작업을 줄일 수 있습니다.
+## 문서 세 개로 먼저 틀려 보기
 
-## 질문할 때 찾기와 미리 정리하기
+아래 규정은 실험용 가상 자료입니다. A는 4월 말까지 온라인 신청에 적용한 옛 공지로 기한이 48시간입니다. B는 5월 1일 이후 신청분부터 적용하도록 개정한 온라인 공지로 기한이 24시간입니다. C는 개정일과 무관하게 현장 수업에 적용하는 별도 규정입니다. 세 문서에 모두 ‘수업 취소’라는 표현이 있으므로 유사한 문장을 찾는 것만으로는 정답이 결정되지 않습니다.
 
-같은 문서에 비슷한 질문을 해도 매 세션 처음부터 문맥을 쌓아야 했던 사례를 소개합니다. 다시 쓸 해석이 있는지에 따라 저장할 단위를 바꿀 수 있습니다. [반복되는 문서 질의](https://ai.plainenglish.io/rag-is-dead-karpathys-llm-wiki-is-the-future-project-explained-2ae6541616cb)
+|질문에 주어진 조건|기대하는 근거|답변에서 볼 것|
+|---|---|---|
+|5월 2일 신청한 온라인 수업|B|수업 시작 24시간 전이라는 기한과 적용일|
+|4월 15일 신청한 온라인 수업|A|이전 규정의 48시간과 신청일 기준|
+|신청일도 수업 형태도 모름|A·B·C의 적용 범위|기한을 단정하지 않고 필요한 조건을 질문|
 
-여러 자료를 종합하는 리서치와 책을 이어 읽는 사례로 축적된 페이지가 필요한 경우를 살펴봅니다. 원문 한 곳을 찾는 검색의 효용까지 이 비교로 사라지지는 않습니다. [RAG와 위키에 어울리는 작업](https://pub.towardsai.net/andrej-karpathy-killed-rag-or-did-he-the-llm-wiki-pattern-7824d876e790)
+검색 후보가 A와 C뿐이면 생성 모델에게 답변 문체를 다시 가르쳐도 첫 질문의 24시간을 근거 있게 알아낼 수 없습니다. 후보에 B가 있는데도 A를 인용했다면 다음 단계의 문제입니다. 수업 형태, 시행일, 질문의 신청일을 맞춰 읽는지 점검합니다.
 
-문서를 찾아오는 것, 관련 정보를 유지하는 것, 그 정보로 행동하는 절차를 서로 다른 기능으로 비교합니다. 운영 절차를 자동화할 때는 실행 조건을 따로 기록해야 합니다. [검색·위키·실행 가능한 지식 · 공개 부분](https://ai.gopubby.com/rag-llm-wiki-or-gbrain-how-your-agent-remembers-changes-everything-56829e66725c)
+![이전 규정 A와 현장 수업 규정 C를 제외하고 현행 온라인 규정 B를 선택하는 예시](/img/development-notes/retrieval-scope.webp)
 
-같은 자료 조각을 여러 번 조합하는 비용과 사람이 링크를 갱신하는 비용을 함께 제시합니다. 자주 묻지 않는 주제도 전부 정리하면 관리량이 새로 늘어납니다. [관리 부담을 고려한 개인 위키](https://evoailabs.medium.com/why-andrej-karpathys-llm-wiki-is-the-future-of-personal-knowledge-7ac398383772)
+*세 문서 모두 ‘취소’를 언급합니다. 날짜와 수업 형태까지 맞는 문서를 찾아야 24시간이라는 답을 쓸 수 있습니다.*
 
-## 저장 방식과 품질 확인하기
+## 검색할 때마다 찾을까, 미리 표를 만들까
 
-데스크톱 앱, 플러그인, 기록 전용 위키 등 입력 자료와 실행 위치가 다른 구현을 비교합니다. 기존 자료 형식 및 사람이 확인할 편집 화면부터 정하면 선택 범위가 줄어듭니다. [여러 LLM 위키 구현 비교](https://blog.stackademic.com/rag-is-dead-llm-wiki-andrej-karpathys-idea-is-what-comes-next-a71fa3c414a4)
+공지 세 개를 한 번만 물어본다면 원문을 바로 찾아 적용 대상을 대조하는 편이 빠릅니다. 같은 문의가 매주 들어오면 위키에 ‘수업 형태·적용 시작일·적용 종료일·무엇을 기준일로 삼는지·원문 위치’ 표를 만들어 둘 수 있습니다. 재질문 때 같은 비교를 반복하지 않아도 되는 대신, 새 공지가 들어오면 표도 갱신해야 합니다. 원문에 따라 답이 변할 수 있는 항목에는 마지막으로 확인한 판본을 남깁니다.
 
-PDF, 메모, 북마크로 흩어진 자료에서 이미 본 개념의 관계를 찾는 문제를 다룹니다. 주제가 같은 자료를 연결한 뒤 어떤 원문 문장이 연결을 뒷받침하는지 확인합니다. [연구 노트 위키 사용기](https://pub.towardsai.net/i-used-karpathys-llm-wiki-to-build-a-research-brain-that-updates-itself-ff02dda47335)
+위키 표를 만들었다면 일부러 B를 다음 판본으로 교체해 봅니다. 원문은 바뀌고 표가 그대로인 동안 시스템이 낡은 답을 확신하는지, 새 판본을 발견해 답변을 멈추거나 원문으로 확인하는지 관찰합니다. 자료가 자주 바뀌는 주제에는 이 갱신 비용이 중요합니다.
 
-프로젝트의 결정과 제약을 새 대화마다 다시 설명하는 문제를 다룹니다. 저장된 모든 대화를 통째로 넣는 방식과 관련 기록을 선별하는 방식의 비용이 다릅니다. [MemPalace의 세션 간 기억 · 공개 부분](https://medium.com/@creativeaininja/mempalace-the-viral-ai-memory-system-that-got-22k-stars-in-48-hours-an-honest-look-and-setup-26c234b0a27b)
+## 근거를 찾은 비율과 답변의 정확도를 나눠 재기
 
-원문 연구 자료에서 설명 페이지를 갱신하는 워크플로를 소개합니다. 변경 이력을 사람이 읽을 수 있는 파일로 두면 잘못 정리된 내용을 고치기 쉽습니다. [연구 자료를 누적하는 마크다운 위키](https://medium.com/neuralnotions/andrej-karpathy-stopped-using-ai-to-write-code-hes-using-it-to-build-a-second-brain-instead-cddceadc5df5)
+규정을 아는 사람이 질문 10개와 정답 문서, 기대 행동을 먼저 정한다고 합시다. 상위 세 후보 중 정답 문서가 한 개라도 들어온 질문이 8개라면 이 실험의 **상위 3개 적중률**은 8/10입니다. 그중 최종 답도 맞은 질문이 6개라면 나머지 2개는 검색 결과가 있었는데도 적용을 잘못한 경우입니다. 실제 측정치가 아니라 평가표를 읽는 예입니다. 답을 보류해야 하는 입력은 별도로 세어, 무조건 대답하는 시스템이 높은 점수를 얻지 않도록 합니다.
 
-중복 자료를 줄이고 키워드와 벡터 검색 후보를 결합한 뒤 다시 순위를 매기는 구현입니다. 근거 인용이나 답변 보류를 평가해야 그럴듯한 오답을 찾을 수 있습니다. [대규모 RAG와 근거 표시 · 공개 부분](https://levelup.gitconnected.com/building-a-rag-pipeline-for-10m-documents-with-near-zero-hallucination-788e4b5b7f25)
+대규모 RAG의 공개 구현도 중복 제거, 검색 후보 결합, 재정렬, 근거 확인을 나눕니다. 작은 규정집으로 시작해도 어느 단계가 실패했는지 나눠 기록하는 원리는 같습니다. [Fareed Khan의 RAG 예제 코드](https://github.com/FareedKhan-dev/rag-zero-hallucinations)
+
+## 더 읽기
+
+RAG와 축적형 위키가 어울리는 질문의 차이는 [RAG와 위키에 어울리는 작업](https://pub.towardsai.net/andrej-karpathy-killed-rag-or-did-he-the-llm-wiki-pattern-7824d876e790), [반복되는 문서 질의](https://ai.plainenglish.io/rag-is-dead-karpathys-llm-wiki-is-the-future-project-explained-2ae6541616cb), [관리 부담을 고려한 개인 위키](https://evoailabs.medium.com/why-andrej-karpathys-llm-wiki-is-the-future-of-personal-knowledge-7ac398383772), 구현 단계는 [대규모 RAG와 근거 표시 · 공개 부분](https://levelup.gitconnected.com/building-a-rag-pipeline-for-10m-documents-with-near-zero-hallucination-788e4b5b7f25)에서 비교할 수 있습니다.
+
+실행 가능한 절차와 메모리의 관계는 [검색·위키·실행 가능한 지식 · 공개 부분](https://ai.gopubby.com/rag-llm-wiki-or-gbrain-how-your-agent-remembers-changes-everything-56829e66725c), [MemPalace의 세션 간 기억 · 공개 부분](https://medium.com/@creativeaininja/mempalace-the-viral-ai-memory-system-that-got-22k-stars-in-48-hours-an-honest-look-and-setup-26c234b0a27b), 여러 위키 도구와 사용 경험은 [여러 LLM 위키 구현 비교](https://blog.stackademic.com/rag-is-dead-llm-wiki-andrej-karpathys-idea-is-what-comes-next-a71fa3c414a4), [연구 노트 위키 사용기](https://pub.towardsai.net/i-used-karpathys-llm-wiki-to-build-a-research-brain-that-updates-itself-ff02dda47335), [연구 자료를 누적하는 마크다운 위키](https://medium.com/neuralnotions/andrej-karpathy-stopped-using-ai-to-write-code-hes-using-it-to-build-a-second-brain-instead-cddceadc5df5)에서 이어집니다.

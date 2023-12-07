@@ -7,18 +7,48 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
-일정표를 만드는 화면에는 성격이 다른 값들이 모입니다. 방금 입력한 제목은 아직 내 브라우저에만 있고, 저장된 제목은 다른 사용자에게도 보여야 합니다. 이 둘을 같은 값으로 취급하면 저장 실패 한 번에 입력값까지 사라집니다.
+일정 검색창에 ‘봄’을 입력한 뒤 ‘봄밤’으로 고쳤습니다. 입력창에는 ‘봄밤’이 남았는데 목록은 ‘봄 소풍’으로 바뀝니다. 화면을 소유한 컴포넌트는 하나지만 두 요청이 서로 다른 시점의 상태를 갖고 있기 때문입니다.
 
-## 브라우저가 이미 아는 상태
+## 어떤 응답이 화면을 바꿨나
 
-밝은 모드와 어두운 모드에 다른 색을 적용하는 일은 CSS의 색상 체계로 표현할 수 있습니다. TypeScript에서 유사한 토큰을 만드는 글은 같은 토큰을 여러 환경에서 쓸 때 시스템 설정 변경을 언제 감지하고 구독을 어떻게 끝낼지까지 문제가 넓어진다는 점을 보여 줍니다. 라이브러리를 추가할 때에도 현재 플랫폼이 제공하는 동작과 직접 유지할 부분을 따져볼 만합니다. [CSS 색상 모드를 TypeScript 토큰으로 옮기기](https://www.designsystemscollective.com/how-i-built-csss-light-dark-in-typescript-a0acea6aac66) · [기본 JavaScript로 표현하는 패턴 · 미리보기](https://javascript.plainenglish.io/5-vanilla-js-patterns-that-replace-entire-libraries-3d22445bfbc0)
+네트워크 지연을 조절할 수 있는 가짜 검색 함수에 다음 순서로 응답을 돌려주게 합니다. 시간은 설명용입니다.
 
-지역 상태를 컴포넌트 내부에 두면 사용처 가까이에서 바꿀 수 있습니다. 반면 공유 편집 데이터는 어느 화면이 원본을 들고 있는지 정해야 합니다. 프런트엔드 설계 글은 상태를 배치하는 기준, React 아키텍처 글은 화면 모양대로 나눈 컴포넌트가 커질 때 생기는 문제를 소개합니다. 프레임워크를 비교할 때도 자신이 구현할 화면과 상호작용이 측정 사례와 비슷한지 먼저 봅니다. [상태를 어디에 둘지 결정하기 · 미리보기](https://medium.com/@hritvikom/senior-frontend-developer-best-practices-df7f4a5fcb94) · [React 컴포넌트와 기능 경계 · 미리보기](https://medium.com/@hritvikom/how-senior-frontend-developers-think-about-react-architecture-d6ef1db7f852) · [Marko와 React를 비교한 계기 · 미리보기](https://medium.com/@arnoldgunter/why-im-ditching-react-ff9eb90734eb)
+| 순서 | 사용자 또는 네트워크가 한 일 | 목록에 표시해도 되는 결과 |
+| --- | --- | --- |
+| 1 | ‘봄’ 검색 A 시작 | 아직 없음 |
+| 2 | ‘봄밤’ 검색 B 시작 | 아직 없음 |
+| 3 | B가 ‘봄밤 관측회’를 반환 | 봄밤 관측회 |
+| 4 | A가 뒤늦게 ‘봄 소풍’을 반환 | 봄밤 관측회 유지 |
 
-## 요청을 시작하거나 중단하는 주체
+마지막 단계에서 버그를 재현하려면 B가 먼저 끝나게 해야 합니다. 요청을 항상 생성 순서대로 끝내는 테스트는 이 오류를 놓칩니다. 키 입력을 묶는 디바운스는 서버로 나가는 요청 수를 줄일 수 있지만 이미 나간 두 요청의 완료 순서를 정하지는 않습니다.
 
-검색어를 입력할 때 매 키 입력이 서버 요청이 되면 먼저 보낸 느린 응답이 최신 화면을 덮을 수 있습니다. 요청 시간을 줄이는 문제와 응답 순서를 지키는 문제는 따로 재현해야 합니다. 다른 출처로 보낸 요청은 브라우저의 CORS 검사도 거칩니다. 네트워크 패널에서 사전 요청과 실제 요청 중 어디까지 나갔는지를 보면 애플리케이션 처리 오류와 구분할 수 있습니다. [프런트엔드 요청 부하 · 미리보기](https://javascript.plainenglish.io/how-frontend-developers-can-handle-millions-of-api-requests-without-crashing-everything-dc464a82c46d) · [브라우저의 CORS 오류 · 미리보기](https://levelup.gitconnected.com/cors-explained-stop-struggling-with-cross-origin-errors-48ebeafcb5df)
+## 서버가 가진 결과와 지금 화면에 필요한 결과
 
-서버가 WebSocket으로 다른 사용자의 변경을 알려 준다면 화면은 최초 조회와 이후 알림을 모두 받습니다. 실시간 공동 편집 사례처럼 두 경로가 같은 항목을 가리킬 때에는 어느 시점의 값을 반영할지 정해야 합니다. TypeScript 예시에서는 둘 다 문자열이던 서로 다른 종류의 ID를 브랜드 타입으로 구분합니다. 타입은 내부 혼동을 찾는 데 도움이 되고, 수신한 메시지 값의 검증은 별도로 필요합니다. [React와 NestJS의 실시간 변경 알림](https://medium.com/sisalhubs/real-time-communication-with-websockets-in-react-js-and-nestjs-842337fbade3) · [같은 문자열인 ID를 구분하는 타입 · 미리보기](https://nagibaba.medium.com/typescript-patterns-that-made-my-code-self-documenting-3c0fe8bcd002)
+검색어는 타이핑하는 사람이 즉시 바꾸는 값입니다. 응답은 특정 검색어의 특정 실행에서 관찰한 값입니다. 다음 코드는 실행 번호를 클로저에 남겨 **현재 실행만** 결과나 오류를 표시하게 합니다. `findEvents`와 두 표시 함수는 각각 검색 API와 화면 갱신 함수라고 가정합니다.
 
-저장 당시 삭제 표시가 남은 글은 내용 확인이 어려워 참고 주소만 남깁니다. [TypeScript 실수에 관한 원래 주소 · 삭제 표시](https://medium.com/@Krishnajlathi/10-typescript-mistakes-that-make-you-look-like-a-beginner-9cdc49d396f1)
+```js
+let latestRequest = 0;
+
+async function searchEvents(query) {
+  const request = ++latestRequest;
+  try {
+    const events = await findEvents(query);
+    if (request === latestRequest) showEvents(events);
+  } catch (error) {
+    if (request === latestRequest) showSearchError(error);
+  }
+}
+```
+
+A가 성공하는 경우뿐 아니라 늦게 실패하는 경우에도 B의 정상 결과가 오류 화면으로 덮이지 않아야 합니다. 검색 화면을 떠날 때는 현재 실행을 무효화하고, `fetch`를 사용한다면 `AbortController`로 불필요한 응답 수신을 중단할 수도 있습니다. 취소가 서버에서 이미 시작된 처리를 되돌린다는 보장은 없습니다. 브라우저가 CORS 때문에 응답을 읽지 못했다면 실행 번호를 고쳐도 해결되지 않으므로 네트워크 패널에서 사전 요청과 실제 응답을 따로 봅니다. [MDN의 요청 취소](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort) · [CORS 동작](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
+
+## 값마다 권위 있는 출처가 다르다
+
+시스템의 밝은·어두운 모드는 색상 체계에 따라 브라우저가 표현할 수 있습니다. 창마다 선택값을 복제하면 운영체제 설정 변경을 모두 따라가야 합니다. 반대로 여러 사람이 편집하는 일정 제목은 최초 조회 뒤 WebSocket 알림으로도 바뀔 수 있습니다. 그때는 이 예시의 ‘마지막으로 시작한 내 요청’만으로 최신 제목을 정하지 못합니다. 응답과 알림이 공유하는 서버 버전이 필요한지 질문해야 합니다. 상태를 어디에 둘지 정할 때에는 누가 값을 결정하는지와 **어떤 변경이 이전 변경보다 나중인지 어떻게 알 수 있는지**를 함께 적어 봅니다.
+
+## 함께 읽은 글
+
+- **브라우저 상태와 타입**  [CSS 색상 모드를 TypeScript 토큰으로 옮기기](https://www.designsystemscollective.com/how-i-built-csss-light-dark-in-typescript-a0acea6aac66) · [같은 문자열인 ID를 구분하는 타입 · 공개 미리보기](https://nagibaba.medium.com/typescript-patterns-that-made-my-code-self-documenting-3c0fe8bcd002) · [기본 JavaScript로 표현하는 패턴 · 미리보기](https://javascript.plainenglish.io/5-vanilla-js-patterns-that-replace-entire-libraries-3d22445bfbc0)
+- **화면 구조와 프레임워크**  [상태를 어디에 둘지 결정하기 · 미리보기](https://medium.com/@hritvikom/senior-frontend-developer-best-practices-df7f4a5fcb94) · [React 컴포넌트와 기능 경계 · 미리보기](https://medium.com/@hritvikom/how-senior-frontend-developers-think-about-react-architecture-d6ef1db7f852) · [Marko와 React를 비교한 계기 · 미리보기](https://medium.com/@arnoldgunter/why-im-ditching-react-ff9eb90734eb)
+- **요청과 실시간 갱신**  [프런트엔드 요청 부하 · 미리보기](https://javascript.plainenglish.io/how-frontend-developers-can-handle-millions-of-api-requests-without-crashing-everything-dc464a82c46d) · [브라우저의 CORS 오류 · 미리보기](https://levelup.gitconnected.com/cors-explained-stop-struggling-with-cross-origin-errors-48ebeafcb5df) · [React와 NestJS의 실시간 변경 알림](https://medium.com/sisalhubs/real-time-communication-with-websockets-in-react-js-and-nestjs-842337fbade3)
+- **삭제 표시가 남은 주소**  [TypeScript 실수에 관한 원래 주소 · 삭제 표시](https://medium.com/@Krishnajlathi/10-typescript-mistakes-that-make-you-look-like-a-beginner-9cdc49d396f1)

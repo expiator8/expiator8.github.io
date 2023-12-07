@@ -7,25 +7,37 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
+캠핑 장비를 반납할 날이 월요일입니다. 이용자가 ‘금요일까지 연장’을 누르자 초록색 체크와 함께 “완료했습니다”가 떴습니다. 이용자는 금요일에 오면 된다고 이해합니다. 관리자가 다음 예약을 확인한 뒤 승인해야 하는 서비스라면, 이 순간 확정한 것은 **연장 신청의 접수**뿐입니다. 화면을 빨리 만들 수 있어도 어떤 약속을 사용자에게 했는지는 제품을 만드는 쪽이 정해야 합니다.
 
-대시보드에 버튼이 다섯 개 있다고 합시다. 두 개를 숨기면 화면은 단순해 보입니다. 그러나 사용자가 원하는 동작을 찾으려고 메뉴를 세 번 열어야 한다면 작업량은 늘었습니다. 인터페이스를 만드는 속도와 쓰는 속도를 각각 살펴봅니다.
+## 눌렀을 때 바뀌는 값 두 개
 
-## 화면 구성과 사용자의 의도
+화면에서 따로 표시할 값은 ‘현재 반납일’과 ‘연장 신청 상태’입니다. 예시에서 연장은 한 번에 한 건만 신청할 수 있고 관리자가 승인해야 효력이 생깁니다. 상태를 두 칸으로 펼치면 버튼 문구부터 달라집니다.
 
-규격화된 컴포넌트와 양식을 코드로 조합하는 과정을 자동화하기 쉬워졌다는 디자이너의 관찰입니다. 실제 데이터와 연결했을 때 여전히 사람이 결정해야 하는 화면의 우선순위를 생각하게 합니다. [디자인 시스템과 자동 생성 · 공개 부분](https://michalmalewicz.medium.com/the-end-of-dashboards-and-design-systems-5d98ec9de627)
+|사용자가 마주한 순간|현재 반납일|화면에 나타날 안내|
+|---|---|---|
+|신청 전|월요일|금요일까지 연장 신청|
+|서버가 신청을 접수함|월요일|신청 접수 · 금요일까지 연장 심사 중|
+|담당자가 승인함|금요일|연장 승인 · 금요일까지 반납|
+|담당자가 거절함|월요일|연장 불가 · 월요일까지 반납|
 
-여백을 늘리는 일보다 경쟁하는 동작과 중복 레이블을 줄이는 일이 사용자의 결정을 쉽게 만들 수 있습니다. 필요한 탐색까지 숨겼다면 실제 작업은 더 어려워질 수 있습니다. [기능 중심의 미니멀리즘 · 공개 부분](https://medium.com/@mohitphogat/ui-trends-that-are-actually-happening-and-worth-paying-attention-to-4c632440ba8b)
+‘접수됨’에서 버튼을 잠그는 것은 중복 클릭을 줄이는 데 도움이 됩니다. 그렇지만 새로고침하면 로컬 버튼 상태가 사라집니다. 이때 서버가 현재 반납일과 진행 중인 신청을 함께 돌려줘야 같은 안내를 다시 만들 수 있습니다. 응답이 늦어지면 ‘전송 중’이라고 알려 주고, 접수 확인이 오기 전에 화면에서 반납일 자체를 옮기지 않습니다.
 
-메뉴를 차례로 여는 대신 사용자가 하려는 일을 말로 지정하는 화면에 대한 전망입니다. 인터페이스 디자인 관점의 주장으로 읽을 수 있습니다. [의도를 입력하는 인터페이스 · 공개 부분](https://medium.com/the-tech-notes/apple-just-killed-the-app-store-and-ui-ux-designers-are-panicking-d39c1f0cd1c6)
+![장비 대여 연장 요청을 접수한 뒤 승인과 거절로 나뉘는 상태 변화](/img/development-notes/extension-state.webp)
 
-긴 결과를 탐색하거나 접고 펼쳐야 한다면 HTML의 상호작용 요소가 유용하다는 사례입니다. 짧은 변경 기록처럼 순서대로 읽는 문서는 단순한 텍스트만으로도 충분합니다. [결과물 형식으로서의 HTML · 공개 부분](https://generativeai.pub/anthropics-engineer-said-kill-markdown-here-s-what-he-actually-meant-36bee00c0ca2)
+*요청 접수 뒤에 바뀐 값은 심사 상태입니다. 새 반납일은 승인이 확정됐을 때 표시합니다.*
 
-유행하는 시각적 효과에 새 이름을 붙이는 일과 인터페이스 전체의 방향을 구분하는 디자이너의 의견입니다. 사용자가 새 효과로 얻는 정보가 무엇인지 살펴봅니다. [UI 디자인의 시각적 방향 · 공개 부분](https://michalmalewicz.medium.com/ui-design-direction-2026-2027-2b4b6eb88336)
+## 다듬을 문구보다 먼저 시험할 행동
 
-## 기능을 제품으로 내놓기까지
+이용자에게 접수 화면만 보여 주고 “언제까지 반납해야 하나요?”라고 물어봅니다. 금요일이라고 답한다면 초록색을 다른 색으로 바꾸는 것만으로 해결하기 어렵습니다. 현재 의무와 희망 날짜가 어느 위치에 어떤 문구로 표시되는지 다시 봅니다. 승인된 화면에서 같은 질문을 했을 때는 금요일이라는 답이 나와야 합니다.
 
-현장 검사 보고서 작성이나 교대 근무 신청처럼 주 사용자와 반복 행동이 분명한 사례를 다룹니다. 누구의 어떤 수작업을 줄이는지 정하면 첫 버전의 입력과 산출물도 좁혀집니다. [작은 업무용 소프트웨어의 범위](https://blog.startupstash.com/7-boring-micro-saas-ideas-making-2k-month-the-developers-blueprint-8beec91d4cd0)
+화면을 계속 보고 있지 않은 사용자도 접수를 알아야 합니다. 기존 화면의 한 부분만 바뀌면 키보드 초점을 불필요하게 옮기지 않고, 보조기술이 상태 메시지를 알아차릴 수 있는 영역에 결과를 표시할 수 있습니다. 읽어 줄 문장에는 ‘완료’ 대신 무엇이 접수됐는지를 담습니다. 새로고침 뒤에는 사라지는 알림만 두지 말고 신청 기록에도 현재 상태를 남깁니다. [W3C에서 설명하는 상태 메시지](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
 
-알람 동작과 결제를 기기에서 구현한 뒤 플랫폼 심사에서 막힌 개발자의 회고입니다. 핵심 기능이 플랫폼 권한이나 정책에 걸리면 구현 가능성과 배포 가능성을 따로 검토해야 합니다. [알람 앱의 배포 제약](https://medium.com/design-bootcamp/i-built-an-alarm-app-that-charges-you-for-snoozing-apple-killed-it-in-one-email-682a6516becb)
+## 바로 승인되는 경우는 어떻게 할까
 
-웹 제작을 쉽게 만드는 도구가 널리 쓰이는 것과 그 도구의 유지 비용을 회수하는 것은 별개의 문제라는 의견입니다. [오픈소스 웹 도구의 유지 비용 · 공개 부분](https://levelup.gitconnected.com/tailwinds-struggles-are-signs-of-a-collapsing-house-of-cards-df52c1b89c46)
+모든 장비가 수동 심사를 받아야 한다는 법은 없습니다. 다음 예약이 없고 연장 한도 안이면 자동 승인한다는 정책이라면, 서버가 승인과 반납일 변경을 확정한 응답에서 바로 금요일을 표시해도 됩니다. 자동화할 지점은 화면 요소를 만드는 일이 아니라 **신청을 승인할 근거가 언제 생기는지**입니다. 수동과 자동이 섞이면 두 경우를 모두 눌러 보아야 ‘완료’라는 한 단어가 잘못된 약속으로 돌아오는 것을 막을 수 있습니다.
+
+## 더 읽기
+
+화면의 장식과 사용자가 실제로 내리는 결정을 구분하는 글은 [기능 중심의 미니멀리즘 · 공개 부분](https://medium.com/@mohitphogat/ui-trends-that-are-actually-happening-and-worth-paying-attention-to-4c632440ba8b), [디자인 시스템과 자동 생성 · 공개 부분](https://michalmalewicz.medium.com/the-end-of-dashboards-and-design-systems-5d98ec9de627), [UI 디자인의 시각적 방향 · 공개 부분](https://michalmalewicz.medium.com/ui-design-direction-2026-2027-2b4b6eb88336)입니다. 입력 의도를 다루는 관점은 [의도를 입력하는 인터페이스 · 공개 부분](https://medium.com/the-tech-notes/apple-just-killed-the-app-store-and-ui-ux-designers-are-panicking-d39c1f0cd1c6), 결과를 따라 읽을 표현 형식은 [결과물 형식으로서의 HTML · 공개 부분](https://generativeai.pub/anthropics-engineer-said-kill-markdown-here-s-what-he-actually-meant-36bee00c0ca2)에서 볼 수 있습니다.
+
+첫 버전의 업무 범위는 [작은 업무용 소프트웨어의 범위](https://blog.startupstash.com/7-boring-micro-saas-ideas-making-2k-month-the-developers-blueprint-8beec91d4cd0), 중요한 동작의 배포 가능성은 [알람 앱의 배포 제약](https://medium.com/design-bootcamp/i-built-an-alarm-app-that-charges-you-for-snoozing-apple-killed-it-in-one-email-682a6516becb), 구성 요소를 유지할 비용은 [오픈소스 웹 도구의 유지 비용 · 공개 부분](https://levelup.gitconnected.com/tailwinds-struggles-are-signs-of-a-collapsing-house-of-cards-df52c1b89c46)에 다른 사례가 있습니다.

@@ -10,11 +10,12 @@
 <meta property='og:description' content="원본 자료, AI가 정리한 페이지, 문서 간 관계를 따로 보관하는 여러 구현을 살펴봅니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/llm-wiki-authoring-sources/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-07-02T12:00:00+09:00'/><meta property='article:modified_time' content='2026-07-02T12:00:00+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-07-02T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T10:13:53+09:00'/>
 <meta name="twitter:title" content="LLM 위키에 원문과 해석을 함께 남기는 방법">
 <meta name="twitter:description" content="원본 자료, AI가 정리한 페이지, 문서 간 관계를 따로 보관하는 여러 구현을 살펴봅니다.">
     <link rel="shortcut icon" href="/favicon.png" />
 
+    <link rel="stylesheet" href="/scss/reading-notes.css">
     </head>
     <body class="
     article-page
@@ -186,8 +187,10 @@
 
         <div class="widget--toc">
             <nav id="TableOfContents"><ol>
-<li><a href="#%EC%9E%90%EB%A3%8C%EB%A5%BC-%EB%84%A3%EA%B3%A0-%EB%8B%A4%EC%8B%9C-%EC%9D%BD%EB%8A%94-%EA%B2%BD%EB%A1%9C">자료를 넣고 다시 읽는 경로</a></li>
-<li><a href="#%EC%96%BC%EB%A7%88%EB%82%98-%EC%BD%94%EB%93%9C%EB%A1%9C-%EA%B3%A0%EC%A0%95%ED%95%A0%EA%B9%8C">얼마나 코드로 고정할까</a></li>
+<li><a href="#%EC%A3%BC%EC%9E%A5-%ED%95%9C-%EC%A4%84%EC%9D%84-%EC%9B%90%EB%AC%B8%EC%9D%98-%EB%8B%A8%EC%9C%84%EB%A1%9C-%EC%AA%BC%EA%B0%9C%EA%B8%B0">주장 한 줄을 원문의 단위로 쪼개기</a></li>
+<li><a href="#%EC%9C%84%ED%82%A4%EA%B0%80-%EA%B0%B1%EC%8B%A0%EB%90%A0-%EB%95%8C-%EC%9B%90%EB%AC%B8%EC%9D%80-%EC%96%B4%EB%94%94%EC%97%90-%EB%82%A8%EB%8A%94%EA%B0%80">위키가 갱신될 때 원문은 어디에 남는가</a></li>
+<li><a href="#%EB%AC%B8%EC%84%9C-%EC%88%98%EA%B0%80-%EC%97%B4-%EB%B0%B0%EA%B0%80-%EB%90%98%EB%A9%B4-%EB%AC%B4%EC%97%87%EC%9D%84-%EC%9E%90%EB%8F%99%ED%99%94%ED%95%A0%EA%B9%8C">문서 수가 열 배가 되면 무엇을 자동화할까</a></li>
+<li><a href="#%EB%8D%94-%EC%9D%BD%EA%B8%B0">더 읽기</a></li>
 </ol></nav>
         </div>
     </section>
@@ -248,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 2분</span>
+                <span class="article-time--reading">읽는 시간 3분</span>
             </div>
 
     </footer>
@@ -259,19 +262,48 @@
 
 </header>
 
-    <section class="article-content">
-<p>논문 두 편에서 서로 다른 수치를 발견했을 때 요약 숫자 하나만 남겨 두면 나중에 어느 쪽의 조건이 달랐는지 알기 어렵습니다. 원문은 보존하고, 비교 결과는 고칠 수 있는 별도 페이지에 적고, 각 주장에 원문의 위치를 연결하면 다음 질문을 그 자리에서 시작할 수 있습니다.</p>
-<h2 id="자료를-넣고-다시-읽는-경로">자료를 넣고 다시 읽는 경로</h2>
-<p>자료를 추가하고 연결하고 질의하는 동작을 명령으로 구분한 예입니다. 메모가 어떤 근거에서 나왔는지 질문하는 절차도 별도 작업으로 둡니다. <a href="https://medium.com/@tahirbalarabe2/build-an-ai-second-brain-llm-wiki-pattern-with-claude-code-and-obsidian-fc41cc213d50">개인 위키 수집 명령</a></p>
-<p>PDF를 대화마다 다시 올리는 경험을 출발점으로, 사람이 보는 편집기와 자료를 정리하는 도구의 역할을 나눕니다. <a href="https://pub.towardsai.net/llm-wiki-obsidian-claude-tutorial-87b0dc0872c4">Obsidian과 Claude로 만든 위키 · 공개 부분</a></p>
-<p>회의 메모와 문서를 함께 저장할 때 개체와 관계의 유형을 기입하면 에이전트가 같은 자료를 다른 세션에서 다시 해석할 수 있습니다. <a href="https://medium.com/@senol.isci/build-an-llm-wiki-for-your-ai-agents-b993af38d7c4">형식이 있는 지식 그래프</a></p>
-<p>개발 문서, 설계 결정, 회고를 개인 위키의 다른 자료와 함께 관리한 예입니다. 결론을 남길 때 선택 이유와 적용 범위도 적어 두면 이후 변경을 해석하기 쉽습니다. <a href="https://medium.com/@roanmonteiro/building-a-complete-personal-harness-llm-wiki-developers-second-brain-in-obsidian-d7b61c7398ff">개발자의 결정 기록과 위키 · 공개 부분</a></p>
-<p>프로젝트 전체를 한 번에 읽히기 어려운 문제에서 출발해 문서와 코드의 관계를 별도 표현으로 보관하는 도구를 소개합니다. <a href="https://medium.com/agentic-builders/how-to-use-lat-md-turn-any-folder-into-a-validated-knowledge-graph-8cffac54ceaa">폴더를 검증 가능한 지식 그래프로 만들기 · 공개 부분</a></p>
-<h2 id="얼마나-코드로-고정할까">얼마나 코드로 고정할까</h2>
-<p>같은 작업을 파이썬 패키지와 하나의 마크다운 지침으로 구현한 비교입니다. 재현되어야 하는 처리와 에이전트가 자료마다 판단해도 되는 부분을 나눠 볼 수 있습니다. <a href="https://pub.towardsai.net/i-built-karpathys-llm-wiki-twice-once-as-code-once-as-a-md-heres-what-each-one-gives-up-08b31170999a">패키지와 지침 파일로 만든 같은 위키</a></p>
-<p>원자료를 넣고 질문을 받는 동작 외에, 오래되거나 연결이 깨진 페이지를 확인하는 점검을 별도로 둔 구현입니다. 문서의 유지비를 수집 단계에서부터 고려합니다. <a href="https://medium.com/@k.balu124/i-used-karpathys-llm-wiki-to-build-a-knowledge-base-that-maintains-itself-with-ai-df968e4f5ea0">수집·질의·점검 명령</a></p>
-<p>코드 저장소를 입력으로 받아 사용자 문서와 내부 문서를 작성한 실험입니다. 같은 구현에서도 읽는 사람에 따라 설명해야 할 책임과 사용법이 달라집니다. <a href="https://medium.com/@k.balu124/how-i-turned-andrej-karpathys-llm-wiki-into-a-tool-that-writes-wiki-s-from-code-cfb7f73afa52">저장소에서 위키 생성</a></p>
-<p>문서를 매번 다시 조합하는 대신 미리 연결된 페이지를 만드는 구조를 분석합니다. 무엇을 개별 문서로 취급하고 어떤 연결을 허용하는지가 후속 질문의 경로를 결정합니다. <a href="https://medium.com/data-science-collective/the-schema-is-the-product-an-architectural-reading-of-karpathys-llm-wiki-abf2fbb838c8">지식 페이지의 스키마</a></p>
+    <section class="article-content reading-notes">
+<p>수문 관측기에 달 온도 센서의 정확도를 위키에서 찾았더니 ‘오차 ±0.2°C’라고 적혀 있습니다. 구매 담당자는 영하에서도 이 정확도가 보장된다고 이해했습니다. 알고 보니 20°C에서만 유효한 수치였습니다. 이 문제는 링크를 더 많이 붙이는 것으로 해결되지 않습니다. <strong>어떤 조건의 어떤 숫자를 주장하는지</strong>까지 원문에 연결해야 합니다.</p>
+<h2 id="주장-한-줄을-원문의-단위로-쪼개기">주장 한 줄을 원문의 단위로 쪼개기</h2>
+<p>다음은 기기 이름과 수치를 가정한 독서 예시입니다. 원문 A는 제조사 사양표이고 원문 B는 별도의 저온 시험 기록입니다. 두 자료를 그대로 보존하고, 쓰임새가 다른 숫자를 한 칸에 합치지 않습니다.</p>
+<div class="reading-table"><table>
+<thead>
+<tr>
+<th>위키에 쓸 내용</th>
+<th>근거로 가리킬 위치</th>
+<th>허용되는 해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20°C에서 사양상 허용 오차 ±0.2°C</td>
+<td>A, 2쪽 ‘정확도’ 행과 그 각주</td>
+<td>명시된 시험 조건에서 제조사가 제시한 범위</td>
+</tr>
+<tr>
+<td>−10°C에서 수행한 반복 시험의 편차가 −0.7~+0.7°C</td>
+<td>B, ‘저온 시험’ 표의 최솟값·최댓값</td>
+<td>해당 표본에서 관찰된 범위</td>
+</tr>
+<tr>
+<td>−10°C에서 보장되는 최대 오차</td>
+<td>확인된 근거 없음</td>
+<td>구매 조건 판단을 보류하고 추가 사양 요청</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 번째 행의 값을 짧게 ‘±0.7°C’라고 쓰더라도 사양 범위라는 라벨을 붙이면 안 됩니다. 표본 수를 늘리면 더 큰 편차를 만날 수 있습니다. ‘상온과 저온에서 오차가 다르다’는 한 문장도 측정 방식과 조건이 다르다는 단서를 보관해야 나중에 재검토할 수 있습니다.</p>
+<h2 id="위키가-갱신될-때-원문은-어디에-남는가">위키가 갱신될 때 원문은 어디에 남는가</h2>
+<p>원문은 파일명에 발행일 또는 판본을 붙여 별도로 둡니다. 설명 페이지에는 관측 조건, 주장, 자료명과 표의 위치를 한 줄에 둡니다. 자료가 마크다운이라면 제목이나 특정 블록에 직접 연결할 수 있습니다. PDF라면 쪽수와 표 제목까지 적어 둡니다. 링크가 열린다는 사실만으로 해당 숫자를 찾을 수 있는 것은 아닙니다. <a href="https://help.obsidian.md/links">Obsidian에서 제목과 블록 연결하기</a></p>
+<p>제조사가 개정판을 보내 영하의 보증 범위를 명시했다면 A를 덮어쓰지 않고 A2를 추가합니다. 그때 갱신할 대상은 표의 세 번째 행입니다. 저온 실험 B의 관찰값은 역사적 기록이므로 새 사양으로 고쳐 쓰지 않습니다. 결론 페이지가 바뀌었을 때 어떤 원문이 추가됐고 어느 판단이 바뀌었는지 변경 이력도 설명할 수 있습니다.</p>
+<h2 id="문서-수가-열-배가-되면-무엇을-자동화할까">문서 수가 열 배가 되면 무엇을 자동화할까</h2>
+<p>링크 대상이 있는지, 단위 칸과 출처 위치가 비어 있는지를 검사하는 작업은 코드로 반복하기 쉽습니다. ‘관찰 범위’ 문장을 ‘보장 범위’로 바꿔 써도 되는지는 문맥을 읽어야 합니다. 저온 시험의 문장만 떼어 모델에 주고, “이 센서는 영하에서 언제나 ±0.7°C인가?”라고 물어봅니다. 기대하는 답은 이 기록만으로 보증 범위를 정할 수 없다는 설명과 B의 위치입니다. 링크 검사와 해석 검사를 분리해야 두 실패 중 어디를 고칠지 정할 수 있습니다.</p>
+<h2 id="더-읽기">더 읽기</h2>
+<details class="reading-references"><summary>참고 링크 9개 보기</summary>
+
+<p>코드와 마크다운 지침으로 같은 위키를 구현한 비교는 <a href="https://pub.towardsai.net/i-built-karpathys-llm-wiki-twice-once-as-code-once-as-a-md-heres-what-each-one-gives-up-08b31170999a">패키지와 지침 파일로 만든 같은 위키</a>입니다. 자료를 수집하고 갱신하는 경로는 <a href="https://medium.com/@tahirbalarabe2/build-an-ai-second-brain-llm-wiki-pattern-with-claude-code-and-obsidian-fc41cc213d50">개인 위키 수집 명령</a>, <a href="https://pub.towardsai.net/llm-wiki-obsidian-claude-tutorial-87b0dc0872c4">Obsidian과 Claude로 만든 위키 · 공개 부분</a>, <a href="https://medium.com/@k.balu124/i-used-karpathys-llm-wiki-to-build-a-knowledge-base-that-maintains-itself-with-ai-df968e4f5ea0">수집·질의·점검 명령</a>, 개발 기록으로의 응용은 <a href="https://medium.com/@roanmonteiro/building-a-complete-personal-harness-llm-wiki-developers-second-brain-in-obsidian-d7b61c7398ff">개발자의 결정 기록과 위키 · 공개 부분</a>과 <a href="https://medium.com/@k.balu124/how-i-turned-andrej-karpathys-llm-wiki-into-a-tool-that-writes-wiki-s-from-code-cfb7f73afa52">저장소에서 위키 생성</a>에서 확인할 수 있습니다.</p>
+<p>어떤 대상과 관계를 문서로 표현할지 정할 때는 <a href="https://medium.com/@senol.isci/build-an-llm-wiki-for-your-ai-agents-b993af38d7c4">형식이 있는 지식 그래프</a>, <a href="https://medium.com/agentic-builders/how-to-use-lat-md-turn-any-folder-into-a-validated-knowledge-graph-8cffac54ceaa">폴더를 검증 가능한 지식 그래프로 만들기 · 공개 부분</a>, <a href="https://medium.com/data-science-collective/the-schema-is-the-product-an-architectural-reading-of-karpathys-llm-wiki-abf2fbb838c8">지식 페이지의 스키마</a>이 도움이 됩니다.</p>
+</details>
 </section>
 
 

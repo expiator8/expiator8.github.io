@@ -7,27 +7,34 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
+‘대기 명단의 다음 사람에게 빈자리를 제안한다’는 요구를 코딩 에이전트에 주면, 메일 발송과 예약 확정을 한 동작으로 만들 수도 있습니다. 사용자는 메일을 읽고 거절할 수 있어야 한다고 기대할지도 모릅니다. 둘 다 “다음 사람에게 자리를 준다”는 문장과 어울립니다. **같은 입력에서 답이 갈리는 순간이 명세를 쓸 자리**입니다.
 
-비밀번호 재설정 기능을 맡길 때 “작동하게 만들어 줘”보다 “만료된 링크를 두 번째로 열면 어떤 화면을 보는가”가 구현과 검토에 도움이 됩니다. 명세를 얼마나 길게 쓸지보다 그 문장으로 어떤 결과를 판정할 수 있는지가 중요합니다.
+## 열어 둔 결정 하나를 실제 시각에 대입하기
 
-## 구현을 시작하는 조건
+독서 모임에서 한 자리가 났습니다. 운영자는 14시 정각까지 첫 대기자에게 수락 기회를 주고 싶습니다. 그렇다면 정확히 14시 00분 00초에 들어온 수락은 어떻게 할까요? 다음은 이 모임이 채택한 예시 규칙입니다. 서버가 받은 시각이 기한보다 **이른** 요청만 유효하게 보고, 신청자 화면을 열어 둔 시각은 사용하지 않습니다.
 
-결과가 그럴듯해도 기대한 동작과 어긋난 경험에서 사전 명세가 출발했다고 설명합니다. 요구사항을 일찍 고정할 때 뒤늦게 발견한 제약을 어떻게 반영할지도 질문하게 됩니다. [명세 주도 개발의 한계 · 공개 부분](https://medium.com/activated-thinker/the-method-that-replaces-spec-driven-development-idsd-66e921f6cdf7)
+|제안 상태|서버 수신 시각|요청 후 기대하는 기록|
+|---|---|---|
+|수락 가능, 기한 14시|13:59:59|첫 대기자의 예약 한 건|
+|수락 가능, 기한 14시|14:00:00|수락 거절, 예약 0건|
+|위 첫 행의 수락이 이미 완료됨|같은 사용자가 재전송|같은 예약 확인, 추가 예약 0건|
 
-설치 직후 프롬프트에서 진행을 멈추는 방식과 요구사항·추적표·구조도까지 남기는 방식을 비교합니다. 변경 영향과 필요한 증거의 수준에 맞춰 산출물의 양을 정할 수 있습니다. [명세 프레임워크 비교 · 공개 부분](https://medium.com/@wasowski.jarek/comparing-15-spec-driven-development-frameworks-sdd-c052df529274)
+첫 행만 명세에 적으면 코드의 `<`와 `<=` 가운데 무엇이 맞는지 리뷰하기 어렵습니다. 마지막 행은 성공 응답을 보지 못해 사용자가 다시 눌렀을 때의 약속입니다. 거절된 사람에게 어떤 안내를 보낼지 결정하지 않았다면 표 아래에 질문으로 남깁니다. 코드 생성기가 그 답까지 임의로 정하지 않도록 하기 위해서입니다.
 
-프로젝트에 들어온 에이전트가 알아야 할 제약과 코드베이스의 공통 정보를 한 문서에 둡니다. 특정 작업 한 번에만 쓰는 요구와 상시 적용할 내용을 구분합니다. [CLAUDE.md의 프로젝트 지침 · 공개 부분](https://uxplanet.org/claude-md-best-practices-1ef4f861ce7c)
+## 명세가 변경을 따라다니게 하기
 
-스크럼과 칸반에서 어떤 계약이 갖춰져야 구현을 시작할 수 있을지 논합니다. 진행 중 발견한 제약도 같은 명세에서 갱신할 수 있어야 합니다. [스크럼·칸반에서 명세를 두는 위치 · 공개 부분](https://levelup.gitconnected.com/spec-driven-development-in-scrum-and-kanban-where-the-spec-actually-lives-b4cc7025d971)
+이 표는 해당 기능의 요구사항과 함께 두고, 구현 PR에서 변경한 행을 가리킵니다. 모든 작업에 적용되는 프로젝트 문서에는 공통으로 쓰는 검사 명령과 테스트 데이터 위치를 둡니다. 기한이 두 시간으로 바뀔 때 프로젝트 문서, 프롬프트, 화면 설명에서 각각 다른 값을 찾아 고쳐야 한다면 규칙의 원본이 너무 많습니다.
 
-이미 요구사항 문서가 있어도 모델이 따를 작업 명세와 검증 기준으로 이어지는지 확인한 경험을 다룹니다. 문서와 완료 조건을 함께 읽을 수 있는 경로가 필요합니다. [Claude Code와 명세 기반 작업](https://heeki.medium.com/using-spec-driven-development-with-claude-code-4a1ebe5d9f29)
+표의 각 행을 인수 조건으로 옮길 때는 준비한 제안, 사용자의 요청, 결과로 남은 예약 수를 기록합니다. Cucumber의 Given–When–Then도 이런 순서로 선행 상태, 사건, 관찰 가능한 결과를 나눕니다. 프레임워크를 쓰지 않는 팀은 같은 행을 일반 테스트로 표현하면 됩니다. [Gherkin 시나리오 문법](https://cucumber.io/docs/gherkin/reference/)
 
-## 생성된 변경을 검토하기
+## 리뷰에서는 반대 입력을 넣어 보기
 
-테스트가 통과한 리팩터링에서 기존 널 검사가 사라진 것을 뒤늦게 발견한 회고입니다. 결과가 비슷해 보여도 삭제된 조건마다 어떤 입력을 다뤘는지 확인하는 편이 좋습니다. [검토에서 빠진 널 검사 · 공개 부분](https://levelup.gitconnected.com/ai-isnt-replacing-developers-it-s-doing-something-worse-2d18fb595362)
+에이전트가 테스트 세 개까지 작성해 왔다고 합시다. 리뷰어는 예제 시각을 다른 날의 14시로 옮기고 기한 직전, 정각, 재전송의 결과를 다시 봅니다. 생성된 테스트가 코드와 똑같이 잘못된 비교식을 복사했다면 경계값을 바꿔도 실패를 찾지 못합니다. 기대값의 출처는 테스트를 만든 모델이 아니라 운영자가 합의한 표여야 합니다.
 
-프로토타입을 손질할 수 있었던 배경으로 저자의 프런트엔드 경험이 등장합니다. 아이디어를 뽑는 속도와 생성된 결과를 평가하거나 수정하는 능력을 따로 생각할 수 있습니다. [빠른 프로토타입과 제품 코드 · 공개 부분](https://michalmalewicz.medium.com/you-only-have-weeks-left-to-vibe-code-09a89c3d3f9b)
+오타 수정마다 이 정도의 명세를 쓸 필요는 없습니다. 이 예에서 표 한 장이 값을 하는 이유는 경계의 한 초가 두 사람 중 누가 좌석을 얻는지를 바꾸기 때문입니다.
 
-에이전트가 복잡한 부분은 풀면서 단순한 곳에서 놓칠 수 있다는 관찰입니다. 생성된 변경은 팀의 기존 테스트와 인터페이스 계약에 다시 대조합니다. [AI 출력과 소프트웨어 기본기](https://ai.gopubby.com/code-is-not-cheap-how-to-multiply-your-ais-output-with-software-fundamentals-40fff5a00f9f)
+## 더 읽기
 
-새 프레임워크를 모두 따라가기보다 여러 제품에서 되풀이되는 기본 개념을 먼저 익히자는 글입니다. 실행 결과를 관찰하고 잘못된 행동을 되돌릴 수 있는지 각 도구에 같은 질문을 던질 수 있습니다. [도구를 넘어서는 에이전트 개념 · 공개 부분](https://medium.com/lets-code-future/30-core-agentic-engineering-concepts-every-developer-should-know-5066b3117f69)
+실제 코드 작업에 명세를 연결한 기록은 [Claude Code와 명세 기반 작업](https://heeki.medium.com/using-spec-driven-development-with-claude-code-4a1ebe5d9f29)에 있습니다. 시작 조건을 합의하는 방식은 [스크럼·칸반에서 명세를 두는 위치 · 공개 부분](https://levelup.gitconnected.com/spec-driven-development-in-scrum-and-kanban-where-the-spec-actually-lives-b4cc7025d971)과 [명세 주도 개발의 한계 · 공개 부분](https://medium.com/activated-thinker/the-method-that-replaces-spec-driven-development-idsd-66e921f6cdf7), 문서의 규모를 결정하는 기준은 [명세 프레임워크 비교 · 공개 부분](https://medium.com/@wasowski.jarek/comparing-15-spec-driven-development-frameworks-sdd-c052df529274)과 [CLAUDE.md의 프로젝트 지침 · 공개 부분](https://uxplanet.org/claude-md-best-practices-1ef4f861ce7c)에서 비교할 수 있습니다.
+
+구현 후 삭제된 조건을 찾는 리뷰에는 [검토에서 빠진 널 검사 · 공개 부분](https://levelup.gitconnected.com/ai-isnt-replacing-developers-it-s-doing-something-worse-2d18fb595362)와 [AI 출력과 소프트웨어 기본기](https://ai.gopubby.com/code-is-not-cheap-how-to-multiply-your-ais-output-with-software-fundamentals-40fff5a00f9f)가 어울립니다. 빠른 시제품을 완성된 제품과 구별하는 관점은 [빠른 프로토타입과 제품 코드 · 공개 부분](https://michalmalewicz.medium.com/you-only-have-weeks-left-to-vibe-code-09a89c3d3f9b)와 [도구를 넘어서는 에이전트 개념 · 공개 부분](https://medium.com/lets-code-future/30-core-agentic-engineering-concepts-every-developer-should-know-5066b3117f69)에 담겨 있습니다.

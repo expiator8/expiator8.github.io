@@ -156,19 +156,19 @@
   </url>
   <url>
     <loc>https://expiator8.github.io/p/testing-open-source-tools/</loc>
-    <lastmod>2026-12-04T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/software-review-and-evidence/</loc>
-    <lastmod>2026-12-04T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/relational-design-reading-notes/</loc>
-    <lastmod>2026-12-04T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/agent-context-and-workflows/</loc>
-    <lastmod>2026-12-04T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/route53-dns-delegation/</loc>
@@ -176,7 +176,7 @@
   </url>
   <url>
     <loc>https://expiator8.github.io/p/bounded-context-and-aggregate/</loc>
-    <lastmod>2026-12-03T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/finding-where-a-worker-stalls/</loc>
@@ -204,15 +204,15 @@
   </url>
   <url>
     <loc>https://expiator8.github.io/p/evaluating-models-on-real-work/</loc>
-    <lastmod>2026-11-18T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/designing-ai-assisted-interfaces/</loc>
-    <lastmod>2026-11-18T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/event-storming-library-returns/</loc>
-    <lastmod>2026-11-17T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/rds-migration-rehearsal/</loc>
@@ -220,27 +220,27 @@
   </url>
   <url>
     <loc>https://expiator8.github.io/p/ai-document-evaluation/</loc>
-    <lastmod>2026-11-12T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/ai-agent-handoff/</loc>
-    <lastmod>2026-11-12T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/rolling-release-lifetime/</loc>
-    <lastmod>2026-10-22T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/rest-change-old-clients/</loc>
-    <lastmod>2026-10-22T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/database-change-compatibility-window/</loc>
-    <lastmod>2026-10-22T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/blue-green-release-evidence/</loc>
-    <lastmod>2026-10-22T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/ecs-iam-roles/</loc>
@@ -252,31 +252,31 @@
   </url>
   <url>
     <loc>https://expiator8.github.io/p/storage-concurrency-and-cost/</loc>
-    <lastmod>2026-09-07T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/spring-error-boundary/</loc>
-    <lastmod>2026-09-07T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/api-shapes-and-pagination/</loc>
-    <lastmod>2026-09-07T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/scaling-data-services/</loc>
-    <lastmod>2026-08-26T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/retrieval-memory-and-wikis/</loc>
-    <lastmod>2026-08-26T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/coding-model-evaluation/</loc>
-    <lastmod>2026-08-26T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/agent-workspace-and-skills/</loc>
-    <lastmod>2026-08-26T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/storage-latency-and-locks/</loc>
@@ -292,31 +292,31 @@
   </url>
   <url>
     <loc>https://expiator8.github.io/p/product-interface-design-decisions/</loc>
-    <lastmod>2026-07-09T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/open-source-maintenance-and-checks/</loc>
-    <lastmod>2026-07-09T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/engineering-judgment-learning/</loc>
-    <lastmod>2026-07-09T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/agent-specification-and-review/</loc>
-    <lastmod>2026-07-09T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/llm-wiki-authoring-sources/</loc>
-    <lastmod>2026-07-02T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/engineering-workflows-field-notes/</loc>
-    <lastmod>2026-07-02T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/agent-tools-and-control/</loc>
-    <lastmod>2026-06-23T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/scheduled-task-results/</loc>
@@ -340,27 +340,27 @@
   </url>
   <url>
     <loc>https://expiator8.github.io/p/claude-code-skills-and-hooks/</loc>
-    <lastmod>2026-04-16T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/container-from-build-to-service/</loc>
-    <lastmod>2026-02-24T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/nest-request-boundaries/</loc>
-    <lastmod>2026-02-23T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/monorepo-task-inputs/</loc>
-    <lastmod>2026-02-11T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/frontend-state-and-requests/</loc>
-    <lastmod>2026-02-05T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/p/node-requests-and-queues/</loc>
-    <lastmod>2026-02-02T12:00:00+09:00</lastmod>
+    <lastmod>2026-12-07T10:13:53+09:00</lastmod>
   </url>
   <url>
     <loc>https://expiator8.github.io/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/</loc>

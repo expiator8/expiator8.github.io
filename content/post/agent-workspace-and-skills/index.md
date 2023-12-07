@@ -7,31 +7,31 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
+수요일 야간 개장 안내문을 다시 만들었더니 지난달의 폐관 시간이 돌아왔다. 새 자료에도 옛 자료에도 ‘야간 개장’이라는 말이 있어 둘 다 검색됐기 때문이다. 다음 달 담당자가 같은 일을 맡아도 최신 시간을 고르게 하려면, 어느 파일이 유효한지를 어디에 적어야 할까?
 
-같은 이름의 초안 세 개와 최종본 한 개가 한 폴더에 있다면, “문서를 고쳐 줘”라는 요청만으로는 시작점이 정해지지 않습니다. 원자료와 결과물을 구분하고 반복할 절차를 이름 붙이면 사람도 작업을 이어받을 수 있습니다.
+## 날짜가 바뀌는 자료와 오래 쓰는 절차
 
-## 정보와 도구의 위치
+가상의 전시 안내문을 만든다고 하자. 첫 공지에는 수요일 폐관 시간이 17시, 정정 공지에는 18시로 적혀 있다. 옛 공지를 지우면 당시 안내문을 설명할 수 없다. 파일 수정 시각으로 최신 공지를 고르면 지난주 오타를 고친 옛 파일이 앞설 수 있다. 이 경우 발행자가 승인한 판본을 입력 목록에 직접 지정하면 된다.
 
-Tolaria의 마크다운 파일, 양방향 링크, 블록 단위 편집을 비교한 글입니다. 파일을 직접 읽는 도구와 사람이 쓰는 편집기가 같은 문서를 공유하는 데 어떤 장단점이 있는지 보여 줍니다. [로컬 우선 노트 앱의 자료 구조](https://kurtis-redux.medium.com/tolaria-the-local-first-open-source-note-app-that-blends-the-best-of-obsidian-and-notion-82a090bc9672)
+| 파일 | 내용 | 안내문을 만들 때의 쓰임 |
+| --- | --- | --- |
+| `sources/hours-r1.md` | 수요일 17시 폐관 | 지난 판본을 확인할 때 읽는다 |
+| `sources/hours-r2.md` | 9월 1일부터 수요일 18시 폐관 | 9월호의 개관 시간 출처 |
+| `issues/september.md` | 적용 기간, 시간표 판본, 사진 번호 | 이번 호에 필요한 자료를 고른다 |
+| `outputs/september.md` | 독자에게 보일 안내문 | 검토를 거친 결과를 같은 자리에 쓴다 |
 
-비슷한 이름의 이전 초안과 최신본이 섞인 상황에서 출발합니다. 파일이 무엇을 담는지와 결과를 어디에 남겨야 하는지를 폴더와 이름에서 읽을 수 있게 합니다. [작업 공간의 파일명과 폴더 · 공개 부분](https://medium.com/artificial-corner/if-you-use-claude-you-need-this-simple-folder-system-f4f89137cf94)
+9월호 입력 목록에는 `hours = sources/hours-r2.md`를 적는다. 발행일과 적용일이 다를 때도 8월 방문자용 문서를 만들면 옛 시간표를 지정할 수 있다. 스킬에는 달마다 바뀌는 ‘18시’를 넣을 이유가 없다. ‘대상 호의 목록에서 시간표를 읽고, 요일과 시간을 옮긴 뒤 원문의 같은 줄과 대조한다’가 다음 호에도 쓸 수 있는 절차다.
 
-자료를 읽는 도구가 코드 실행 및 여러 형식의 결과물 생성까지 맡는 변화를 살펴봅니다. 결과물에 들어간 내용이 어느 원자료에서 왔는지 확인하는 경로도 함께 점검할 수 있습니다. [NotebookLM과 실행 가능한 결과물](https://medium.com/@mubashirburfat4/notebooklm-just-got-its-biggest-upgrade-ever-heres-what-s-actually-worth-your-time-1997aa4d7dda)
+## 사진 한 장이 빠졌을 때 어디까지 만들까
 
-## 반복할 절차와 도구 선택
+시간표와 사진 12번을 받아 작업을 시작한다. 먼저 대상 호와 시간표의 적용 기간이 겹치는지 보고, 본문에 ‘수요일은 오후 6시에 문을 닫습니다’라고 쓴다. 사진 목록에서 12번의 설명은 찾았지만 필수 표기인 촬영자명이 비어 있다면, 시간표까지 완성한 초안을 남기고 사진은 보류한다. 검토자에게는 ‘9월호 사진 12번의 촬영자명 필요’라는 한 건의 질문이 생긴다. 정답을 모른 채 작가 이름을 추측한 문장은 발행본에 들어가지 않는다.
 
-발표 자료를 만들 때 반복 지침으로 색과 형식을 지정해 결과를 비교한 사용기입니다. 같은 입력을 규칙 적용 전후에 실행하면 바꾸려는 특성이 일관되게 반영되는지 볼 수 있습니다. [같은 입력에 스킬을 적용한 사례 · 공개 부분](https://medium.com/artificial-corner/i-tried-100-claude-skills-these-are-the-best-047f0db71764)
+담당자가 사진 목록을 보충한 뒤 같은 입력으로 다시 만든다. 출력에 새 안내문을 덧붙이면 시간표가 두 번 들어간다. 해당 호의 생성 구역을 통째로 다시 작성하거나, 사람의 편집이 필요한 인사말을 별도 파일로 분리해 마지막에 합친다. 검수할 때는 수요일 시간이 한 번만 나오는지, 사진 바로 아래에 입력 목록의 촬영자명이 붙는지, 8월호 결과가 그대로인지 세 군데를 본다.
 
-같은 직업군에서도 반복하는 작업이 다르다는 점을 각자 만든 스킬로 보여 줍니다. 자신이 매주 수정하는 부분을 찾아 입력과 완성 조건을 적는 것이 스킬 설계의 출발점입니다. [직접 만든 스킬 사례 · 공개 부분](https://medium.com/artificial-corner/we-built-70-claude-skills-these-are-the-best-f68034e32dbb)
+절차가 단순한 동안에는 입력 목록과 짧은 지침 한 장으로 충분하다. 사진마다 표기 조건이 달라져야 할 때만 유형별 지침을 따로 열도록 한다. 이렇게 하면 에이전트가 처리할 맥락의 양도 줄고, 어느 지침 때문에 결과가 달라졌는지도 추적하기 쉽다. [Anthropic의 스킬 작성 지침](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
-비개발자용 환경에서 제한된 동작을 넘어 코드 작업 환경이 필요했던 사례에서 출발합니다. 스킬을 고를 때 그 절차가 실제로 호출할 파일과 도구부터 확인합니다. [Claude Code용 스킬 실험 · 공개 부분](https://medium.com/artificial-corner/i-tried-33-claude-code-skills-these-are-the-best-daf8caf92a2a)
+## 더 읽기
 
-프로젝트 지침, 도구 제약, 컨텍스트 관리, 검증, 장애 복구를 서로 다른 책임으로 나눠 보는 분석입니다. 플랫폼이 일부를 제공하면 남은 부분의 관측과 비용 부담을 확인합니다. [관리형 에이전트와 직접 운영할 계층](https://medium.com/data-science-collective/anthropic-just-shipped-three-of-the-five-harness-layers-for-managed-agent-and-the-other-two-are-on-14979cb4cf00)
-
-고정 순서의 호출로 시작한 작업에 반복과 도구 선택이 생기는 경우를 다룹니다. 필요한 것이 정해진 파이프라인인지, 결과를 보고 다음 행동을 선택할 실행기인지 판단하는 기준이 됩니다. [Deep Agents와 실행 단계](https://pub.towardsai.net/langchain-just-released-deep-agents-and-it-changes-how-you-build-ai-systems-cc2371b04714)
-
-## 모델이 받는 입력
-
-토큰은 항상 단어 하나와 대응하지 않습니다. 단어 일부와 문장부호도 입력 단위가 될 수 있어 같은 글자 수라도 실제 모델 입력 길이는 달라질 수 있습니다. [토큰과 모델 입력 · 공개 부분](https://pub.towardsai.net/if-you-understand-these-5-ai-terms-youre-ahead-of-90-of-people-c7622d353319)
-
-도구 이름을 외우기 전에 신경망과 언어 모델의 기초 개념을 연결해 읽는 입문 자료입니다. 모델의 예측과 그 예측을 받아 실행하는 소프트웨어의 역할을 구분하는 출발점으로 쓸 수 있습니다. [신경망에서 시작하는 AI 개념 · 공개 부분](https://medium.com/lets-code-future/20-most-important-ai-concepts-explained-in-just-20-minute-b7dd3ad2b506)
+- 폴더와 출처를 공유하는 방식은 [작업 공간의 파일명과 폴더 · 공개 부분](https://medium.com/artificial-corner/if-you-use-claude-you-need-this-simple-folder-system-f4f89137cf94), [로컬 우선 노트 앱의 자료 구조](https://kurtis-redux.medium.com/tolaria-the-local-first-open-source-note-app-that-blends-the-best-of-obsidian-and-notion-82a090bc9672), [NotebookLM과 실행 가능한 결과물](https://medium.com/@mubashirburfat4/notebooklm-just-got-its-biggest-upgrade-ever-heres-what-s-actually-worth-your-time-1997aa4d7dda)에서 더 볼 수 있다. 각각 파일명으로 기준 판본을 찾는 문제, 사람이 쓰는 노트와 로컬 파일의 관계, 원자료에서 여러 결과물을 만드는 경우를 다룬다.
+- 반복할 일을 스킬로 묶는 사례는 입력을 고정한 실험 [같은 입력에 스킬을 적용한 사례 · 공개 부분](https://medium.com/artificial-corner/i-tried-100-claude-skills-these-are-the-best-047f0db71764), 직무별 반복 작업 [직접 만든 스킬 사례 · 공개 부분](https://medium.com/artificial-corner/we-built-70-claude-skills-these-are-the-best-f68034e32dbb), 실행 도구가 필요한 사례 [Claude Code용 스킬 실험 · 공개 부분](https://medium.com/artificial-corner/i-tried-33-claude-code-skills-these-are-the-best-daf8caf92a2a)에 있다.
+- 작업 순서를 고정할 수 있는지는 [Deep Agents와 실행 단계](https://pub.towardsai.net/langchain-just-released-deep-agents-and-it-changes-how-you-build-ai-systems-cc2371b04714), 관리형 도구와 직접 맡을 실행 책임은 [관리형 에이전트와 직접 운영할 계층](https://medium.com/data-science-collective/anthropic-just-shipped-three-of-the-five-harness-layers-for-managed-agent-and-the-other-two-are-on-14979cb4cf00)에서 살펴볼 수 있다. 파일이 길어질 때 입력 단위와 예측 모델의 기초를 설명하는 글은 [토큰과 모델 입력 · 공개 부분](https://pub.towardsai.net/if-you-understand-these-5-ai-terms-youre-ahead-of-90-of-people-c7622d353319), [신경망에서 시작하는 AI 개념 · 공개 부분](https://medium.com/lets-code-future/20-most-important-ai-concepts-explained-in-just-20-minute-b7dd3ad2b506)이다.

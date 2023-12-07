@@ -10,11 +10,12 @@
 <meta property='og:description' content="이벤트 루프, 로그, 메시지 브로커의 대기 시간을 분리해 병목의 위치를 찾습니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/node-requests-and-queues/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-02-02T12:00:00+09:00'/><meta property='article:modified_time' content='2026-02-02T12:00:00+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-02-02T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T10:13:53+09:00'/>
 <meta name="twitter:title" content="Node.js 요청이 느릴 때 어느 대기열을 볼까?">
 <meta name="twitter:description" content="이벤트 루프, 로그, 메시지 브로커의 대기 시간을 분리해 병목의 위치를 찾습니다.">
     <link rel="shortcut icon" href="/favicon.png" />
 
+    <link rel="stylesheet" href="/scss/reading-notes.css">
     </head>
     <body class="
     article-page
@@ -186,8 +187,10 @@
 
         <div class="widget--toc">
             <nav id="TableOfContents"><ol>
-<li><a href="#%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EB%A3%A8%ED%94%84%EC%9D%98-%EC%A7%80%EC%97%B0%EA%B3%BC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%A6%9D%EA%B0%80">이벤트 루프의 지연과 메모리 증가</a></li>
-<li><a href="#http-%EC%9D%91%EB%8B%B5-%EC%9D%B4%ED%9B%84%EC%9D%98-%EC%A7%80%EC%97%B0">HTTP 응답 이후의 지연</a></li>
+<li><a href="#%ED%95%98%EB%82%98%EC%9D%98-%EB%B3%B4%EA%B3%A0%EC%84%9C%EC%97%90-%EB%84%A4-%EA%B0%9C%EC%9D%98-%EC%8B%9C%EA%B0%81-%EB%82%A8%EA%B8%B0%EA%B8%B0">하나의 보고서에 네 개의 시각 남기기</a></li>
+<li><a href="#%ED%81%90%EA%B0%80-%EB%B0%80%EB%A0%B8%EB%8B%A4%EB%8A%94-%EA%B2%83%EA%B3%BC-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EB%A3%A8%ED%94%84%EA%B0%80-%EB%A7%89%ED%98%94%EB%8B%A4%EB%8A%94-%EA%B2%83">큐가 밀렸다는 것과 이벤트 루프가 막혔다는 것</a></li>
+<li><a href="#%EC%88%AB%EC%9E%90%EA%B0%80-%EC%A4%84%EC%97%88%EC%9D%84-%EB%95%8C-%EB%8B%A4%EC%8B%9C-%EC%84%B8%EC%96%B4%EC%95%BC-%ED%95%A0-%EA%B2%83">숫자가 줄었을 때 다시 세어야 할 것</a></li>
+<li><a href="#%ED%95%A8%EA%BB%98-%EC%9D%BD%EC%9D%80-%EA%B8%80">함께 읽은 글</a></li>
 </ol></nav>
         </div>
     </section>
@@ -248,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 2분</span>
+                <span class="article-time--reading">읽는 시간 3분</span>
             </div>
 
     </footer>
@@ -259,14 +262,64 @@
 
 </header>
 
-    <section class="article-content">
-<p>사진 목록을 요청했는데 브라우저가 오래 기다립니다. 서버에서 CPU가 바빴을 수도 있고, 애플리케이션에 도착하기 전에 기다렸을 수도 있습니다. HTTP 요청 경로를 다룬 글과 OpenTelemetry 글을 연결하면, 브라우저에서 본 시간과 서버 내부의 한 구간을 같은 값으로 착각하지 않을 수 있습니다. 요청 식별자를 남기고 같은 시각의 트레이스·로그를 대조합니다. <a href="https://codebyumar.medium.com/only-1-of-developers-truly-understand-what-happens-behind-every-http-request-e7270549b83b">HTTP 요청이 지나는 경로 · 미리보기</a> · <a href="https://medium.com/@connect.hashblock/nestjs-opentelemetry-observability-from-day-one-5d307f4d46f2">NestJS 트레이스와 로그 연결</a></p>
-<h2 id="이벤트-루프의-지연과-메모리-증가">이벤트 루프의 지연과 메모리 증가</h2>
-<p>외부 응답을 기다리는 요청이 많다고 이벤트 루프가 반드시 막히는 것은 아닙니다. 이벤트 루프 튜닝 글은 사용률과 지연을 측정한 뒤 CPU 작업을 분리하고, 스트림에서 생산 속도를 조절하는 순서로 접근합니다. 느린 소비자에게 데이터를 계속 쌓아 주면 처리량이 조금 올라가는 동안 메모리는 더 빠르게 불어날 수 있습니다. <a href="https://medium.com/@Nexumo_/7-node-js-event-loop-tuning-secrets-for-web-scale-backends-f64cf04c9599">이벤트 루프 지연과 역압</a></p>
-<p>노드가 며칠 후에만 느려진다면 요청이 끝나도 남아 있는 객체를 살펴봅니다. 메모리 누수 글의 타이머처럼 콜백이 참조를 붙들면 수명이 끝난 작업도 수집되지 않을 수 있습니다. 요청마다 상세 로그를 동기적으로 만드는 비용도 따로 측정합니다. 본문 전체를 복사하는 대신 진단에 쓸 경로, 응답 코드, 시간, 요청 식별자 정도로 시작하면 비용과 노출 범위를 줄일 수 있습니다. <a href="https://medium.com/@connect.hashblock/10-common-mistakes-that-cause-memory-leaks-in-node-js-51e5b917c2ce">타이머와 남은 참조</a> · <a href="https://article.arunangshudas.com/how-to-log-every-api-call-without-slowing-down-your-server-8d3437bf7a33">API 호출 로깅의 비용</a></p>
-<h2 id="http-응답-이후의-지연">HTTP 응답 이후의 지연</h2>
-<p>요청을 큐에 넣고 접수 번호를 돌려준다면 애플리케이션의 응답 시간과 실제 작업 완료까지의 시간이 갈라집니다. 브로커를 비교할 때에는 소비가 느려졌을 때 쌓이는 양, 이전 메시지를 다시 읽어야 하는지, 실패 후 중복 처리 비용을 먼저 적습니다. 한 서비스의 청구 금액이 다른 트래픽 패턴에서도 그대로 반복된다고 가정하면 판단을 그르칠 수 있습니다. <a href="https://medium.com/@speedcraft21/kafka-vs-rabbitmq-vs-aws-sqs-i-lost-30k-choosing-wrong-3c5d9980efc9">Kafka·RabbitMQ·SQS 선택 경험 · 미리보기</a></p>
-<p>Node.js 최적화에 관한 아래 저장 주소에는 저자 삭제 표시가 남아 있습니다. 해당 글의 성능 수치는 비교에서 제외했습니다. <a href="https://medium.com/@diyasanjaysatpute147/10-node-js-tricks-that-made-my-apps-30x-faster-3a69b3318867">저장된 Node.js 최적화 글 주소 · 삭제 표시</a></p>
+    <section class="article-content reading-notes">
+<p>보고서 생성 버튼을 누른 사용자가 “거의 1초나 걸린다”고 합니다. 웹 서버의 평균 응답 시간은 20ms입니다. 두 관측은 동시에 맞을 수 있습니다. 웹 서버가 일감을 접수한 시각과 사용자가 완성된 보고서를 받을 수 있는 시각은 다릅니다.</p>
+<h2 id="하나의-보고서에-네-개의-시각-남기기">하나의 보고서에 네 개의 시각 남기기</h2>
+<p>다음은 실제 측정치가 아닌 계산 예시입니다. 웹 요청에는 요청 ID를, 큐와 워커에는 같은 작업 ID를 남겼다고 합시다. 여러 서버에서 얻은 절대 시각을 뺄 때는 시계가 맞는지도 확인해야 합니다.</p>
+<div class="reading-table"><table>
+<thead>
+<tr>
+<th>같은 작업의 기록</th>
+<th>요청을 받은 뒤 경과한 시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>웹 서버가 요청을 받음</td>
+<td>0ms</td>
+</tr>
+<tr>
+<td>큐 접수를 확인하고 HTTP 202 응답</td>
+<td>20ms</td>
+</tr>
+<tr>
+<td>워커가 작업 실행을 시작</td>
+<td>820ms</td>
+</tr>
+<tr>
+<td>결과 파일 저장 완료</td>
+<td>900ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 요청의 웹 처리 구간은 20ms, 큐 접수 후 실행 시작까지는 800ms, 워커가 결과를 만들기까지는 80ms입니다. 사용자가 보는 900ms에서 가장 큰 구간은 큐 대기입니다. 결과가 저장된 뒤 폴링으로 화면을 갱신한다면 사용자가 기다리는 시간에는 폴링 간격도 더해질 수 있습니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/queue-time.webp" aria-label="900ms 중 접수 20ms, 대기 800ms, 워커 처리 80ms를 같은 축에 놓은 예시 · 원본 크기로 보기"><img src="/img/development-notes/queue-time.webp" alt="900ms 중 접수 20ms, 대기 800ms, 워커 처리 80ms를 같은 축에 놓은 예시" width="1240" height="660" loading="lazy" decoding="async"></a><figcaption>가장 긴 파란 구간 동안 워커는 아직 이 보고서의 계산을 시작하지 않았습니다.</figcaption></figure>
+<h2 id="큐가-밀렸다는-것과-이벤트-루프가-막혔다는-것">큐가 밀렸다는 것과 이벤트 루프가 막혔다는 것</h2>
+<p>먼저 요청이 뜸한 동안에도 대기열이 줄어드는지, 워커가 해당 큐를 구독하고 있는지 봅니다. 일부 작업만 오래 걸리면 개별 실행 시간의 분포와 입력 크기를 대조합니다. 외부 파일 서버 응답을 기다리는 워커와 CPU로 보고서를 압축하는 워커는 모두 ‘실행 중’이지만 늘려야 할 자원이 다릅니다.</p>
+<p>Node 프로세스에서는 <code>monitorEventLoopDelay()</code>로 이벤트 루프가 제때 돌아오지 못한 시간을 관측할 수 있습니다. 아래 조각은 조사할 프로세스에 하나만 설치해 일정 기간마다 해당 기간의 지연을 읽는 예입니다. 출력값의 단위는 나노초이므로 밀리초로 바꿉니다.</p>
+<pre><code class="language-js">import { monitorEventLoopDelay } from &quot;node:perf_hooks&quot;;
+
+const delay = monitorEventLoopDelay({ resolution: 20 });
+delay.enable();
+const interval = setInterval(() =&gt; {
+  console.log({ loopDelayP99Ms: delay.percentile(99) / 1e6 });
+  delay.reset();
+}, 10_000);
+interval.unref();
+</code></pre>
+<p>이 값은 특정 보고서 한 건의 CPU 사용 시간이 아닙니다. 같은 시간대에 대용량 동기 계산, 로그 직렬화, 가비지 컬렉션 등 무엇이 있었는지를 좁히는 단서입니다. 요청 본문을 통째로 로그에 넣는 방식은 관측 자체가 처리 시간을 늘릴 수 있습니다. <a href="https://nodejs.org/api/perf_hooks.html">Node.js 이벤트 루프 지연 측정</a> · <a href="https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop">이벤트 루프와 워커 풀</a></p>
+<h2 id="숫자가-줄었을-때-다시-세어야-할-것">숫자가 줄었을 때 다시 세어야 할 것</h2>
+<p>보고서 100건을 넣어 워커 수를 바꿨다면 대기 시간뿐 아니라 고유한 작업의 접수·시작·완료 건수를 대조합니다. 워커가 결과를 저장한 직후 종료되고 메시지를 다시 받는 경우도 포함합니다. 대기열은 빨리 줄었지만 결과가 누락되거나 알림이 두 번 갔다면 해결한 문제가 달라진 것입니다. 브로커 선택이나 워커 증설은 이 관측에서 실제로 밀린 구간과 필요한 재전송 보장을 확인한 뒤 판단할 수 있습니다.</p>
+<h2 id="함께-읽은-글">함께 읽은 글</h2>
+<details class="reading-references"><summary>참고 링크 7개 보기</summary>
+
+<ul>
+<li><strong>요청과 실행 관측</strong>  <a href="https://codebyumar.medium.com/only-1-of-developers-truly-understand-what-happens-behind-every-http-request-e7270549b83b">HTTP 요청이 지나는 경로 · 미리보기</a> · <a href="https://medium.com/@Nexumo_/7-node-js-event-loop-tuning-secrets-for-web-scale-backends-f64cf04c9599">이벤트 루프 지연과 역압</a> · <a href="https://medium.com/@connect.hashblock/nestjs-opentelemetry-observability-from-day-one-5d307f4d46f2">NestJS 트레이스와 로그 연결</a></li>
+<li><strong>기록 비용과 메모리 수명</strong>  <a href="https://article.arunangshudas.com/how-to-log-every-api-call-without-slowing-down-your-server-8d3437bf7a33">API 호출 로깅의 비용</a> · <a href="https://medium.com/@connect.hashblock/10-common-mistakes-that-cause-memory-leaks-in-node-js-51e5b917c2ce">타이머와 남은 참조</a></li>
+<li><strong>브로커 선택</strong>  <a href="https://medium.com/@speedcraft21/kafka-vs-rabbitmq-vs-aws-sqs-i-lost-30k-choosing-wrong-3c5d9980efc9">Kafka·RabbitMQ·SQS 선택 경험 · 미리보기</a></li>
+<li><strong>삭제 표시가 남은 주소</strong>  <a href="https://medium.com/@diyasanjaysatpute147/10-node-js-tricks-that-made-my-apps-30x-faster-3a69b3318867">저장된 Node.js 최적화 글 주소 · 삭제 표시</a></li>
+</ul>
+</details>
 </section>
 
 

@@ -7,25 +7,40 @@ categories: ["Software"]
 tags: ["개발 노트"]
 ---
 
-도서관에서 대출일과 반납일을 기록한다면 ‘책’이라는 이름만으로는 행의 의미가 정해지지 않습니다. 같은 판본이 두 권 있을 때 어떤 실물을 빌렸는지, 과거 대출 기록까지 남겨야 하는지를 정해야 합니다. 스키마 다이어그램을 그리기 전에 이처럼 나중에 답해야 할 질문을 먼저 적어 봅니다.
+도서관에 같은 판본이 두 권 있고 한 권은 대출 중입니다. 누군가 반납한 순간에는 예전 대출을 이력에 남기면서 그 책을 다시 빌려줄 수 있어야 합니다. 이제 두 사서가 동시에 같은 책의 대출 버튼을 누른다고 해봅시다. **화면에 ‘대출 가능’이라고 뜬 사실만으로 두 대출 중 하나를 막을 수 있을까요?**
 
-## 사실 하나가 몇 행에 저장될까
+## 판본과 실물과 대출 기록은 서로 다른 행입니다
 
-한 번의 대출은 하나의 실물과 한 명의 대출자를 참조합니다. 한 이용자가 여러 권을 빌리더라도 실물 식별자를 쉼표로 이어 붙이기보다 대출을 행으로 표현하면 각각의 관계에 외래 키와 제약을 적용할 수 있습니다.
+판본에는 제목과 저자를, 실물에는 서가에서 스캔하는 고유 바코드를 둡니다. 대출 기록은 실물 한 권, 대출자 한 명, 대출·반납 시각을 가리킵니다. 제목이 같은 책 두 권은 각각 빌려줄 수 있지만 바코드가 같은 실물 한 권에는 ‘아직 반납하지 않은 대출’이 최대 하나여야 합니다.
 
-- 주문과 주문 항목을 예로 들어 한 열에 여러 식별자를 넣을 때 잃는 참조 무결성을 설명합니다. [관계 수와 외래 키 위치 · 공개 미리보기](https://medium.com/beyond-localhost/sql-database-schema-design-one-to-one-one-to-many-many-to-many-and-foreign-keys-d207960028ec)
-- 여러 운영 스키마를 리뷰한 저자는 키와 정규화 규칙을 갖춘 설계라도 실제 조회와 변경이 시작된 뒤 문제가 드러날 수 있다고 설명합니다. [정규형을 갖춘 스키마도 실패하는 이유 · 공개 미리보기](https://medium.com/javarevisited/how-i-design-database-schemas-as-a-senior-developer-for-better-results-ae5cf17e575d)
-- 중복을 줄이는 설계로 시작한 뒤 실제 측정에서 느린 연산이 확인됐을 때 특정 조회를 위해 중복을 도입하는 접근입니다. [정규화와 비정규화의 시점 · 공개 미리보기](https://medium.com/production-ready/how-i-design-database-schemas-that-scale-normalisation-denormalisation-and-when-to-break-the-26f2a187a678)
-- 레이크하우스, 단계별 정제, 이벤트 흐름은 서로 다른 문제에 적용될 수 있습니다. 도구 이름보다 소유권과 흐름을 먼저 놓고 비교합니다. [데이터 아키텍처 패턴이 답하는 질문 · 공개 미리보기](https://medium.com/data-science-collective/the-12-data-architecture-patterns-every-data-engineer-should-master-in-2026-3598315879c0)
+| 실물 | 대출자 | 반납 시각 | 허용 여부 |
+|---|---|---|---|
+| C17 | 민 | 어제 14시 | 이력으로 보존 |
+| C17 | 지우 | NULL | 현재 대출로 허용 |
+| C17 | 하늘 | NULL | 현재 대출과 충돌 |
+| C18 | 하늘 | NULL | 다른 실물이므로 허용 |
 
-## 한 요청에 필요한 데이터와 권한
+`UNIQUE(copy_id)`는 반납된 행까지 제약해 두 번째 대출을 막습니다. PostgreSQL의 기본 NULL 처리에서 `UNIQUE(copy_id, returned_at)`는 반대로 반납 시각이 NULL인 행 여러 개를 허용합니다. 필요한 조건은 전체 이력에서 중복을 막는 것이 아니라 **현재 대출인 행에만** 유일성을 적용하는 것입니다.
 
-목록 화면이 읽을 열과 행을 정하고, 해당 사용자가 볼 수 있는 행인지도 같은 경로에서 확인합니다. 집계 SQL은 중간 결과에 사건의 이름을 붙여 두면 어떤 조건 때문에 건수가 달라졌는지 좁히기 쉽습니다.
+## 부분 유일 인덱스로 경쟁 조건 막기
 
-- 여러 하위 쿼리와 시행 시점을 알기 어려운 필터 때문에 지표의 오류를 찾기 힘들었던 사례입니다. [중간 결과에 이름을 붙이는 SQL · 공개 미리보기](https://medium.com/codetodeploy/the-sql-habit-that-quietly-made-me-a-better-developer-5e6213d043ca)
-- 필드가 많은 테이블에서 화면이 요구하는 몇 개의 값만 반환하는 예로 데이터베이스의 불필요한 일을 찾습니다. [SQL이 읽고 반환하는 열 줄이기 · 공개 미리보기](https://cachecowboy.medium.com/sql-tricks-every-backend-engineer-should-know-ad733c100488)
-- 요청을 클라이언트에서 저장소까지 따라가며 각 계층이 막으려는 고장을 중심으로 설계 개념을 설명합니다. [요청 하나가 지나는 시스템 구성 · 공개 미리보기](https://medium.com/womenintechnology/28-core-system-design-concepts-explained-through-the-failures-they-prevent-35af0377520f)
-- 인덱스를 선택하는 비용, 트랜잭션과 MVCC, 백업과 특정 시점 복구를 데이터베이스의 서로 다른 책임으로 나눕니다. [실행 계획, 동시성, 복구를 함께 읽기](https://medium.com/@abineshsiva1998/system-design-zero-to-architect-part-7-databases-data-models-schema-design-indexes-query-18984dc275ed)
-- 외부 로그인 뒤 누구인지 확인하는 일과 어떤 작업을 허용할지 결정하는 일이 어떻게 다른지 설명합니다. [인증과 인가에서 답하는 질문 · 공개 미리보기](https://medium.com/@TusharKanjariya/authentication-concepts-every-developer-gets-wrong-c09ace851e8b)
-- 인증된 요청이라도 그 사용자가 요청한 계정이나 리소스를 읽을 수 있는지 별도 판정이 필요하다는 사례를 다룹니다. [API에서 객체별 권한을 확인하는 이유 · 공개 미리보기](https://medium.com/codetodeploy/i-asked-100-senior-engineers-one-api-security-question-most-got-it-wrong-38bf1c3a1184)
-- 중간 실패와 사용자 간 데이터 분리가 있는 작은 과제를 고르면 저장 모델과 오류 처리의 선택 이유를 연습할 수 있습니다. [백엔드 연습 문제에 실패 조건 넣기 · 공개 미리보기](https://medium.com/me-n-stack-development/stop-following-tutorials-build-these-5-backend-projects-instead-4e69a1718cbf)
+```sql
+CREATE UNIQUE INDEX loans_one_active_per_copy
+    ON loans (copy_id)
+    WHERE returned_at IS NULL;
+```
+
+`copy_id`는 NULL을 허용하지 않고 실물 테이블을 참조한다고 가정합니다. 두 트랜잭션이 C17에 현재 대출을 넣으면, 먼저 성공한 트랜잭션의 종료 결과에 따라 다른 쪽의 INSERT가 결정됩니다. 먼저 커밋했다면 둘째는 유일성 위반을 받습니다. 먼저 롤백했다면 둘째가 성공할 수 있습니다. 애플리케이션에서는 이 인덱스의 충돌을 ‘이미 대출된 실물’로 처리할 수 있습니다. [PostgreSQL 부분 인덱스](https://www.postgresql.org/docs/current/indexes-partial.html)
+
+반납할 때는 열려 있는 대출 한 행의 `returned_at`을 채웁니다. 그 행은 인덱스 조건에서 빠지고 이력에는 남습니다. 매번 조회해 ‘대출 중이면 거절’하는 선행 검사는 화면 안내에 쓸 수 있지만, 검사 직후 다른 요청이 들어오는 경우까지 보장해 주지는 않습니다.
+
+## 같은 스키마라도 조회 질문이 바뀌면
+
+현재 대출자를 찾는 조건은 `copy_id = … AND returned_at IS NULL`이어서 위 인덱스와 맞습니다. 한 독자의 과거 대출 내역을 최근순으로 보는 화면은 다른 질문입니다. 이때 읽는 행 수와 정렬 비용을 `EXPLAIN (ANALYZE, BUFFERS)`를 붙인 SELECT로 확인합니다. 실제 데이터 분포에서 시간이 많이 든다면 대출자와 대출 시각을 대상으로 한 인덱스를 검토합니다. 실물별 유일성을 보장한다는 사실만으로 독자별 이력 조회도 빨라지지는 않습니다. [PostgreSQL 실행 계획 읽기](https://www.postgresql.org/docs/current/using-explain.html)
+
+이 설계가 맞는지는 네 동작으로 확인할 수 있습니다. 같은 판본의 서로 다른 실물 대출은 둘 다 성공해야 합니다. 같은 실물의 동시 대출은 하나만 커밋되어야 합니다. 반납 후 다시 빌릴 수 있어야 하고, 앞서 끝난 대출의 대출자와 시각도 여전히 조회되어야 합니다.
+
+## 함께 읽은 글
+
+- **모델과 관계**  [관계 수와 외래 키 위치 · 공개 미리보기](https://medium.com/beyond-localhost/sql-database-schema-design-one-to-one-one-to-many-many-to-many-and-foreign-keys-d207960028ec) · [정규형을 갖춘 스키마도 실패하는 이유 · 공개 미리보기](https://medium.com/javarevisited/how-i-design-database-schemas-as-a-senior-developer-for-better-results-ae5cf17e575d) · [정규화와 비정규화의 시점 · 공개 미리보기](https://medium.com/production-ready/how-i-design-database-schemas-that-scale-normalisation-denormalisation-and-when-to-break-the-26f2a187a678) · [데이터 아키텍처 패턴이 답하는 질문 · 공개 미리보기](https://medium.com/data-science-collective/the-12-data-architecture-patterns-every-data-engineer-should-master-in-2026-3598315879c0)
+- **조회와 접근 권한**  [중간 결과에 이름을 붙이는 SQL · 공개 미리보기](https://medium.com/codetodeploy/the-sql-habit-that-quietly-made-me-a-better-developer-5e6213d043ca) · [SQL이 읽고 반환하는 열 줄이기 · 공개 미리보기](https://cachecowboy.medium.com/sql-tricks-every-backend-engineer-should-know-ad733c100488) · [요청 하나가 지나는 시스템 구성 · 공개 미리보기](https://medium.com/womenintechnology/28-core-system-design-concepts-explained-through-the-failures-they-prevent-35af0377520f) · [실행 계획, 동시성, 복구를 함께 읽기](https://medium.com/@abineshsiva1998/system-design-zero-to-architect-part-7-databases-data-models-schema-design-indexes-query-18984dc275ed) · [인증과 인가에서 답하는 질문 · 공개 미리보기](https://medium.com/@TusharKanjariya/authentication-concepts-every-developer-gets-wrong-c09ace851e8b) · [API에서 객체별 권한을 확인하는 이유 · 공개 미리보기](https://medium.com/codetodeploy/i-asked-100-senior-engineers-one-api-security-question-most-got-it-wrong-38bf1c3a1184) · [백엔드 연습 문제에 실패 조건 넣기 · 공개 미리보기](https://medium.com/me-n-stack-development/stop-following-tutorials-build-these-5-backend-projects-instead-4e69a1718cbf)
