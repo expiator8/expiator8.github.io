@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="414" viewBox="0 0 720 414" role="img" aria-labelledby="title desc">
+<title id="title">사진 40장의 이름을 바꾸기 전</title><desc id="desc">사진 40장의 이름을 바꾸기 전. 목록 조회, 원본 경로와 내용 지문 수집, 계획 검토, 이전 이름과 새 이름을 짝짓기, 충돌 검사, 중복되거나 이미 있는 이름 제외, 변경 직전, 원본 지문과 목적지 다시 확인.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="414" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">예시</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">사진 40장의 이름을 바꾸기 전</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<path d="M62 126 L62 202" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="126" r="22" fill="#172f43"/>
+<text x="62" y="134" font-size="22" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="105" y="96" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="134" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">목록 조회</text>
+<text x="324" y="134" font-size="22" font-weight="500" fill="#476177" text-anchor="start">원본 경로와 내용 지문 수집</text>
+<path d="M62 202 L62 278" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="202" r="22" fill="#172f43"/>
+<text x="62" y="210" font-size="22" font-weight="700" fill="white" text-anchor="middle">2</text>
+<rect x="105" y="172" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="210" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">계획 검토</text>
+<text x="324" y="210" font-size="22" font-weight="500" fill="#476177" text-anchor="start">이전 이름과 새 이름을 짝짓기</text>
+<path d="M62 278 L62 354" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="278" r="22" fill="#172f43"/>
+<text x="62" y="286" font-size="22" font-weight="700" fill="white" text-anchor="middle">3</text>
+<rect x="105" y="248" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="286" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">충돌 검사</text>
+<text x="324" y="286" font-size="22" font-weight="500" fill="#476177" text-anchor="start">중복되거나 이미 있는 이름 제외</text>
+<circle cx="62" cy="354" r="22" fill="#007364"/>
+<text x="62" y="362" font-size="22" font-weight="700" fill="white" text-anchor="middle">4</text>
+<rect x="105" y="324" width="588" height="60" rx="12" fill="#d4f4e9"/>
+<text x="124" y="362" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">변경 직전</text>
+<text x="324" y="362" font-size="22" font-weight="500" fill="#007364" text-anchor="start">원본 지문과 목적지 다시 확인</text>
+</g>
+</svg>
