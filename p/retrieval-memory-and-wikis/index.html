@@ -10,7 +10,7 @@
 <meta property='og:description' content="RAG와 개인 위키를 자료 갱신 빈도, 질문 반복 횟수, 답변 검증 비용으로 비교합니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/retrieval-memory-and-wikis/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-08-26T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T12:13:38+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2025-05-12T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-14T16:55:00+09:00'/>
 <meta name="twitter:title" content="검색할 자료와 미리 정리할 지식을 고르는 기준">
 <meta name="twitter:description" content="RAG와 개인 위키를 자료 갱신 빈도, 질문 반복 횟수, 답변 검증 비용으로 비교합니다.">
     <link rel="shortcut icon" href="/favicon.png" />
@@ -190,7 +190,6 @@
 <li><a href="#%EB%AC%B8%EC%84%9C-%EC%84%B8-%EA%B0%9C%EB%A1%9C-%EB%A8%BC%EC%A0%80-%ED%8B%80%EB%A0%A4-%EB%B3%B4%EA%B8%B0">문서 세 개로 먼저 틀려 보기</a></li>
 <li><a href="#%EA%B2%80%EC%83%89%ED%95%A0-%EB%95%8C%EB%A7%88%EB%8B%A4-%EC%B0%BE%EC%9D%84%EA%B9%8C-%EB%AF%B8%EB%A6%AC-%ED%91%9C%EB%A5%BC-%EB%A7%8C%EB%93%A4%EA%B9%8C">검색할 때마다 찾을까, 미리 표를 만들까</a></li>
 <li><a href="#%EA%B7%BC%EA%B1%B0%EB%A5%BC-%EC%B0%BE%EC%9D%80-%EB%B9%84%EC%9C%A8%EA%B3%BC-%EB%8B%B5%EB%B3%80%EC%9D%98-%EC%A0%95%ED%99%95%EB%8F%84%EB%A5%BC-%EB%82%98%EB%88%A0-%EC%9E%AC%EA%B8%B0">근거를 찾은 비율과 답변의 정확도를 나눠 재기</a></li>
-<li><a href="#%EB%8D%94-%EC%9D%BD%EA%B8%B0">더 읽기</a></li>
 </ol></nav>
         </div>
     </section>
@@ -237,7 +236,7 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                <time class="article-time--published" datetime="2026-08-26T12:00:00+09:00">Aug 26, 2026</time>
+                <time class="article-time--published" datetime="2025-05-12T12:00:00+09:00">May 12, 2025</time>
             </div>
 
 
@@ -251,7 +250,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 4분</span>
+                <span class="article-time--reading">읽는 시간 7분</span>
             </div>
 
     </footer>
@@ -263,9 +262,9 @@
 </header>
 
     <section class="article-content reading-notes">
-<p>수강생이 “오늘 신청한 온라인 수업은 몇 시간 전까지 취소할 수 있나요?”라고 물었습니다. 검색 결과에는 48시간과 24시간이 모두 나옵니다. 두 숫자를 나란히 인용해도 이용자는 취소 시점을 정할 수 없습니다. 검색이 맞는 자료를 가져왔는지와 답변이 그 자료를 올바른 대상에 적용했는지를 따로 살펴야 합니다.</p>
+<p>수강생이 “오늘 신청한 온라인 수업은 몇 시간 전까지 취소할 수 있나요?”라고 물었습니다. 검색 결과에는 48시간과 24시간이 모두 나옵니다. 두 숫자를 나란히 인용해 답해도 수강생은 언제까지 취소해야 하는지 정할 수 없습니다. 그래서 두 가지를 따로 살펴야 합니다. 검색이 맞는 자료를 가져왔는지, 그리고 답변이 그 자료를 이 수강생의 경우에 맞게 적용했는지입니다.</p>
 <h2 id="문서-세-개로-먼저-틀려-보기">문서 세 개로 먼저 틀려 보기</h2>
-<p>아래 규정은 실험용 가상 자료입니다. A는 4월 말까지 온라인 신청에 적용한 옛 공지로 기한이 48시간입니다. B는 5월 1일 이후 신청분부터 적용하도록 개정한 온라인 공지로 기한이 24시간입니다. C는 개정일과 무관하게 현장 수업에 적용하는 별도 규정입니다. 세 문서에 모두 ‘수업 취소’라는 표현이 있으므로 유사한 문장을 찾는 것만으로는 정답이 결정되지 않습니다.</p>
+<p>표현은 비슷하지만 적용 대상이 다른 문서 몇 개로 먼저 시험하면, 검색과 답변이 어디서 틀리는지 볼 수 있습니다. 아래 규정은 실험용 가상 자료입니다. A는 4월 말까지의 온라인 신청에 적용한 옛 공지로, 기한이 48시간입니다. B는 5월 1일 이후 신청분부터 적용하도록 개정한 온라인 공지로, 기한이 24시간입니다. C는 개정일과 무관하게 현장 수업에 적용하는 별도 규정입니다. 세 문서 모두 ‘수업 취소’라는 표현을 쓰므로, 질문과 비슷한 문장을 찾는 것만으로는 정답 문서가 정해지지 않습니다.</p>
 <div class="reading-table"><table>
 <thead>
 <tr>
@@ -292,26 +291,21 @@
 </tr>
 </tbody>
 </table></div>
-<p>검색 후보가 A와 C뿐이면 생성 모델에게 답변 문체를 다시 가르쳐도 첫 질문의 24시간을 근거 있게 알아낼 수 없습니다. 후보에 B가 있는데도 A를 인용했다면 다음 단계의 문제입니다. 수업 형태, 시행일, 질문의 신청일을 맞춰 읽는지 점검합니다.</p>
+<p>검색 후보가 A와 C뿐이면, 답변 모델에게 문체를 아무리 다시 가르쳐도 첫 질문의 답인 24시간을 근거 있게 알아낼 수 없습니다. 이때 고칠 곳은 검색입니다. 후보에 B가 있었는데도 A를 인용했다면 그다음 단계, 즉 답변을 만드는 단계의 문제입니다. 모델이 수업 형태, 시행일, 질문 속 신청일을 맞춰 읽는지 점검합니다.</p>
 <figure class="reading-figure"><a href="/img/development-notes/retrieval-scope.webp" aria-label="이전 규정 A와 현장 수업 규정 C를 제외하고 현행 온라인 규정 B를 선택하는 예시 · 원본 크기로 보기"><img src="/img/development-notes/retrieval-scope.webp" alt="이전 규정 A와 현장 수업 규정 C를 제외하고 현행 온라인 규정 B를 선택하는 예시" width="1240" height="698" loading="lazy" decoding="async"></a><figcaption>세 문서 모두 ‘취소’를 언급합니다. 날짜와 수업 형태까지 맞는 문서를 찾아야 24시간이라는 답을 쓸 수 있습니다.</figcaption></figure>
 <h2 id="검색할-때마다-찾을까-미리-표를-만들까">검색할 때마다 찾을까, 미리 표를 만들까</h2>
-<p>공지 세 개를 한 번만 물어본다면 원문을 바로 찾아 적용 대상을 대조하는 편이 빠릅니다. 같은 문의가 매주 들어오면 위키에 ‘수업 형태·적용 시작일·적용 종료일·무엇을 기준일로 삼는지·원문 위치’ 표를 만들어 둘 수 있습니다. 재질문 때 같은 비교를 반복하지 않아도 되는 대신, 새 공지가 들어오면 표도 갱신해야 합니다. 원문에 따라 답이 변할 수 있는 항목에는 마지막으로 확인한 판본을 남깁니다.</p>
-<p>위키 표를 만들었다면 일부러 B를 다음 판본으로 교체해 봅니다. 원문은 바뀌고 표가 그대로인 동안 시스템이 낡은 답을 확신하는지, 새 판본을 발견해 답변을 멈추거나 원문으로 확인하는지 관찰합니다. 자료가 자주 바뀌는 주제에는 이 갱신 비용이 중요합니다.</p>
-<p>개정 공지가 나올 때 운영자에게 먼저 알려야 한다면 일이 하나 더 생깁니다. 수강생의 질문을 받아 B를 찾는 검색이나, A와 B의 적용일을 정리해 둔 위키만으로는 누구에게도 알림이 가지 않습니다. 새 판본을 감지한 작업이 달라진 조건을 찾아 운영자용 검토 항목을 만들도록 정할 수 있습니다. 이 작업을 같은 판본에 두 번 실행해도 검토 항목은 한 건이어야 합니다. 검색의 결과는 근거 문서, 위키의 결과는 비교표, 자동 작업의 결과는 확인할 항목이라고 정해 두면 어느 단계에서 중복이 생겼는지 찾기 쉽습니다.</p>
+<p>질문할 때마다 관련 원문을 검색해 답변에 활용하는 방식을 RAG(retrieval-augmented generation, 검색 증강 생성)라고 합니다. 이 방식과 자주 묻는 내용을 위키에 미리 정리해 두는 방식 중 어느 쪽이 나은지는, 같은 질문이 얼마나 반복되는지와 자료가 얼마나 자주 바뀌는지에 달려 있습니다. 공지 세 개에 대해 한 번만 묻는다면 원문을 바로 찾아 적용 대상을 대조하는 편이 빠릅니다. 같은 문의가 매주 들어오면 위키에 표를 만들어 둘 수 있습니다. 표에는 수업 형태, 적용 시작일, 적용 종료일, 무엇을 기준일로 삼는지, 원문 위치를 적습니다. 재질문 때 같은 비교를 반복하지 않아도 되는 대신, 새 공지가 들어오면 표도 갱신해야 합니다. 원문에 따라 답이 달라질 수 있는 항목에는 마지막으로 확인한 판본을 남깁니다. 위키의 주장마다 원문 위치와 판본을 붙여 두는 방법은 <a href="/p/llm-wiki-authoring-sources/">LLM 위키에 원문과 해석을 함께 남기는 방법</a>에서 자세히 다뤘습니다.</p>
+<p>위키 표를 만들었다면 일부러 B를 다음 판본으로 교체해 봅니다. 원문은 바뀌었는데 표는 그대로인 상태에서 시스템을 관찰합니다. 낡은 답을 그대로 확신하는지, 아니면 새 판본을 발견해 답변을 멈추거나 원문으로 다시 확인하는지 봅니다. 자료가 자주 바뀌는 주제에는 이 갱신 비용이 중요합니다.</p>
+<p>개정 공지가 나올 때 운영자에게 먼저 알려야 한다면 일이 하나 더 생깁니다. 수강생의 질문을 받아 B를 찾는 검색이나, A와 B의 적용일을 정리해 둔 위키만으로는 누구에게도 알림이 가지 않습니다. 이때는 새 판본을 감지하는 자동 작업을 두고, 그 작업이 달라진 조건을 찾아 운영자용 검토 항목을 만들게 할 수 있습니다. 이 작업은 같은 판본에 두 번 실행해도 검토 항목을 한 건만 만들어야 합니다(멱등성, idempotency). 검색의 결과는 근거 문서, 위키의 결과는 비교표, 자동 작업의 결과는 확인할 항목이라고 정해 두면, 어느 단계에서 중복이 생겼는지 찾기 쉽습니다.</p>
 <h2 id="근거를-찾은-비율과-답변의-정확도를-나눠-재기">근거를 찾은 비율과 답변의 정확도를 나눠 재기</h2>
-<p>규정을 아는 사람이 질문 10개와 정답 문서, 기대 행동을 먼저 정한다고 합시다. 상위 세 후보 중 정답 문서가 한 개라도 들어온 질문이 8개라면 이 실험의 <strong>상위 3개 적중률</strong>은 8/10입니다. 그중 최종 답도 맞은 질문이 6개라면 나머지 2개는 검색 결과가 있었는데도 적용을 잘못한 경우입니다. 실제 측정치가 아니라 평가표를 읽는 예입니다. 답을 보류해야 하는 입력은 별도로 세어, 무조건 대답하는 시스템이 높은 점수를 얻지 않도록 합니다.</p>
-<p>대규모 RAG의 공개 구현도 중복 제거, 검색 후보 결합, 재정렬, 근거 확인을 나눕니다. 작은 규정집으로 시작해도 어느 단계가 실패했는지 나눠 기록하는 원리는 같습니다. <a href="https://github.com/FareedKhan-dev/rag-zero-hallucinations">Fareed Khan의 RAG 예제 코드</a></p>
-<p>Fareed Khan은 근거가 있는 질문과 없는 질문을 각각 100개씩 준비했습니다. 아래 표의 오른쪽 열은 시스템이 답변을 보류한 횟수입니다. 아래 칸의 98건은 근거 없는 답을 피한 경우이고, 위 칸의 54건은 문서에 근거가 있는데도 답을 내놓지 못한 경우입니다. 취소 안내를 운영한다면 잘못된 기한을 알려 준 횟수와 규정이 있는데도 상담원에게 돌린 횟수를 함께 봐야 합니다.</p>
-<figure class="reading-figure"><a href="/img/development-notes/fareed-khan-rag-confusion.png" aria-label="Fareed Khan의 평가 결과. 답할 수 있는 질문은 46건에 답하고 54건을 보류했고, 답할 수 없는 질문에도 2건은 답하고 98건을 보류했다. · 원본 크기로 보기"><img src="/img/development-notes/fareed-khan-rag-confusion.png" alt="Fareed Khan의 평가 결과. 답할 수 있는 질문은 46건에 답하고 54건을 보류했고, 답할 수 없는 질문에도 2건은 답하고 98건을 보류했다." width="601" height="448" loading="lazy" decoding="async"></a><figcaption>근거 없는 답변은 왼쪽 아래의 2건입니다. 이 비율을 구할 때 분모는 답할 수 없는 질문 100건입니다. <a href="https://github.com/FareedKhan-dev/rag-zero-hallucinations/blob/31a0d57960472363f7342b7190871e1f76374534/figures/confusion_2x2.png">Fareed Khan의 원본 그림</a> · <a href="/img/development-notes/fareed-khan-rag-MIT.txt">MIT 라이선스와 저작권 고지</a></figcaption></figure>
+<p>평가할 때는 검색이 정답 문서를 찾아왔는지와 최종 답이 맞았는지를 따로 셉니다. 규정을 아는 사람이 질문 10개와 각 질문의 정답 문서, 기대 행동을 먼저 정한다고 합시다. 검색 상위 세 후보 안에 정답 문서가 한 개라도 들어온 질문이 8개라면, 이 실험의 <strong>상위 3개 적중률</strong>은 8/10입니다. 그 8개 중 최종 답도 맞은 질문이 6개라면, 나머지 2개는 검색이 근거를 가져왔는데도 답변이 적용을 잘못한 경우입니다. 실제 측정치가 아니라 평가표를 읽는 예입니다. 답을 보류해야 하는 질문은 따로 세어, 무조건 대답하는 시스템이 높은 점수를 얻지 않도록 합니다.</p>
+<p>위 열 질문에서 검색에 실패한 두 건은 답도 틀렸다고 가정합니다. 이 두 건은 우선 검색어와 문서가 나뉜 위치를 살펴봅니다. 적용일이 있는 머리말과 취소 기한이 있는 본문이 서로 다른 조각에 담겼다면, 기한만 검색한 결과로 어느 판본인지 판단하기 어렵습니다.</p>
+<p>문서를 찾고도 틀린 두 건은 같은 후보 세 개를 다시 넣어 봅니다. B를 읽고도 이전 판본 A를 고른 경우와 B를 골랐지만 24시간을 신청 시각부터 계산한 경우에는 고칠 곳이 다릅니다. 전자는 판본 선택, 후자는 기한을 계산하는 기준 시각의 문제입니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/retrieval-memory-and-wikis-example-44.svg" aria-label="규정집 질문 열 개의 평가 예시. 정답 문서, 질문 수, 맞힌 답, 틀린 답, 상위 3개 안, 8, 6, 2, 상위 3개 밖, 2, 0, 2, 합계, 10, 6, 4. 원본 크기로 보기"><img src="/img/development-notes/retrieval-memory-and-wikis-example-44.svg" width="720" height="360" alt="규정집 질문 열 개의 평가 예시. 정답 문서, 질문 수, 맞힌 답, 틀린 답, 상위 3개 안, 8, 6, 2, 상위 3개 밖, 2, 0, 2, 합계, 10, 6, 4." loading="lazy"></a><figcaption>두 번은 문서를 못 찾았고 두 번은 문서를 찾고도 답을 틀렸습니다. 두 경우의 수정 지점은 다릅니다.</figcaption></figure>
 <h3 id="문서가-많아지면-무엇이-느려질까">문서가 많아지면 무엇이 느려질까</h3>
-<p>같은 연구에서 1,000만 개로 늘린 것은 합성 벡터입니다. 그 규모에서 벡터 인덱스를 조회한 시간의 95백분위수(p95)는 18.48밀리초였습니다. 수강생이 질문을 보낸 뒤 문장을 생성하고 근거까지 확인하는 데 걸리는 시간은 별도로 재야 합니다. 공지를 늘려도 기한을 정확히 안내하는지 알아보려면 앞의 평가표를 실제 공지와 질문으로 다시 채워야 합니다.</p>
-<figure class="reading-figure"><a href="/img/development-notes/fareed-khan-rag-scale.png" aria-label="합성 벡터 수에 따른 검색 지연의 95백분위수, 디스크 사용량, 인덱스 구축 시간. 세 그래프 모두 천만 개까지 실측한 파란 점과 1억 개를 추정한 빨간 점을 구분한다. · 원본 크기로 보기"><img src="/img/development-notes/fareed-khan-rag-scale.png" alt="합성 벡터 수에 따른 검색 지연의 95백분위수, 디스크 사용량, 인덱스 구축 시간. 세 그래프 모두 천만 개까지 실측한 파란 점과 1억 개를 추정한 빨간 점을 구분한다." width="1265" height="428" loading="lazy" decoding="async"></a><figcaption>파란 점은 10만·100만·1,000만 벡터의 실측값입니다. 빨간 점은 세 실측값을 바탕으로 1억 벡터에서의 값을 외삽한 결과입니다. <a href="https://github.com/FareedKhan-dev/rag-zero-hallucinations/blob/31a0d57960472363f7342b7190871e1f76374534/figures/scale_lab.png">Fareed Khan의 원본 그래프</a> · <a href="/img/development-notes/fareed-khan-rag-MIT.txt">MIT 라이선스와 저작권 고지</a></figcaption></figure>
-<h2 id="더-읽기">더 읽기</h2>
-<details class="reading-references"><summary>참고 링크 9개 보기</summary>
-
-<p>RAG와 축적형 위키가 어울리는 질문의 차이는 <a href="https://pub.towardsai.net/andrej-karpathy-killed-rag-or-did-he-the-llm-wiki-pattern-7824d876e790">RAG와 위키에 어울리는 작업</a>, <a href="https://ai.plainenglish.io/rag-is-dead-karpathys-llm-wiki-is-the-future-project-explained-2ae6541616cb">반복되는 문서 질의</a>, <a href="https://evoailabs.medium.com/why-andrej-karpathys-llm-wiki-is-the-future-of-personal-knowledge-7ac398383772">관리 부담을 고려한 개인 위키</a>, 구현 단계는 <a href="https://levelup.gitconnected.com/building-a-rag-pipeline-for-10m-documents-with-near-zero-hallucination-788e4b5b7f25">대규모 RAG와 근거 표시 · 저자 공유 전문</a>에서 비교할 수 있습니다.</p>
-<p>실행 가능한 절차와 메모리의 관계는 <a href="https://ai.gopubby.com/rag-llm-wiki-or-gbrain-how-your-agent-remembers-changes-everything-56829e66725c">검색·위키·실행 가능한 지식 · 저자 공유 전문</a>, <a href="https://medium.com/@creativeaininja/mempalace-the-viral-ai-memory-system-that-got-22k-stars-in-48-hours-an-honest-look-and-setup-26c234b0a27b">MemPalace의 세션 간 기억 · 공개 부분</a>, 여러 위키 도구와 사용 경험은 <a href="https://blog.stackademic.com/rag-is-dead-llm-wiki-andrej-karpathys-idea-is-what-comes-next-a71fa3c414a4">여러 LLM 위키 구현 비교</a>, <a href="https://pub.towardsai.net/i-used-karpathys-llm-wiki-to-build-a-research-brain-that-updates-itself-ff02dda47335">연구 노트 위키 사용기</a>, <a href="https://medium.com/neuralnotions/andrej-karpathy-stopped-using-ai-to-write-code-hes-using-it-to-build-a-second-brain-instead-cddceadc5df5">연구 자료를 누적하는 마크다운 위키</a>에서 이어집니다.</p>
-</details>
+<p>문서가 늘어날 때는 같은 질문 묶음으로 검색 전후, 답변 생성 직후, 근거 확인 직후에 시각을 찍습니다. 예를 들어 문서가 두 배가 됐을 때 검색 후보를 찾는 시간은 그대로인데 모델에 넘기는 문장이 길어질 수 있습니다. 이때 검색 시간만 재면 수강생의 대기 시간이 늘어난 이유를 놓칩니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/retrieval-memory-and-wikis-example-52.svg" aria-label="한 질문에 걸리는 시간의 예. 질문 접수, 0 ms, 검색 완료, 40 ms, 답변 생성 완료, 740 ms, 근거 확인 완료, 800 ms. 원본 크기로 보기"><img src="/img/development-notes/retrieval-memory-and-wikis-example-52.svg" width="720" height="414" alt="한 질문에 걸리는 시간의 예. 질문 접수, 0 ms, 검색 완료, 40 ms, 답변 생성 완료, 740 ms, 근거 확인 완료, 800 ms." loading="lazy"></a><figcaption>같은 요청에서 잰 누적 시간입니다. 검색 시간을 절반으로 줄여도 나머지 단계가 그대로라면 전체 시간은 780ms입니다.</figcaption></figure>
+<p>정리하면 기준은 같은 질문이 얼마나 반복되는지와 자료가 얼마나 자주 바뀌는지입니다. 한 번 묻고 마는 질문은 그때그때 원문을 검색해 답하는 편이 빠릅니다. 같은 질문이 반복되면 위키에 비교표를 만들어 두되, 원문이 바뀔 때마다 표를 갱신하는 비용도 함께 셉니다. 어느 쪽을 고르든 검색이 근거를 찾았는지와 답변이 그 근거를 올바르게 적용했는지를 나눠 재야 어디를 고칠지 알 수 있습니다.</p>
 </section>
 
 
