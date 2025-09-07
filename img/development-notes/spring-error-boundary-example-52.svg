@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="414" viewBox="0 0 720 414" role="img" aria-labelledby="title desc">
+<title id="title">대출 확정과 영수증 발송 분리</title><desc id="desc">대출 확정과 영수증 발송 분리. 같은 트랜잭션, 대출과 발송할 사건 저장, 커밋 성공, 대출 확정 응답, 별도 발송 작업, 사건 ID로 처리 여부 확인, 메일 장애, 대출은 유지하고 발송 재시도.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="414" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">예시</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">대출 확정과 영수증 발송 분리</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<path d="M62 126 L62 202" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="126" r="22" fill="#172f43"/>
+<text x="62" y="134" font-size="22" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="105" y="96" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="134" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">같은 트랜잭션</text>
+<text x="324" y="134" font-size="22" font-weight="500" fill="#476177" text-anchor="start">대출과 발송할 사건 저장</text>
+<path d="M62 202 L62 278" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="202" r="22" fill="#172f43"/>
+<text x="62" y="210" font-size="22" font-weight="700" fill="white" text-anchor="middle">2</text>
+<rect x="105" y="172" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="210" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">커밋 성공</text>
+<text x="324" y="210" font-size="22" font-weight="500" fill="#476177" text-anchor="start">대출 확정 응답</text>
+<path d="M62 278 L62 354" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="278" r="22" fill="#172f43"/>
+<text x="62" y="286" font-size="22" font-weight="700" fill="white" text-anchor="middle">3</text>
+<rect x="105" y="248" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="286" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">별도 발송 작업</text>
+<text x="324" y="286" font-size="22" font-weight="500" fill="#476177" text-anchor="start">사건 ID로 처리 여부 확인</text>
+<circle cx="62" cy="354" r="22" fill="#007364"/>
+<text x="62" y="362" font-size="22" font-weight="700" fill="white" text-anchor="middle">4</text>
+<rect x="105" y="324" width="588" height="60" rx="12" fill="#d4f4e9"/>
+<text x="124" y="362" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">메일 장애</text>
+<text x="324" y="362" font-size="22" font-weight="500" fill="#007364" text-anchor="start">대출은 유지하고 발송 재시도</text>
+</g>
+</svg>
