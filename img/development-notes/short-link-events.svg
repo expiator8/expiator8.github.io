@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<title id="title">요청별로 남긴 판단 근거</title><desc id="desc">요청별로 남긴 판단 근거. 요청, 조회 결과, 응답, 이유, r1, 없음, 404, missing, r2, 정오 만료, 404, expired, r3, 오후 만료, 302, redirect.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="360" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 01</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">요청별로 남긴 판단 근거</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">요청</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">조회 결과</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">응답</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">이유</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">r1</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">없음</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">404</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">missing</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#eaf0f6"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">r2</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">정오 만료</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">404</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">expired</text>
+<rect x="24" y="273" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="309" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">r3</text>
+<text x="276" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">오후 만료</text>
+<text x="444" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">302</text>
+<text x="612" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">redirect</text>
+</g>
+</svg>
