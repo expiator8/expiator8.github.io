@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="338" viewBox="0 0 720 338" role="img" aria-labelledby="title desc">
+<title id="title">한 실패가 호출자를 거슬러 올라가는 과정</title><desc id="desc">한 실패가 호출자를 거슬러 올라가는 과정. 저장소, 읽기 시간 초과, 내역 생성, 작업 맥락 추가, HTTP 처리기, 최종 결과 기록.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="338" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 02</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">한 실패가 호출자를 거슬러 올라가는 과정</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<path d="M62 126 L62 202" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="126" r="22" fill="#172f43"/>
+<text x="62" y="134" font-size="22" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="105" y="96" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="134" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">저장소</text>
+<text x="324" y="134" font-size="22" font-weight="500" fill="저장소에서 발생한 실패가 세 계층으로 전파될 때 스택을 남길 위치와 재시도 기록을 구분했습니다." text-anchor="start">읽기 시간 초과</text>
+<path d="M62 202 L62 278" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="202" r="22" fill="#172f43"/>
+<text x="62" y="210" font-size="22" font-weight="700" fill="white" text-anchor="middle">2</text>
+<rect x="105" y="172" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="210" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">내역 생성</text>
+<text x="324" y="210" font-size="22" font-weight="500" fill="저장소에서 발생한 실패가 세 계층으로 전파될 때 스택을 남길 위치와 재시도 기록을 구분했습니다." text-anchor="start">작업 맥락 추가</text>
+<circle cx="62" cy="278" r="22" fill="#007364"/>
+<text x="62" y="286" font-size="22" font-weight="700" fill="white" text-anchor="middle">3</text>
+<rect x="105" y="248" width="588" height="60" rx="12" fill="#d4f4e9"/>
+<text x="124" y="286" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">HTTP 처리기</text>
+<text x="324" y="286" font-size="22" font-weight="500" fill="#007364" text-anchor="start">최종 결과 기록</text>
+</g>
+</svg>
