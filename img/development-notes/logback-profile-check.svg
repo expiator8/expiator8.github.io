@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<title id="title">같은 이벤트를 세 환경으로 보내기</title><desc id="desc">같은 이벤트를 세 환경으로 보내기. 환경, 로거, 출력 하한, 남은 건수, 개발, DEBUG, DEBUG, 4건, 운영, INFO, WARN, 2건, 점검, DEBUG, WARN, 2건.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="360" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 03</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">같은 이벤트를 세 환경으로 보내기</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">환경</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">로거</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">출력 하한</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">남은 건수</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">개발</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">DEBUG</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">DEBUG</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">4건</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#eaf0f6"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">운영</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">INFO</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">WARN</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">2건</text>
+<rect x="24" y="273" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="309" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">점검</text>
+<text x="276" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">DEBUG</text>
+<text x="444" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">WARN</text>
+<text x="612" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">2건</text>
+</g>
+</svg>
