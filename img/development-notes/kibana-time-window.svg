@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<title id="title">자정을 기준으로 본 세 사건</title><desc id="desc">자정을 기준으로 본 세 사건. 사건, 발생, 수집, 지연, A, 23:59:56, 00:00:04, 8초, B, 00:00:01, 00:00:02, 1초, C, 00:00:30, 00:02:05, 95초.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="360" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 05</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">자정을 기준으로 본 세 사건</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">사건</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">발생</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">수집</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">지연</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">A</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">23:59:56</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">00:00:04</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">8초</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#eaf0f6"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">B</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">00:00:01</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">00:00:02</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">1초</text>
+<rect x="24" y="273" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="309" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">C</text>
+<text x="276" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">00:00:30</text>
+<text x="444" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">00:02:05</text>
+<text x="612" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">95초</text>
+</g>
+</svg>
