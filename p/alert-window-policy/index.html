@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="로그 레벨, 요청 실패율, 연속 관측 조건을 조합해 경보를 보낼 시점을 비교했습니다.">
+<title>오류 열 건이 울렸을 때 실제로 몇 명이 실패했을까?</title>
+
+<link rel='canonical' href='https://expiator8.github.io/p/alert-window-policy/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="오류 열 건이 울렸을 때 실제로 몇 명이 실패했을까?">
+<meta property='og:description' content="로그 레벨, 요청 실패율, 연속 관측 조건을 조합해 경보를 보낼 시점을 비교했습니다.">
+<meta property='og:url' content='https://expiator8.github.io/p/alert-window-policy/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-02-19T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-14T12:00:00+09:00'/>
+<meta name="twitter:title" content="오류 열 건이 울렸을 때 실제로 몇 명이 실패했을까?">
+<meta name="twitter:description" content="로그 레벨, 요청 실패율, 연속 관측 조건을 조합해 경보를 보낼 시점을 비교했습니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    <link rel="stylesheet" href="/scss/reading-notes.css">
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#%EB%B6%84%EC%9E%90%EB%B6%80%ED%84%B0-%EB%B0%94%EA%BF%A8%EB%8B%A4">분자부터 바꿨다</a></li>
+<li><a href="#%ED%95%9C-%EB%B2%88-%EB%8D%94-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%A9%B4-%EB%AC%B4%EC%97%87%EC%9D%84-%EB%86%93%EC%B9%A0%EA%B9%8C">한 번 더 기다리면 무엇을 놓칠까</a></li>
+<li><a href="#%EC%9A%94%EC%B2%AD%EC%9D%B4-0%EA%B1%B4%EC%9D%BC-%EB%95%8C%EB%8A%94-%EB%B3%84%EB%8F%84-%EC%A7%88%EB%AC%B8%EC%9D%B4-%ED%95%84%EC%9A%94%ED%95%98%EB%8B%A4">요청이 0건일 때는 별도 질문이 필요하다</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+
+    <header class="article-category"><a href="/categories/software/">Software</a></header>
+
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/alert-window-policy/">오류 열 건이 울렸을 때 실제로 몇 명이 실패했을까?</a>
+        </h2>
+
+
+        <h3 class="article-subtitle">
+            로그 레벨, 요청 실패율, 연속 관측 조건을 조합해 경보를 보낼 시점을 비교했습니다.
+        </h3>
+
+    </div>
+
+
+
+
+
+    <footer class="article-time">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-02-19T12:00:00+09:00">Feb 19, 2026</time>
+            </div>
+
+
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span class="article-time--reading">읽는 시간 3분</span>
+            </div>
+
+    </footer>
+
+
+
+</div>
+
+</header>
+
+    <section class="article-content reading-notes study-notes">
+<nav class="study-series" aria-label="연재 목차"><div><a href="/study/#part-1">실험 노트 40편</a> · 06 / 40</div><strong>로그와 장애 분석</strong><ol><li><a href="/p/short-link-events/">로그 필드</a></li><li><a href="/p/one-exception-one-trace/">예외 처리</a></li><li><a href="/p/logback-profile-check/">Logback 설정</a></li><li><a href="/p/log-ingestion-replay/">중앙 수집</a></li><li><a href="/p/kibana-time-window/">Kibana 검색</a></li><li><span aria-current="page">알림 기준</span></li></ol></nav>
+<p>ERROR가 한 분에 열 번 찍히면 알리도록 정했습니다. 새벽에는 요청 스무 건 중 아홉 건이 실패해도 조용합니다. 한낮에는 한 요청이 열 번 재시도되면서 담당자를 깨울 수 있습니다. 기준을 다시 잡으려고 같은 네 구간에 세 가지 규칙을 적용했습니다.</p>
+<h2 id="분자부터-바꿨다">분자부터 바꿨다</h2>
+<p>로그에는 시도마다 기록이 남고, 한 요청의 최종 결과는 한 번만 정해진다고 가정했습니다. 알림의 목적을 ‘지금 요청을 끝내지 못하는 상황을 찾기’로 좁히니 실패한 요청 수를 따로 세야 했습니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/alert-window-policy.svg" aria-label="각 1분에 관측한 값. 구간, 오류 행, 최종 실패, 요청 수, 첫째, 10, 1, 1000, 둘째, 9, 9, 20, 셋째, 8, 8, 20, 넷째, 0, 0, 0. 원본 크기로 보기"><img src="/img/development-notes/alert-window-policy.svg" width="720" height="420" alt="각 1분에 관측한 값. 구간, 오류 행, 최종 실패, 요청 수, 첫째, 10, 1, 1000, 둘째, 9, 9, 20, 셋째, 8, 8, 20, 넷째, 0, 0, 0." loading="lazy"></a><figcaption>첫째 구간의 최종 실패율은 0.1%이고 두 번째와 세 번째는 각각 45%, 40%입니다.</figcaption></figure>
+<h2 id="한-번-더-기다리면-무엇을-놓칠까">한 번 더 기다리면 무엇을 놓칠까</h2>
+<p>비교를 위해 실패율 20% 이상이라는 임시 기준을 두고 한 구간만 봤을 때와 두 구간 연속으로 봤을 때를 비교했습니다.</p>
+<pre><code class="language-python">samples = [(10, 1, 1000), (9, 9, 20),
+           (8, 8, 20), (0, 0, 0)]
+streak = 0
+for i, (lines, failed, total) in enumerate(samples, 1):
+    bad = total &gt; 0 and failed / total &gt;= .2
+    streak = streak + 1 if bad else 0
+    print(i, lines &gt;= 10, bad, streak &gt;= 2)</code></pre>
+<pre><code class="language-text">1 True False False
+2 False True False
+3 False True True
+4 False False False</code></pre>
+<p>오류 행 기준은 첫 구간에서만, 실패율 기준은 둘째와 셋째에서 작동했습니다. 연속 조건은 셋째에 처음 충족됐습니다. 한 구간의 잡음을 거르는 대가로 탐지가 한 분 늦어집니다. 짧아도 모든 작업이 멈추면 큰 피해가 나는 기능에는 이 지연이 부담입니다.</p>
+<h2 id="요청이-0건일-때는-별도-질문이-필요하다">요청이 0건일 때는 별도 질문이 필요하다</h2>
+<p>넷째 구간에서는 실패율 경보가 꺼집니다. 그렇다고 복구를 선언할 근거가 생긴 것은 아닙니다. 실제로 사용자가 없을 수도 있고, 요청이 서비스에 도달하지 못했거나 수집이 끊겼을 수도 있습니다.</p>
+<p>그래서 트래픽 그래프와 수집기의 마지막 관측 시각을 함께 보겠습니다. 운영 임계값은 정상 시간대의 분포와 허용할 탐지 지연으로 다시 정해야 합니다. 여기서 20%는 세 규칙의 차이를 드러내려고 고른 실험값입니다.</p>
+<p><a href="/p/alert-window-policy/demo.py" download>예제 코드 다운로드</a> · Python 3에서 <code>python3 demo.py</code>로 실행할 수 있습니다.</p>
+</section>
+
+
+    <footer class="article-footer">
+
+    <section class="article-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/">개발 노트</a></section>
+
+
+
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+
+</article>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://utteranc.es/client.js"
+        repo="expiator8/expiator8.github.io"
+        issue-term="url"
+
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>
