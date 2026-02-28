@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="347" viewBox="0 0 720 347" role="img" aria-labelledby="title desc">
+<title id="title">시간 범위에 따라 달라지는 초당 요청 수</title><desc id="desc">시간 범위에 따라 달라지는 초당 요청 수. 건, 하루 평균, 10, 개장 첫 1분, 1440, 서버 6대 처리량, 1200.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="347" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 07</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">시간 범위에 따라 달라지는 초당 요청 수</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="32" y="118" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">하루 평균</text>
+<text x="688" y="118" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">10 건</text>
+<rect x="32" y="130" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="130" width="4.56" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="193" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">개장 첫 1분</text>
+<text x="688" y="193" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">1440 건</text>
+<rect x="32" y="205" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="205" width="656.0" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="268" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">서버 6대 처리량</text>
+<text x="688" y="268" font-size="23" font-weight="700" fill="#007364" text-anchor="end">1200 건</text>
+<rect x="32" y="280" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="280" width="546.67" height="17" rx="6" fill="#007364"/>
+</g>
+</svg>
