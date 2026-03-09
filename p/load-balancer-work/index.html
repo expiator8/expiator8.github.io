@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="처리 시간이 다른 여섯 작업을 두 서버에 배정하며 라운드 로빈의 한계를 살폈습니다.">
+<title>요청은 세 건씩 나눴는데 왜 한 서버만 바쁠까?</title>
+
+<link rel='canonical' href='https://expiator8.github.io/p/load-balancer-work/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="요청은 세 건씩 나눴는데 왜 한 서버만 바쁠까?">
+<meta property='og:description' content="처리 시간이 다른 여섯 작업을 두 서버에 배정하며 라운드 로빈의 한계를 살폈습니다.">
+<meta property='og:url' content='https://expiator8.github.io/p/load-balancer-work/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-03-09T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-14T12:00:00+09:00'/>
+<meta name="twitter:title" content="요청은 세 건씩 나눴는데 왜 한 서버만 바쁠까?">
+<meta name="twitter:description" content="처리 시간이 다른 여섯 작업을 두 서버에 배정하며 라운드 로빈의 한계를 살폈습니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    <link rel="stylesheet" href="/scss/reading-notes.css">
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#%EC%88%9C%EC%84%9C%EB%8C%80%EB%A1%9C-%EB%B2%88%EA%B0%88%EC%95%84-%EB%B3%B4%EB%82%B4%EB%8A%94-%EA%B2%BD%EC%9A%B0">순서대로 번갈아 보내는 경우</a></li>
+<li><a href="#%EC%95%9E%EC%9C%BC%EB%A1%9C-%EA%B1%B8%EB%A6%B4-%EC%8B%9C%EA%B0%84%EC%9D%84-%EC%95%88%EB%8B%A4%EA%B3%A0-%EA%B0%80%EC%A0%95%ED%95%98%EB%A9%B4">앞으로 걸릴 시간을 안다고 가정하면</a></li>
+<li><a href="#%EB%B0%B0%EC%A0%95-%EC%A0%95%EC%B1%85%EC%9D%84-%EB%B3%B5%EC%9E%A1%ED%95%98%EA%B2%8C-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%A0%84%EC%97%90">배정 정책을 복잡하게 만들기 전에</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+
+    <header class="article-category"><a href="/categories/software/">Software</a></header>
+
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/load-balancer-work/">요청은 세 건씩 나눴는데 왜 한 서버만 바쁠까?</a>
+        </h2>
+
+
+        <h3 class="article-subtitle">
+            처리 시간이 다른 여섯 작업을 두 서버에 배정하며 라운드 로빈의 한계를 살폈습니다.
+        </h3>
+
+    </div>
+
+
+
+
+
+    <footer class="article-time">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-03-09T12:00:00+09:00">Mar 09, 2026</time>
+            </div>
+
+
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span class="article-time--reading">읽는 시간 3분</span>
+            </div>
+
+    </footer>
+
+
+
+</div>
+
+</header>
+
+    <section class="article-content reading-notes study-notes">
+<nav class="study-series" aria-label="연재 목차"><div><a href="/study/#part-2">실험 노트 40편</a> · 08 / 40</div><strong>트래픽과 서비스 운영</strong><ol><li><a href="/p/opening-minute-capacity/">용량 산정</a></li><li><span aria-current="page">부하 분산</span></li><li><a href="/p/cdn-region-switch/">CDN과 GSLB</a></li><li><a href="/p/rate-limit-boundary/">호출량 제한</a></li><li><a href="/p/gateway-time-budget/">API 게이트웨이</a></li><li><a href="/p/config-revision-watch/">동적 설정</a></li></ol></nav>
+<p>사진 서비스에는 원본을 작은 이미지로 변환하는 요청과 이미 만들어진 사진의 정보를 읽는 요청이 섞여 있습니다. 두 서버의 요청 수가 같다는 대시보드를 보고 부하도 비슷할 거라고 생각했습니다. 작업별 시간을 적어 보니 차이가 보였습니다.</p>
+<h2 id="순서대로-번갈아-보내는-경우">순서대로 번갈아 보내는 경우</h2>
+<p>비용이 9, 1, 9, 1, 9, 1인 작업이 한꺼번에 들어옵니다. 각 서버는 하나씩 순서대로 처리합니다. 라운드 로빈으로 번갈아 보내면 무거운 작업은 모두 A에 갑니다. B는 세 작업을 마쳐도 A가 받은 첫 작업조차 끝나지 않습니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/load-balancer-work.svg" aria-label="배정이 끝났을 때 서버별 남은 작업량. 단위, 순환 배정 A, 27, 순환 배정 B, 3, 잔여량 기준 A, 19, 잔여량 기준 B, 11. 원본 크기로 보기"><img src="/img/development-notes/load-balancer-work.svg" width="720" height="422" alt="배정이 끝났을 때 서버별 남은 작업량. 단위, 순환 배정 A, 27, 순환 배정 B, 3, 잔여량 기준 A, 19, 잔여량 기준 B, 11." loading="lazy"></a><figcaption>모든 작업이 끝나는 시간은 두 서버 중 더 오래 걸리는 쪽으로 결정됩니다.</figcaption></figure>
+<h2 id="앞으로-걸릴-시간을-안다고-가정하면">앞으로 걸릴 시간을 안다고 가정하면</h2>
+<p>비교 대상을 만들기 위해 남은 작업량이 작은 서버로 보냈습니다. 값이 같을 때는 A를 선택합니다.</p>
+<pre><code class="language-python">jobs = [9, 1, 9, 1, 9, 1]
+for cyclic in (True, False):
+    loads = [0, 0]
+    for i, work in enumerate(jobs):
+        node = i % 2 if cyclic else loads.index(min(loads))
+        loads[node] += work
+    print(loads, "finish", max(loads))</code></pre>
+<pre><code class="language-text">[27, 3] finish 27
+[19, 11] finish 19</code></pre>
+<p>마지막 작업이 끝나는 시각은 27에서 19로 당겨졌습니다. 실제 로드 밸런서는 요청을 받을 때 미래의 처리 시간을 알지 못합니다. 연결 수가 적은 서버로 보내는 정책도 이 계산과는 다릅니다. 오래 유지되는 유휴 연결과 변환 작업 하나의 부담은 서로 다릅니다.</p>
+<h2 id="배정-정책을-복잡하게-만들기-전에">배정 정책을 복잡하게 만들기 전에</h2>
+<p>이 서비스에서는 URL만 봐도 변환과 조회를 구분할 수 있습니다. 우선 두 경로에 서로 다른 작업자 한도를 두겠습니다. 변환 요청이 밀려도 사진 조회가 같은 줄에서 기다리지 않게 하려는 선택입니다.</p>
+<p>그 대신 변환 작업자가 쉬고 있을 때 조회 요청을 처리할 자원이 줄어듭니다. 실제로 분리할지는 두 경로의 대기 시간 상위 구간과 유휴 시간을 함께 보고 정하겠습니다. 작업 시간이 모두 같다면 단순한 순환 배정으로도 충분합니다.</p>
+<p><a href="/p/load-balancer-work/demo.py" download>예제 코드 다운로드</a> · Python 3에서 <code>python3 demo.py</code>로 실행할 수 있습니다.</p>
+</section>
+
+
+    <footer class="article-footer">
+
+    <section class="article-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/">개발 노트</a></section>
+
+
+
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+
+</article>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://utteranc.es/client.js"
+        repo="expiator8/expiator8.github.io"
+        issue-term="url"
+
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

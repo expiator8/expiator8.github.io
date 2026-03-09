@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img" aria-labelledby="title desc">
+<title id="title">배정이 끝났을 때 서버별 남은 작업량</title><desc id="desc">배정이 끝났을 때 서버별 남은 작업량. 단위, 순환 배정 A, 27, 순환 배정 B, 3, 잔여량 기준 A, 19, 잔여량 기준 B, 11.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="422" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 08</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">배정이 끝났을 때 서버별 남은 작업량</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="32" y="118" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">순환 배정 A</text>
+<text x="688" y="118" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">27 단위</text>
+<rect x="32" y="130" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="130" width="656.0" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="193" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">순환 배정 B</text>
+<text x="688" y="193" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">3 단위</text>
+<rect x="32" y="205" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="205" width="72.89" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="268" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">잔여량 기준 A</text>
+<text x="688" y="268" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">19 단위</text>
+<rect x="32" y="280" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="280" width="461.63" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="343" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">잔여량 기준 B</text>
+<text x="688" y="343" font-size="23" font-weight="700" fill="#007364" text-anchor="end">11 단위</text>
+<rect x="32" y="355" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="355" width="267.26" height="17" rx="6" fill="#007364"/>
+</g>
+</svg>
