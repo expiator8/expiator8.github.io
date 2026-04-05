@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="347" viewBox="0 0 720 347" role="img" aria-labelledby="title desc">
+<title id="title">추천 응답이 늦을 때의 총 대기 시간</title><desc id="desc">추천 응답이 늦을 때의 총 대기 시간. ms, 순서대로 호출, 660, 병렬로 모두 대기, 450, 추천 150ms 제한, 180.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="347" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 11</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">추천 응답이 늦을 때의 총 대기 시간</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="32" y="118" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">순서대로 호출</text>
+<text x="688" y="118" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">660 ms</text>
+<rect x="32" y="130" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="130" width="656.0" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="193" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">병렬로 모두 대기</text>
+<text x="688" y="193" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">450 ms</text>
+<rect x="32" y="205" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="205" width="447.27" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="268" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">추천 150ms 제한</text>
+<text x="688" y="268" font-size="23" font-weight="700" fill="#007364" text-anchor="end">180 ms</text>
+<rect x="32" y="280" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="280" width="178.91" height="17" rx="6" fill="#007364"/>
+</g>
+</svg>
