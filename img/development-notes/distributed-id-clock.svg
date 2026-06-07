@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+<title id="title">시간 값 10에서 만든 정수 ID</title><desc id="desc">시간 값 10에서 만든 정수 ID. 작업자, 첫 번호, 마지막, 발급 수, 0, 160, 163, 4, 1, 164, 167, 4, 2, 168, 171, 4, 3, 172, 175, 4.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="420" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 18</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">시간 값 10에서 만든 정수 ID</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">작업자</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">첫 번호</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">마지막</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">발급 수</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">0</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">160</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">163</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">4</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#eaf0f6"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">1</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">164</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">167</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">4</text>
+<rect x="24" y="273" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="309" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">2</text>
+<text x="276" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">168</text>
+<text x="444" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">171</text>
+<text x="612" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">4</text>
+<rect x="24" y="333" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="369" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">3</text>
+<text x="276" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">172</text>
+<text x="444" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">175</text>
+<text x="612" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">4</text>
+</g>
+</svg>
