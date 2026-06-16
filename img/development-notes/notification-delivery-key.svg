@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img" aria-labelledby="title desc">
+<title id="title">동일한 주문을 두 번 읽은 뒤 남은 발송 작업</title><desc id="desc">동일한 주문을 두 번 읽은 뒤 남은 발송 작업. 건, 중복 검사 없음, 6, 이벤트만 비교, 1, 이벤트와 채널, 2, 이벤트와 채널과 수신자, 3.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="422" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 19</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">동일한 주문을 두 번 읽은 뒤 남은 발송 작업</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="32" y="118" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">중복 검사 없음</text>
+<text x="688" y="118" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">6 건</text>
+<rect x="32" y="130" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="130" width="656.0" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="193" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">이벤트만 비교</text>
+<text x="688" y="193" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">1 건</text>
+<rect x="32" y="205" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="205" width="109.33" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="268" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">이벤트와 채널</text>
+<text x="688" y="268" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">2 건</text>
+<rect x="32" y="280" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="280" width="218.67" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="343" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">이벤트와 채널과 수신자</text>
+<text x="688" y="343" font-size="23" font-weight="700" fill="#007364" text-anchor="end">3 건</text>
+<rect x="32" y="355" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="355" width="328.0" height="17" rx="6" fill="#007364"/>
+</g>
+</svg>
