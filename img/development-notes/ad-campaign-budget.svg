@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+<title id="title">한 캠페인의 예산 100단위</title><desc id="desc">한 캠페인의 예산 100단위. 사건, 확정, 예약, 사용 가능, 첫 입찰 70, 0, 70, 30, 두 번째 60 거절, 0, 70, 30, 실제 비용 45, 45, 0, 55, 새 입찰 50, 45, 50, 5.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="420" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 21</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">한 캠페인의 예산 100단위</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">사건</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">확정</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">예약</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">사용 가능</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">첫 입찰 70</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">0</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">70</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">30</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#eaf0f6"/>
+<text x="108" y="249" font-size="19" font-weight="700" fill="#172f43" text-anchor="middle">두 번째 60 거절</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">0</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">70</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">30</text>
+<rect x="24" y="273" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="309" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">실제 비용 45</text>
+<text x="276" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">45</text>
+<text x="444" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">0</text>
+<text x="612" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">55</text>
+<rect x="24" y="333" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="369" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">새 입찰 50</text>
+<text x="276" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">45</text>
+<text x="444" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">50</text>
+<text x="612" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">5</text>
+</g>
+</svg>
