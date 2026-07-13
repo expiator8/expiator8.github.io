@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="347" viewBox="0 0 720 347" role="img" aria-labelledby="title desc">
+<title id="title">한 묶음의 요청을 구분하는 시계열 수</title><desc id="desc">한 묶음의 요청을 구분하는 시계열 수. 개, 경로와 상태 코드, 4, 인스턴스 포함, 12, 요청 번호까지 포함, 1200.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="347" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 22</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">한 묶음의 요청을 구분하는 시계열 수</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="32" y="118" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">경로와 상태 코드</text>
+<text x="688" y="118" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">4 개</text>
+<rect x="32" y="130" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="130" width="2.19" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="193" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">인스턴스 포함</text>
+<text x="688" y="193" font-size="23" font-weight="700" fill="#265caa" text-anchor="end">12 개</text>
+<rect x="32" y="205" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="205" width="6.56" height="17" rx="6" fill="#265caa"/>
+<text x="32" y="268" font-size="21" font-weight="600" fill="#172f43" text-anchor="start">요청 번호까지 포함</text>
+<text x="688" y="268" font-size="23" font-weight="700" fill="#007364" text-anchor="end">1200 개</text>
+<rect x="32" y="280" width="656" height="17" rx="6" fill="#eaf0f6"/>
+<rect x="32" y="280" width="656.0" height="17" rx="6" fill="#007364"/>
+</g>
+</svg>
