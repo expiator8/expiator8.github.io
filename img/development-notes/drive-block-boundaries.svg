@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<title id="title">앞에 X를 삽입한 뒤 블록 비교</title><desc id="desc">앞에 X를 삽입한 뒤 블록 비교. 방식, 첫 블록, 두 번째, 세 번째, 원본, abc¦, def¦, ghi¦, 고정 길이, Xabc, ¦def, ¦ghi, 구분자, Xabc¦, def¦, ghi¦.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="360" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 24</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">앞에 X를 삽입한 뒤 블록 비교</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">방식</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">첫 블록</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">두 번째</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">세 번째</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">원본</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">abc¦</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">def¦</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">ghi¦</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#eaf0f6"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">고정 길이</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">Xabc</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">¦def</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">¦ghi</text>
+<rect x="24" y="273" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="309" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">구분자</text>
+<text x="276" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">Xabc¦</text>
+<text x="444" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">def¦</text>
+<text x="612" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">ghi¦</text>
+</g>
+</svg>
