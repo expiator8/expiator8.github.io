@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+<title id="title">하루 활동을 가정한 입력</title><desc id="desc">하루 활동을 가정한 입력. 계정, 팔로워, 글 수, 홈 조회 수, 동아리, 100, 2, 800, 공연 소식, 100만, 4, 2만.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="300" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 25</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">하루 활동을 가정한 입력</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">계정</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">팔로워</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">글 수</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">홈 조회 수</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">동아리</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">100</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">2</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">800</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">공연 소식</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">100만</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">4</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">2만</text>
+</g>
+</svg>
