@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+<title id="title">같은 계정에 속한 두 기기의 위치</title><desc id="desc">같은 계정에 속한 두 기기의 위치. 기기, 저장 완료, 계정 읽음, 받을 건수, 휴대폰, 105, 105, 0, 태블릿, 103, 105, 2.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="300" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 26</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">같은 계정에 속한 두 기기의 위치</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">기기</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">저장 완료</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">계정 읽음</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">받을 건수</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">휴대폰</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">105</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">105</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">0</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">태블릿</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">103</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">105</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">2</text>
+</g>
+</svg>
