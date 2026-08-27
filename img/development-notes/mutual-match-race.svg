@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="414" viewBox="0 0 720 414" role="img" aria-labelledby="title desc">
+<title id="title">아무도 매칭을 만들지 않는 순서</title><desc id="desc">아무도 매칭을 만들지 않는 순서. A가 조회, B의 반응 없음, B가 조회, A의 반응 없음, A가 저장, 앞서 읽은 결과로 종료, B가 저장, 앞서 읽은 결과로 종료.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="414" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 27</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">아무도 매칭을 만들지 않는 순서</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<path d="M62 126 L62 202" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="126" r="22" fill="#172f43"/>
+<text x="62" y="134" font-size="22" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="105" y="96" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="134" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">A가 조회</text>
+<text x="324" y="134" font-size="22" font-weight="500" fill="두 사용자가 서로의 반응을 읽고 저장하는 여섯 순서를 나열해 누락과 중복이 생기는 조건을 찾았습니다." text-anchor="start">B의 반응 없음</text>
+<path d="M62 202 L62 278" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="202" r="22" fill="#172f43"/>
+<text x="62" y="210" font-size="22" font-weight="700" fill="white" text-anchor="middle">2</text>
+<rect x="105" y="172" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="210" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">B가 조회</text>
+<text x="324" y="210" font-size="22" font-weight="500" fill="두 사용자가 서로의 반응을 읽고 저장하는 여섯 순서를 나열해 누락과 중복이 생기는 조건을 찾았습니다." text-anchor="start">A의 반응 없음</text>
+<path d="M62 278 L62 354" stroke="#98b6c7" stroke-width="3" fill="none"/>
+<circle cx="62" cy="278" r="22" fill="#172f43"/>
+<text x="62" y="286" font-size="22" font-weight="700" fill="white" text-anchor="middle">3</text>
+<rect x="105" y="248" width="588" height="60" rx="12" fill="white"/>
+<text x="124" y="286" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">A가 저장</text>
+<text x="324" y="286" font-size="22" font-weight="500" fill="두 사용자가 서로의 반응을 읽고 저장하는 여섯 순서를 나열해 누락과 중복이 생기는 조건을 찾았습니다." text-anchor="start">앞서 읽은 결과로 종료</text>
+<circle cx="62" cy="354" r="22" fill="#007364"/>
+<text x="62" y="362" font-size="22" font-weight="700" fill="white" text-anchor="middle">4</text>
+<rect x="105" y="324" width="588" height="60" rx="12" fill="#d4f4e9"/>
+<text x="124" y="362" font-size="23" font-weight="700" fill="#172f43" text-anchor="start">B가 저장</text>
+<text x="324" y="362" font-size="22" font-weight="500" fill="#007364" text-anchor="start">앞서 읽은 결과로 종료</text>
+</g>
+</svg>
