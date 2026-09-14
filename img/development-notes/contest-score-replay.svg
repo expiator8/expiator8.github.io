@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+<title id="title">채점 완료 순서대로 본 네 제출</title><desc id="desc">채점 완료 순서대로 본 네 제출. 참가자, 문제, 접수, 채점 완료, A, 1, 30초, 40초, B, 1, 50초, 60초, B, 2, 95초, 97초, A, 2, 90초, 130초.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="420" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 29</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">채점 완료 순서대로 본 네 제출</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">참가자</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">문제</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">접수</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">채점 완료</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">A</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">1</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">30초</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">40초</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#eaf0f6"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">B</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">1</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">50초</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">60초</text>
+<rect x="24" y="273" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="309" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">B</text>
+<text x="276" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">2</text>
+<text x="444" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">95초</text>
+<text x="612" y="309" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">97초</text>
+<rect x="24" y="333" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="369" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">A</text>
+<text x="276" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">2</text>
+<text x="444" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">90초</text>
+<text x="612" y="369" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">130초</text>
+</g>
+</svg>
