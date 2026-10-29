@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<title id="title">단어 위치를 0부터 센 결과</title><desc id="desc">단어 위치를 0부터 센 결과. 문서, 로그, 관리, 바로 이어짐, 1번, 0, 1, 예, 2번, 2, 0, 아니요, 3번, 0, 2, 아니요.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="360" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 34</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">단어 위치를 0부터 센 결과</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="24" y="93" width="672" height="55" rx="9" fill="#172f43"/>
+<text x="108" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">문서</text>
+<text x="276" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">로그</text>
+<text x="444" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">관리</text>
+<text x="612" y="129" font-size="23" font-weight="700" fill="white" text-anchor="middle">바로 이어짐</text>
+<rect x="24" y="153" width="672" height="55" rx="9" fill="white"/>
+<text x="108" y="189" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">1번</text>
+<text x="276" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">0</text>
+<text x="444" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">1</text>
+<text x="612" y="189" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">예</text>
+<rect x="24" y="213" width="672" height="55" rx="9" fill="#eaf0f6"/>
+<text x="108" y="249" font-size="23" font-weight="700" fill="#172f43" text-anchor="middle">2번</text>
+<text x="276" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">2</text>
+<text x="444" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">0</text>
+<text x="612" y="249" font-size="23" font-weight="500" fill="#172f43" text-anchor="middle">아니요</text>
+<rect x="24" y="273" width="672" height="55" rx="9" fill="#d4f4e9"/>
+<text x="108" y="309" font-size="23" font-weight="700" fill="#007364" text-anchor="middle">3번</text>
+<text x="276" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">0</text>
+<text x="444" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">2</text>
+<text x="612" y="309" font-size="23" font-weight="500" fill="#007364" text-anchor="middle">아니요</text>
+</g>
+</svg>
