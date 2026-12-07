@@ -25,6 +25,8 @@ tags: [개발 노트]
 
 대출 규칙을 다루는 코드에서는 다른 이용자가 이미 빌린 상태를 일관된 업무 결과로 만듭니다. 거의 동시에 두 대출이 들어와 DB 제약에서 먼저 충돌을 발견할 수도 있습니다. 이 경우 알려진 ‘활성 대출은 하나’ 제약이 실제로 위반됐을 때만 같은 업무 결과로 바꿉니다. 다른 무결성 오류나 연결 장애까지 포괄하면 원인과 복구 방법을 잃습니다.
 
+HabibWahid의 예외 처리 글과 Spring 패턴 글을 나란히 보면 작은 차이가 눈에 띕니다. 전자는 예외를 감쌀 때 원인을 남기라고 하고, 후자는 예상할 수 있는 실패를 코드가 있는 결과값으로 돌려줍니다. 실물 42가 이미 대출 중인 경우에는 대출 규칙 검사와 DB 제약 중 어느 쪽에서 먼저 발견해도 같은 결과인 `CopyOnLoan`으로 표현할 수 있습니다. 연결 풀에서 시간 초과가 났다면 원인 예외와 실패한 작업을 진단 기록에 남깁니다. 사서에게 드라이버 내부 정보를 노출하지 않고도 운영자는 ‘커밋 전 연결 획득 실패’와 ‘커밋 응답 수신 실패’를 구별할 수 있습니다.
+
 HTTP 경계에서는 이 업무 결과를 상태 코드와 응답 본문으로 변환합니다. Spring MVC의 `@ExceptionHandler`를 개별 컨트롤러나 `@ControllerAdvice`에 둘 수 있습니다. 문제 세부 정보를 제공하는 응답이라면 클라이언트가 파싱할 안정된 유형과 사람이 읽을 제목을 나눌 수 있습니다. 아래는 409 응답의 예시 본문입니다. [Spring MVC 예외 처리](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html) · [HTTP 문제 세부 정보 형식](https://www.rfc-editor.org/rfc/rfc9457)
 
 ```json
@@ -37,11 +39,17 @@ HTTP 경계에서는 이 업무 결과를 상태 코드와 응답 본문으로 �
 
 저장소에서 답을 얻는 방법도 실패의 경계를 바꿉니다. JPA의 전체 목록 조회가 작은 개발 데이터에서는 통과했다가 큰 운영 데이터에서 메모리를 소모한 사례가 있습니다. 이 대출 요청이 물어야 할 것은 실물 42의 활성 대출 여부입니다. 전체 대출 목록을 가져와 애플리케이션에서 찾으면 데이터량이 커질 때 업무 충돌 확인이 시간 초과로 바뀔 수 있습니다.
 
+### 대출은 됐는데 영수증 메일만 실패했다면
+
+저자의 계층 분리 글에서는 외부 제공자의 실패를 어댑터에서 해석하고, 유스케이스에는 업무상 필요한 결과만 전달합니다. 대출 창구에도 같은 질문을 해볼 수 있습니다. 영수증을 나중에 보내도 되는 계약이라면, 발송 서비스가 점검 중이어도 이미 확정된 대출은 유효합니다. 사서에게 대출을 다시 접수하라는 오류를 보여주면 두 번째 요청은 ‘이미 대출 중’이 되고, 이용자는 첫 번째 대출이 성공했는지 알기 어렵습니다.
+
+영수증을 결국 보내야 한다면 대출과 발송할 작업을 한 트랜잭션에 기록하고, 발송 담당 작업이 그 기록을 읽게 할 수 있습니다. 이때 다시 시도할 대상은 영수증 발송 한 건입니다. 커밋 뒤 실행하는 메모리상의 이벤트 리스너만 두면 커밋과 리스너 실행 사이에 서버가 종료될 때 발송할 일을 잃을 수 있습니다. 규칙과 발송 책임을 나누는 것에 더해, 어느 시점부터 그 일이 복구 가능한지도 정해야 합니다.
+
 ## 테스트가 지나치기 쉬운 실패
 
 두 번의 대출을 순서대로 보내는 검사와, 두 연결이 같은 실물을 동시에 요청하는 검사를 구분합니다. 두 번째 검사에서는 최종 활성 대출 수가 한 건인지, 성공한 요청이 한 건인지, 나머지 요청이 약속한 충돌 응답인지 서로 대조합니다. 연결 장애 검사는 대출 레코드를 찾지 못한 경우와 다른 결과가 나오는지 확인합니다. 이렇게 경계를 잡으면 저장소 기술을 바꾸더라도 사서가 다음에 무엇을 해야 하는지는 달라지지 않습니다.
 
 ## 함께 읽은 글
 
-- **예외 처리와 책임 분리**  [Java의 예외 처리와 오류 은폐 · 미리보기](https://blog.stackademic.com/99-of-java-developers-get-exception-handling-wrong-heres-what-senior-devs-do-instead-0377133e06cd) · [큰 Spring 서비스의 책임 분리 · 미리보기](https://blog.stackademic.com/junior-devs-use-service-senior-devs-use-these-6-spring-boot-layering-patterns-instead-e36074e1999b) · [기본 CRUD 이후의 Spring 설계 질문 · 미리보기](https://blog.stackademic.com/stop-writing-crud-apis-5-advanced-spring-boot-patterns-that-impress-in-code-reviews-7a6ff72032d5)
+- **예외 처리와 책임 분리**  [Java의 예외 처리와 오류 은폐 · 저자 공유 전문](https://blog.stackademic.com/99-of-java-developers-get-exception-handling-wrong-heres-what-senior-devs-do-instead-0377133e06cd) · [큰 Spring 서비스의 책임 분리 · 저자 공유 전문](https://blog.stackademic.com/junior-devs-use-service-senior-devs-use-these-6-spring-boot-layering-patterns-instead-e36074e1999b) · [기본 CRUD 이후의 Spring 설계 질문 · 저자 공유 전문](https://blog.stackademic.com/stop-writing-crud-apis-5-advanced-spring-boot-patterns-that-impress-in-code-reviews-7a6ff72032d5)
 - **저장소의 데이터 접근**  [Spring Data JPA 전체 조회의 비용 · 공개 미리보기](https://blog.stackademic.com/junior-devs-use-jparepository-senior-devs-use-these-6-data-access-patterns-instead-d743ecfe21e5)

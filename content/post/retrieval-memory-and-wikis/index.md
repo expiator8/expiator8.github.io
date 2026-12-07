@@ -31,14 +31,30 @@ tags: [개발 노트]
 
 위키 표를 만들었다면 일부러 B를 다음 판본으로 교체해 봅니다. 원문은 바뀌고 표가 그대로인 동안 시스템이 낡은 답을 확신하는지, 새 판본을 발견해 답변을 멈추거나 원문으로 확인하는지 관찰합니다. 자료가 자주 바뀌는 주제에는 이 갱신 비용이 중요합니다.
 
+개정 공지가 나올 때 운영자에게 먼저 알려야 한다면 일이 하나 더 생깁니다. 수강생의 질문을 받아 B를 찾는 검색이나, A와 B의 적용일을 정리해 둔 위키만으로는 누구에게도 알림이 가지 않습니다. 새 판본을 감지한 작업이 달라진 조건을 찾아 운영자용 검토 항목을 만들도록 정할 수 있습니다. 이 작업을 같은 판본에 두 번 실행해도 검토 항목은 한 건이어야 합니다. 검색의 결과는 근거 문서, 위키의 결과는 비교표, 자동 작업의 결과는 확인할 항목이라고 정해 두면 어느 단계에서 중복이 생겼는지 찾기 쉽습니다.
+
 ## 근거를 찾은 비율과 답변의 정확도를 나눠 재기
 
 규정을 아는 사람이 질문 10개와 정답 문서, 기대 행동을 먼저 정한다고 합시다. 상위 세 후보 중 정답 문서가 한 개라도 들어온 질문이 8개라면 이 실험의 **상위 3개 적중률**은 8/10입니다. 그중 최종 답도 맞은 질문이 6개라면 나머지 2개는 검색 결과가 있었는데도 적용을 잘못한 경우입니다. 실제 측정치가 아니라 평가표를 읽는 예입니다. 답을 보류해야 하는 입력은 별도로 세어, 무조건 대답하는 시스템이 높은 점수를 얻지 않도록 합니다.
 
 대규모 RAG의 공개 구현도 중복 제거, 검색 후보 결합, 재정렬, 근거 확인을 나눕니다. 작은 규정집으로 시작해도 어느 단계가 실패했는지 나눠 기록하는 원리는 같습니다. [Fareed Khan의 RAG 예제 코드](https://github.com/FareedKhan-dev/rag-zero-hallucinations)
 
+Fareed Khan은 근거가 있는 질문과 없는 질문을 각각 100개씩 준비했습니다. 아래 표의 오른쪽 열은 시스템이 답변을 보류한 횟수입니다. 아래 칸의 98건은 근거 없는 답을 피한 경우이고, 위 칸의 54건은 문서에 근거가 있는데도 답을 내놓지 못한 경우입니다. 취소 안내를 운영한다면 잘못된 기한을 알려 준 횟수와 규정이 있는데도 상담원에게 돌린 횟수를 함께 봐야 합니다.
+
+![Fareed Khan의 평가 결과. 답할 수 있는 질문은 46건에 답하고 54건을 보류했고, 답할 수 없는 질문에도 2건은 답하고 98건을 보류했다.](/img/development-notes/fareed-khan-rag-confusion.png)
+
+*근거 없는 답변은 왼쪽 아래의 2건입니다. 이 비율을 구할 때 분모는 답할 수 없는 질문 100건입니다. [Fareed Khan의 원본 그림](https://github.com/FareedKhan-dev/rag-zero-hallucinations/blob/31a0d57960472363f7342b7190871e1f76374534/figures/confusion_2x2.png) · [MIT 라이선스와 저작권 고지](/img/development-notes/fareed-khan-rag-MIT.txt)*
+
+### 문서가 많아지면 무엇이 느려질까
+
+같은 연구에서 1,000만 개로 늘린 것은 합성 벡터입니다. 그 규모에서 벡터 인덱스를 조회한 시간의 95백분위수(p95)는 18.48밀리초였습니다. 수강생이 질문을 보낸 뒤 문장을 생성하고 근거까지 확인하는 데 걸리는 시간은 별도로 재야 합니다. 공지를 늘려도 기한을 정확히 안내하는지 알아보려면 앞의 평가표를 실제 공지와 질문으로 다시 채워야 합니다.
+
+![합성 벡터 수에 따른 검색 지연의 95백분위수, 디스크 사용량, 인덱스 구축 시간. 세 그래프 모두 천만 개까지 실측한 파란 점과 1억 개를 추정한 빨간 점을 구분한다.](/img/development-notes/fareed-khan-rag-scale.png)
+
+*파란 점은 10만·100만·1,000만 벡터의 실측값입니다. 빨간 점은 세 실측값을 바탕으로 1억 벡터에서의 값을 외삽한 결과입니다. [Fareed Khan의 원본 그래프](https://github.com/FareedKhan-dev/rag-zero-hallucinations/blob/31a0d57960472363f7342b7190871e1f76374534/figures/scale_lab.png) · [MIT 라이선스와 저작권 고지](/img/development-notes/fareed-khan-rag-MIT.txt)*
+
 ## 더 읽기
 
-RAG와 축적형 위키가 어울리는 질문의 차이는 [RAG와 위키에 어울리는 작업](https://pub.towardsai.net/andrej-karpathy-killed-rag-or-did-he-the-llm-wiki-pattern-7824d876e790), [반복되는 문서 질의](https://ai.plainenglish.io/rag-is-dead-karpathys-llm-wiki-is-the-future-project-explained-2ae6541616cb), [관리 부담을 고려한 개인 위키](https://evoailabs.medium.com/why-andrej-karpathys-llm-wiki-is-the-future-of-personal-knowledge-7ac398383772), 구현 단계는 [대규모 RAG와 근거 표시 · 공개 부분](https://levelup.gitconnected.com/building-a-rag-pipeline-for-10m-documents-with-near-zero-hallucination-788e4b5b7f25)에서 비교할 수 있습니다.
+RAG와 축적형 위키가 어울리는 질문의 차이는 [RAG와 위키에 어울리는 작업](https://pub.towardsai.net/andrej-karpathy-killed-rag-or-did-he-the-llm-wiki-pattern-7824d876e790), [반복되는 문서 질의](https://ai.plainenglish.io/rag-is-dead-karpathys-llm-wiki-is-the-future-project-explained-2ae6541616cb), [관리 부담을 고려한 개인 위키](https://evoailabs.medium.com/why-andrej-karpathys-llm-wiki-is-the-future-of-personal-knowledge-7ac398383772), 구현 단계는 [대규모 RAG와 근거 표시 · 저자 공유 전문](https://levelup.gitconnected.com/building-a-rag-pipeline-for-10m-documents-with-near-zero-hallucination-788e4b5b7f25)에서 비교할 수 있습니다.
 
-실행 가능한 절차와 메모리의 관계는 [검색·위키·실행 가능한 지식 · 공개 부분](https://ai.gopubby.com/rag-llm-wiki-or-gbrain-how-your-agent-remembers-changes-everything-56829e66725c), [MemPalace의 세션 간 기억 · 공개 부분](https://medium.com/@creativeaininja/mempalace-the-viral-ai-memory-system-that-got-22k-stars-in-48-hours-an-honest-look-and-setup-26c234b0a27b), 여러 위키 도구와 사용 경험은 [여러 LLM 위키 구현 비교](https://blog.stackademic.com/rag-is-dead-llm-wiki-andrej-karpathys-idea-is-what-comes-next-a71fa3c414a4), [연구 노트 위키 사용기](https://pub.towardsai.net/i-used-karpathys-llm-wiki-to-build-a-research-brain-that-updates-itself-ff02dda47335), [연구 자료를 누적하는 마크다운 위키](https://medium.com/neuralnotions/andrej-karpathy-stopped-using-ai-to-write-code-hes-using-it-to-build-a-second-brain-instead-cddceadc5df5)에서 이어집니다.
+실행 가능한 절차와 메모리의 관계는 [검색·위키·실행 가능한 지식 · 저자 공유 전문](https://ai.gopubby.com/rag-llm-wiki-or-gbrain-how-your-agent-remembers-changes-everything-56829e66725c), [MemPalace의 세션 간 기억 · 공개 부분](https://medium.com/@creativeaininja/mempalace-the-viral-ai-memory-system-that-got-22k-stars-in-48-hours-an-honest-look-and-setup-26c234b0a27b), 여러 위키 도구와 사용 경험은 [여러 LLM 위키 구현 비교](https://blog.stackademic.com/rag-is-dead-llm-wiki-andrej-karpathys-idea-is-what-comes-next-a71fa3c414a4), [연구 노트 위키 사용기](https://pub.towardsai.net/i-used-karpathys-llm-wiki-to-build-a-research-brain-that-updates-itself-ff02dda47335), [연구 자료를 누적하는 마크다운 위키](https://medium.com/neuralnotions/andrej-karpathy-stopped-using-ai-to-write-code-hes-using-it-to-build-a-second-brain-instead-cddceadc5df5)에서 이어집니다.

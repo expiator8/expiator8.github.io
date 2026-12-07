@@ -28,6 +28,8 @@ tags: [개발 노트]
 
 인계 메모에는 ‘문제 해결 완료’ 대신 **어느 커밋에서 시작했는지, 수정한 경로, 직접 확인한 입력과 결과, 실행하지 못한 검사**를 적습니다. 예를 들어 “가짜 서버 응답을 보류한 상태에서 연속 클릭 두 번을 보냈고, 요청 카운터가 1이었다”는 기록은 새 세션에서도 재현할 수 있습니다. 스크린샷 하나에는 첫 요청이 끝나기 전에 두 번째 클릭이 들어갔는지가 남지 않습니다.
 
+구현 세션이 인수표를 통과했다고 보고했는데 실행 기록에는 소스 읽기와 수정만 남았다면 어떨까요? S Sankar는 에이전트가 어느 단계에 있는지 기록하는 일과 성공 여부를 평가하는 일을 구분합니다. ‘검사 완료’라는 작업 상태만 다음 세션에 넘기면 이 차이가 사라집니다. 테스트 도구가 없어서 실행을 못 했다면 그 도구를 사용할 수 있는 세션에서 네 입력을 재생하면 됩니다. 실행은 했는데 카운터가 2였다면 구현을 다시 봐야 합니다. 같은 미완료라도 마지막 도구의 결과에 따라 인수자의 첫 행동이 달라집니다.
+
 ## 사람이 최종적으로 확인할 부분
 
 인수하는 사람은 작업자 설명을 읽기 전에 변경된 입력 경로를 따라가고, 응답 순서 변경, 실패 뒤 재시도, 성공 뒤 재검색을 실행해 봅니다. 어떤 검사가 변경 전에는 실패하고 변경 뒤에 통과하는지 확인하면 수정의 원인을 좁힐 수 있습니다. 테스트가 가짜 네트워크만 사용했다면 실제 브라우저 동작은 별도 확인 범위로 남깁니다.
@@ -37,4 +39,4 @@ tags: [개발 노트]
 ## 함께 읽은 글
 
 - **여러 세션에서의 협업**  [Claude Code 명령과 반복 작업 · 미리보기](https://alirezarezvani.medium.com/10-claude-code-commands-that-cut-my-dev-time-60-a-practical-guide-60036faed17f) · [여러 코딩 세션을 함께 운영하기 · 미리보기](https://medium.com/codetodeploy/how-to-run-claude-like-a-tech-lead-not-a-senior-engineer-fba295ade37d) · [AI가 코딩하는 동안 개발자가 할 일 · 미리보기](https://scottbatson.dev/what-should-programmers-do-while-the-ai-writes-code-a2ce2e6de88e) · [프롬프트와 개발 생산성 · 미리보기](https://aiadvances.org/the-top-1-of-ai-coders-barely-prompt-they-do-this-instead-0015703c6064)
-- **실행 환경과 명세**  [에이전트 하네스의 구성 · 미리보기](https://levelup.gitconnected.com/agent-harness-a-no-bs-guide-8f69e3c0a3da) · [재사용할 Claude Skill 지침 · 미리보기](https://uxplanet.org/anthropic-just-revealed-3-new-rules-for-claude-skills-bf6d5ff66930) · [변경 유형별 명세 주도 개발 방식 · 미리보기](https://levelup.gitconnected.com/spec-driven-development-frameworks-a-year-later-pattern-families-measurements-and-a-choice-matrix-125bcddf1e64)
+- **실행 환경과 명세**  [에이전트 하네스의 구성 · 저자 공유 전문](https://levelup.gitconnected.com/agent-harness-a-no-bs-guide-8f69e3c0a3da) · [재사용할 Claude Skill 지침 · 미리보기](https://uxplanet.org/anthropic-just-revealed-3-new-rules-for-claude-skills-bf6d5ff66930) · [변경 유형별 명세 주도 개발 방식 · 미리보기](https://levelup.gitconnected.com/spec-driven-development-frameworks-a-year-later-pattern-families-measurements-and-a-choice-matrix-125bcddf1e64)

@@ -30,6 +30,8 @@ tags: [개발 노트]
 
 예를 들어 첫 다운로드의 HTTP 헤더에 200이 찍혔더라도 파일이 절반만 도착했다면 실패입니다. 새 요청들만 보면 성공처럼 보입니다. 반대로 파일 두 개가 모두 온전해도 새 요청 중 일부에서 연결 거절이 발생했다면 엔드포인트 전파나 종료 시점에 생긴 공백을 조사합니다. 서버 쪽에는 종료 신호 수신 시각, 진행 중 요청 수, 마지막 요청 완료 시각을 남겨 두 클라이언트의 기록과 대조합니다.
 
+짧은 요청이 매번 성공해도 줄곧 A만 대답했다면 A의 연결 종료 시점을 판단하기에는 이릅니다. DevOps voice가 보여 준 예처럼 새 이미지의 태그를 가져올 수 없으면 B는 `ImagePullBackOff`에 머물고, 기존 복제본이 요청을 계속 처리할 수 있습니다. `kubectl rollout status deployment/downloads`로 교체가 끝났는지 보고, `kubectl get rs`로 어느 ReplicaSet에 준비된 복제본이 있는지 확인합니다. 배포가 멈춘 경우와 교체는 끝났는데 전송이 중단된 경우는 같은 ‘다운로드 실패’ 통계로 묶어서는 원인을 찾기 어렵습니다.
+
 ## 유예 시간만 늘리면 될까
 
 앱이 종료 신호를 받자마자 프로세스를 끝내면 유예 시간이 길어도 연결은 끊깁니다. 새 작업 수락을 줄이고 이미 받은 작업이 끝날 때까지 기다리도록 앱 서버가 동작해야 합니다. `preStop`을 사용한다면 이 훅이 쓰는 시간도 종료 유예 시간에 포함됩니다. 반대로 무기한 지속되는 스트림을 모두 기다리는 전략은 교체 자체를 끝내지 못할 수 있어 재연결이나 이어받기 계약이 필요합니다.
@@ -38,6 +40,6 @@ tags: [개발 노트]
 
 ## 함께 읽은 글
 
-- **요청 수명과 롤링 교체**  [롤링 배포·DB·롤백](https://medium.com/@gohilkosha/ship-without-breaking-how-zero-downtime-deployments-actually-work-aa6ccb8a31e7) · [Kubernetes Deployment의 교체 전략 · 미리보기](https://medium.com/write-a-catalyst/kubernetes-deployments-rolling-updates-rollbacks-zero-downtime-deployments-complete-guide-1eee3cc18230) · [파드 종료와 요청 전달의 시간차](https://medium.com/hamburger-berater-team/achieving-zero-downtime-in-kubernetes-d9e3e5b5927c)
+- **요청 수명과 롤링 교체**  [롤링 배포·DB·롤백](https://medium.com/@gohilkosha/ship-without-breaking-how-zero-downtime-deployments-actually-work-aa6ccb8a31e7) · [Kubernetes Deployment의 교체 전략 · 저자 공유 전문](https://medium.com/write-a-catalyst/kubernetes-deployments-rolling-updates-rollbacks-zero-downtime-deployments-complete-guide-1eee3cc18230) · [파드 종료와 요청 전달의 시간차](https://medium.com/hamburger-berater-team/achieving-zero-downtime-in-kubernetes-d9e3e5b5927c)
 - **실행 환경별 교체**  [Rails와 Kamal 배포 사례 · 미리보기](https://codescaptain.medium.com/deploy-rails-8-with-kamal-2-zero-downtime-ci-cd-d6033ec56802) · [사설 서버의 배포 자동화 · 미리보기](https://medium.com/@chandraarcychan/building-a-secure-zero-downtime-ci-cd-pipeline-to-a-private-homelab-f77c8c377bf1)
 - **물리 장비·운영 중 작업**  [물류 설비의 배포와 현장 관측](https://medium.com/@InditexTech/engineering-zero-downtime-deployments-for-large-scale-industrial-automation-3d4a8d00a7fa) · [실행 중 교체와 작업 일관성](https://medium.com/@lanceharvieruntime/zero-downtime-live-patching-dynamic-in-memory-function-replacement-for-mission-critical-edge-086672c2d960)

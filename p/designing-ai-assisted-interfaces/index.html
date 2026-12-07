@@ -10,7 +10,7 @@
 <meta property='og:description' content="디자인 규칙, 화면 피드백, 평가 입력을 공유해 같은 템플릿으로 수렴하는 문제를 살펴봅니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/designing-ai-assisted-interfaces/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-11-18T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T10:13:53+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-11-18T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T12:13:38+09:00'/>
 <meta name="twitter:title" content="AI로 만든 화면에 제품의 사용 맥락을 남기는 방법">
 <meta name="twitter:description" content="디자인 규칙, 화면 피드백, 평가 입력을 공유해 같은 템플릿으로 수렴하는 문제를 살펴봅니다.">
     <link rel="shortcut icon" href="/favicon.png" />
@@ -251,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 3분</span>
+                <span class="article-time--reading">읽는 시간 5분</span>
             </div>
 
     </footer>
@@ -294,19 +294,23 @@
 </tbody>
 </table></div>
 <p>온도가 0°C인 경우도 유효한 측정입니다. 값이 없는 상태를 숫자 0으로 저장하거나, 화면에서 단순히 값의 참·거짓으로 판단하면 추운 아침의 정상 데이터를 지워 버리게 됩니다.</p>
+<p>추천 화면도 무엇이 입력에서 빠지는지에 따라 뜻이 달라집니다. Sumit Pandey의 영상 목록 사례에서 링크가 있는 댓글에는 추천도 불만도 섞여 있고, 목록 자체도 한 커뮤니티가 언급한 영상에 한정됩니다. 온실이 센서 네 대의 평균을 보여 줄 때도 비슷합니다. 가장 더운 구역의 센서만 끊겼다면 “평균 21.4°C” 옆에 “최근 측정 3/4대”를 붙여 운영자가 누락을 볼 수 있게 합니다.</p>
 <h2 id="디자인-지침을-장면-세-개로-바꿉니다">디자인 지침을 장면 세 개로 바꿉니다</h2>
 <p>생성 도구에 “깔끔한 카드 UI”만 요청하면 큰 숫자와 초록 점이 반복되기 쉽습니다. 대신 <strong>정상 수신</strong>, <strong>측정 지연</strong>, <strong>연결 실패</strong>에서 보여 줄 순서와 조작을 함께 줍니다. 정상일 때는 온도와 시각, 지연일 때는 ‘마지막’이라는 말과 측정 시각, 연결 실패일 때는 재시도 버튼이 앞에 옵니다. 시안에서 색을 지워도 이 세 장면이 구분되어야 합니다. <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">WCAG 색 사용 기준</a></p>
 <p>실패 후 이전 값을 숨기면 운영자는 마지막 관측조차 알 수 없습니다. 반대로 큰 숫자를 그대로 두고 작은 경고만 붙이면 지금도 그 값이 맞는 것으로 읽힐 수 있습니다. 오래된 온도는 ‘마지막 측정’이라는 이름 아래 두고, 현재 상태를 먼저 읽게 하는 이유입니다. 비동기 재시도 결과는 초점을 옮기지 않아도 보조 기술에 전달되도록 상태 메시지로 제공할 수 있습니다. 매초 바뀌는 경과 시간까지 계속 읽어 주면 핵심 안내가 묻히므로 전환된 상태와 결과를 구분합니다. <a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">WCAG 상태 메시지</a></p>
 <figure class="reading-figure"><a href="/img/development-notes/greenhouse-readings.webp" aria-label="정상 수신, 갱신 지연, 연결 실패일 때 마지막 측정값을 다르게 표시한 온실 화면 예시 · 원본 크기로 보기"><img src="/img/development-notes/greenhouse-readings.webp" alt="정상 수신, 갱신 지연, 연결 실패일 때 마지막 측정값을 다르게 표시한 온실 화면 예시" width="1240" height="784" loading="lazy" decoding="async"></a><figcaption>상태 이름과 측정 시각을 함께 표시하면 색을 보지 않아도 현재 값과 마지막으로 받은 값을 구분할 수 있습니다.</figcaption></figure>
+<p>Rishi Sharma는 디자인 파일에 색상값만 넣었을 때 주 버튼에 쓰려던 색이 장식에도 반복됐다고 기록합니다. 온실 지침에는 색상값 옆에 “오래된 측정값은 정상 상태 색으로 강조하지 않는다”처럼 적용 조건을 적습니다. 좁은 화면에서도 ‘마지막 측정’과 시각이 함께 보이는지는 실제 너비에서 따로 확인합니다.</p>
+<p>Gao Dalie가 소개한 발상 실험은 여러 관점에서 제안을 만들 때 서로의 답을 보여 주지 않고, 검토는 별도 단계에서 합니다. 온실 화면에서도 한 시안은 환기를 결정하는 사람에게, 다른 시안은 고장 난 센서를 찾는 사람에게 맞춰 요청해 볼 수 있습니다. 그런 다음 두 시안에 똑같이 묻습니다. “마지막 수신은 성공했지만 측정값은 2분 전이면 어느 문구를 읽고 어떤 행동을 할 수 있는가?”</p>
 <h2 id="디자인-검토를-상태-전환으로-해봅니다">디자인 검토를 상태 전환으로 해봅니다</h2>
 <p>10시 8분의 마지막 측정을 넣고 화면 시계를 10시 9분 59초에서 10시 10분으로 넘깁니다. 새 응답이 없어도 지연 문구가 나타나야 합니다. 다음 요청을 실패시켜 재시도 동작을 확인하고, 재시도에서 10시 10분의 새 값을 받은 뒤 뒤늦은 10시 7분 응답을 전달합니다. 마지막 화면은 새 측정값을 유지해야 합니다.</p>
+<p>Developer Awam은 매장용 앱에서 영수증 전송에 실패하면 프린터 연결 상태와 재시도 동작을 함께 보여 주고 키보드 포커스도 확인합니다. 온실에서는 “오류” 한 단어 대신 “센서 응답 없음 · 10:08 마지막 측정”을 보여 주고 버튼에 “센서에 다시 요청”이라고 씁니다. 키보드만으로 이 버튼을 찾아 실행한 뒤 새 측정이 올 때까지 마지막 값이 유지되는지도 검토합니다.</p>
 <p>시안 한 장에서는 늦게 도착한 응답과 최신 측정이 서로 다를 수 있다는 문제가 보이지 않습니다. 디자인 파일에 이 순서와 기대 문구를 함께 남기면 디자이너, 구현자, 생성 도구가 같은 실패 장면을 다시 구성할 수 있습니다.</p>
 <h2 id="함께-읽은-글">함께 읽은 글</h2>
 <details class="reading-references"><summary>참고 링크 10개 보기</summary>
 
 <ul>
-<li><strong>작업 맥락과 디자인 규칙</strong>  <a href="https://medium.com/tripadvisor/i-spent-two-months-building-an-ai-workflow-for-my-design-team-heres-what-i-actually-learned-663abf48b287">디자인 팀이 작업 방식을 공유한 경험</a> · <a href="https://medium.com/codex/5-things-you-should-do-so-your-web-ui-doesnt-look-ai-generated-3f8123ac31b0">생성된 화면이 서로 비슷해지는 이유 · 공개 미리보기</a> · <a href="https://medium.com/design-bootcamp/i-used-design-md-for-30-days-with-claude-code-heres-what-actually-changed-9bf9d659ace8">디자인 지침에서 토큰만으로 부족한 부분 · 공개 미리보기</a> · <a href="https://ai.plainenglish.io/10-ai-tools-everyone-will-be-using-in-six-months-but-almost-nobodys-found-yet-735a5471ea22">문장으로 흐름도를 만드는 도구 · 공개 미리보기</a> · <a href="https://www.towardsdeeplearning.com/andrej-karpathy-got-sick-of-youtube-slop-so-he-built-a-hackertube-88b0c0e190d5">추천에 사용할 데이터부터 고르는 사례 · 공개 미리보기</a></li>
-<li><strong>상태와 도구 평가</strong>  <a href="https://uxplanet.org/anthropic-just-shipped-claude-2-0-bbb46a9c1383">데스크톱 앱에서 작업 위치가 바뀐 사례 · 공개 미리보기</a> · <a href="https://medium.com/ai-engineering-simplified/8-claude-2-0-features-that-change-how-you-work-most-people-still-use-claude-the-old-way-aa960eea2b1a">제품의 별칭과 실제 화면 변경 · 공개 미리보기</a> · <a href="https://uxplanet.org/5-new-claude-mods-that-will-change-how-you-work-618fa55bc7db">세션 지표를 입력창 가까이 두는 확장 · 공개 미리보기</a> · <a href="https://generativeai.pub/best-uncensored-ai-image-generators-what-four-tools-actually-allow-d90ccbe73919">이미지 도구를 같은 입력으로 비교하기 · 공개 미리보기</a> · <a href="https://medium.com/data-science-collective/how-to-use-claude-adhd-skill-better-than-99-of-people-9876934d8548">아이디어 발산을 위한 스킬 실험 · 공개 미리보기</a></li>
+<li><strong>작업 맥락과 디자인 규칙</strong>  <a href="https://medium.com/tripadvisor/i-spent-two-months-building-an-ai-workflow-for-my-design-team-heres-what-i-actually-learned-663abf48b287">디자인 팀이 작업 방식을 공유한 경험</a> · <a href="https://medium.com/codex/5-things-you-should-do-so-your-web-ui-doesnt-look-ai-generated-3f8123ac31b0">생성된 화면이 서로 비슷해지는 이유 · 저자 공유 전문</a> · <a href="https://medium.com/design-bootcamp/i-used-design-md-for-30-days-with-claude-code-heres-what-actually-changed-9bf9d659ace8">디자인 지침에서 토큰만으로 부족한 부분 · 저자 공유 전문</a> · <a href="https://ai.plainenglish.io/10-ai-tools-everyone-will-be-using-in-six-months-but-almost-nobodys-found-yet-735a5471ea22">문장으로 흐름도를 만드는 도구 · 공개 미리보기</a> · <a href="https://www.towardsdeeplearning.com/andrej-karpathy-got-sick-of-youtube-slop-so-he-built-a-hackertube-88b0c0e190d5">추천에 사용할 데이터부터 고르는 사례 · 저자 공유 전문</a></li>
+<li><strong>상태와 도구 평가</strong>  <a href="https://uxplanet.org/anthropic-just-shipped-claude-2-0-bbb46a9c1383">데스크톱 앱에서 작업 위치가 바뀐 사례 · 공개 미리보기</a> · <a href="https://medium.com/ai-engineering-simplified/8-claude-2-0-features-that-change-how-you-work-most-people-still-use-claude-the-old-way-aa960eea2b1a">제품의 별칭과 실제 화면 변경 · 공개 미리보기</a> · <a href="https://uxplanet.org/5-new-claude-mods-that-will-change-how-you-work-618fa55bc7db">세션 지표를 입력창 가까이 두는 확장 · 공개 미리보기</a> · <a href="https://generativeai.pub/best-uncensored-ai-image-generators-what-four-tools-actually-allow-d90ccbe73919">이미지 도구를 같은 입력으로 비교하기 · 공개 미리보기</a> · <a href="https://medium.com/data-science-collective/how-to-use-claude-adhd-skill-better-than-99-of-people-9876934d8548">아이디어 발산을 위한 스킬 실험 · 저자 공유 전문</a></li>
 </ul>
 </details>
 </section>
