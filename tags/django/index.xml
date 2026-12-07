@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Django on Markdown 파일 정리하기</title>
+        <link>https://expiator8.github.io/tags/django/</link>
+        <description>Recent content in Django on Markdown 파일 정리하기</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en-us</language>
+        <lastBuildDate>Thu, 19 Nov 2026 12:00:00 +0900</lastBuildDate><atom:link href="https://expiator8.github.io/tags/django/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Django 관리자 검색을 작은 데이터로 검증하기</title>
+        <link>https://expiator8.github.io/p/django-admin-fixtures/</link>
+        <pubDate>Thu, 19 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/django-admin-fixtures/</guid>
+        <description>&lt;p&gt;사서가 저자 이름으로 책을 찾고 제목을 확인하는 화면을 만든다고 가정해 봅니다. 관리자 목록에 저자 열을 추가해도 저자 이름을 검색할 수 있는 것은 아닙니다. 어떤 값을 저장할지, 어떤 열을 표시할지, 입력한 문자열을 어떻게 비교할지는 각각 따로 결정합니다.&lt;/p&gt;
+&lt;h2 id="표시할-값과-찾을-값을-따로-선언하기"&gt;표시할 값과 찾을 값을 따로 선언하기&lt;/h2&gt;
+&lt;p&gt;다음 예시는 &lt;code&gt;Book&lt;/code&gt;에 &lt;code&gt;title&lt;/code&gt; 필드와 &lt;code&gt;Author&lt;/code&gt;를 가리키는 &lt;code&gt;author&lt;/code&gt; 외래 키가 있고, 저자가 &lt;code&gt;name&lt;/code&gt; 필드를 가진 모델을 전제로 합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-python"&gt;from django.contrib import admin
+
+from .models import Book
+
+
+@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    list_display = (&amp;quot;title&amp;quot;, &amp;quot;author&amp;quot;)
+    list_select_related = (&amp;quot;author&amp;quot;,)
+    search_fields = (&amp;quot;title&amp;quot;, &amp;quot;author__name&amp;quot;)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;list_display&lt;/code&gt;는 목록의 열을 정합니다. &lt;code&gt;list_select_related&lt;/code&gt;는 이 화면에서 사용할 저자까지 함께 읽습니다. &lt;code&gt;search_fields&lt;/code&gt;의 &lt;code&gt;author__name&lt;/code&gt;은 관계를 따라 저자 이름과 입력을 비교합니다. 기본 검색은 대소문자를 구분하지 않는 부분 일치를 사용합니다. 서지 코드처럼 짧은 입력이 지나치게 많은 행에 맞는 필드라면 &lt;code&gt;code__exact&lt;/code&gt;처럼 원하는 비교 방식을 명시할 수 있습니다. &lt;a href="https://docs.djangoproject.com/en/5.2/ref/contrib/admin/"&gt;Django ModelAdmin 설정&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="검색이-틀릴-수-있는-데이터를-남기기"&gt;검색이 틀릴 수 있는 데이터를 남기기&lt;/h2&gt;
+&lt;p&gt;정확한 제목 하나와 저자 한 명만 넣으면 제목 검색만 구현한 화면도 검사를 통과할 수 있습니다. 저자가 같고 제목은 다른 책 두 권, 제목이 일부 겹치고 저자가 다른 책 한 권을 만듭니다. 첫 저자의 이름으로 검색하면 두 권이, 공통 제목 조각으로 검색하면 서로 다른 저자의 책이 보여야 합니다. 데이터가 적어서 누락된 행을 눈으로도 확인할 수 있습니다.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;catalog&lt;/code&gt; 앱의 두 모델이 예시 데이터 전부인 경우, 이 데이터를 만든 로컬 DB에서 아래처럼 필요한 모델만 내보낼 수 있습니다. 두 번째 명령은 같은 마이그레이션을 적용한 &lt;strong&gt;별도의 빈 개발 DB&lt;/strong&gt;에 연결한 뒤 실행합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-sh"&gt;python manage.py dumpdata catalog.Author catalog.Book --indent 2 -o reading-room.json
+python manage.py loaddata reading-room.json
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;외래 키가 가리키는 저자도 함께 담아야 새 DB에서 관계를 복원할 수 있습니다. &lt;code&gt;loaddata&lt;/code&gt;는 픽스처 값을 그대로 저장하므로 모델의 사용자 정의 &lt;code&gt;save()&lt;/code&gt;가 평소에 채우던 필드도 확인합니다. 전체 DB를 내보내면 검색 재현에 필요 없는 사용자·권한까지 섞일 수 있습니다. 마이그레이션으로 자동 생성되는 권한과 콘텐츠 타입의 기본 키도 환경마다 달라질 수 있습니다. 모델 두 개로 좁힌 예시는 검색 동작이 바뀐 것인지 초기 데이터가 달라진 것인지를 구별하기 쉽습니다. &lt;a href="https://docs.djangoproject.com/en/5.2/topics/db/fixtures/"&gt;Django 픽스처&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>목록 API에서 행이 늘 때 쿼리도 늘어나는 이유</title>
+        <link>https://expiator8.github.io/p/list-queries-and-input-bounds/</link>
+        <pubDate>Mon, 27 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/list-queries-and-input-bounds/</guid>
+        <description>&lt;p&gt;책 제목, 출판사 이름, 서평 수를 보여 주는 목록이 있습니다. 책 한 권에서는 빠르지만 50권을 보여 주면 갑자기 느려집니다. 이때 한 번의 쿼리가 느린지, 작은 쿼리를 책마다 반복하는지부터 구분합니다.&lt;/p&gt;
+&lt;h2 id="화면에-보일-값에서-쿼리를-고릅니다"&gt;화면에 보일 값에서 쿼리를 고릅니다&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;Book.publisher&lt;/code&gt;는 출판사 한 곳을 가리키는 외래 키이고 &lt;code&gt;reviews&lt;/code&gt;는 책에 달린 여러 서평의 역방향 관계라고 가정합니다. 다음 조회는 출판사까지 JOIN하고 서평 수를 같은 쿼리에서 집계합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-python"&gt;from django.db.models import Count
+
+books = (
+    Book.objects.select_related(&amp;quot;publisher&amp;quot;)
+    .annotate(review_count=Count(&amp;quot;reviews&amp;quot;))
+    .order_by(&amp;quot;title&amp;quot;, &amp;quot;pk&amp;quot;)[:50]
+)
+
+for book in books:
+    print(book.title, book.publisher.name, book.review_count)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;화면이 서평 본문 세부 목록까지 요구한다면 개수만 계산하는 방식으로는 부족합니다. &lt;code&gt;prefetch_related(&amp;quot;reviews&amp;quot;)&lt;/code&gt;로 책 묶음에 속한 서평을 한 번에 읽고 메모리에서 연결할 수 있습니다. 공개 서평만 쓸 때는 처음부터 &lt;code&gt;Prefetch&lt;/code&gt;에 필터를 넣고 &lt;code&gt;to_attr&lt;/code&gt;로 결과를 받습니다. 미리 읽은 뒤 각 책에서 &lt;code&gt;book.reviews.filter(...)&lt;/code&gt;를 호출하면 새로운 쿼리가 생깁니다. 존재 여부만 보여 주는 화면이라면 &lt;code&gt;Exists&lt;/code&gt;로 질문의 범위를 더 줄일 수 있습니다. &lt;a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#prefetch-related"&gt;Django 관계 조회&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="결과를-소비하는-곳까지-셉니다"&gt;결과를 소비하는 곳까지 셉니다&lt;/h2&gt;
+&lt;p&gt;QuerySet은 보통 실제 순회할 때 평가됩니다. 조회식을 만드는 한 줄만 감싸서 시간을 재면 템플릿이나 직렬화기가 각 행의 관계를 읽으며 낸 쿼리를 놓칩니다. Django의 &lt;code&gt;assertNumQueries&lt;/code&gt;나 &lt;code&gt;CaptureQueriesContext&lt;/code&gt; 안에서 목록 전체를 순회하고 출력 필드를 읽습니다. 같은 데이터 모양에서 책을 1권에서 20권으로 늘렸을 때 쿼리 수가 따라 늘어나는지가 좋은 단서입니다. 관리자 목록의 계산 열에도 같은 방법을 쓸 수 있습니다. &lt;a href="https://docs.djangoproject.com/en/5.2/topics/testing/tools/#django.test.TransactionTestCase.assertNumQueries"&gt;Django 쿼리 수 검사&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;쿼리 수가 일정해도 응답 하나가 모든 책과 서평을 메모리에 올리면 느릴 수 있습니다. 목록 크기의 상한을 API 입력에서 검사하고 그 제한을 실제 조회에도 전달합니다. 예를 들어 FastAPI에서는 &lt;code&gt;limit: Annotated[int, Query(ge=1, le=50)] = 20&lt;/code&gt;으로 1~50의 정수를 받도록 선언할 수 있습니다. 이 경우 기본 검증에서 0이나 51은 요청 오류가 되고, 생략하면 조회 코드가 20을 받습니다. &lt;a href="https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/"&gt;FastAPI 숫자 범위 검증&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+
+    </channel>
+</rss>

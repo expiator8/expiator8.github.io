@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="원본 자료, AI가 정리한 페이지, 문서 간 관계를 따로 보관하는 여러 구현을 살펴봅니다.">
+<title>LLM 위키에 원문과 해석을 함께 남기는 방법</title>
+
+<link rel='canonical' href='https://expiator8.github.io/p/llm-wiki-authoring-sources/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="LLM 위키에 원문과 해석을 함께 남기는 방법">
+<meta property='og:description' content="원본 자료, AI가 정리한 페이지, 문서 간 관계를 따로 보관하는 여러 구현을 살펴봅니다.">
+<meta property='og:url' content='https://expiator8.github.io/p/llm-wiki-authoring-sources/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-07-02T12:00:00+09:00'/><meta property='article:modified_time' content='2026-07-02T12:00:00+09:00'/>
+<meta name="twitter:title" content="LLM 위키에 원문과 해석을 함께 남기는 방법">
+<meta name="twitter:description" content="원본 자료, AI가 정리한 페이지, 문서 간 관계를 따로 보관하는 여러 구현을 살펴봅니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#%EC%9E%90%EB%A3%8C%EB%A5%BC-%EB%84%A3%EA%B3%A0-%EB%8B%A4%EC%8B%9C-%EC%9D%BD%EB%8A%94-%EA%B2%BD%EB%A1%9C">자료를 넣고 다시 읽는 경로</a></li>
+<li><a href="#%EC%96%BC%EB%A7%88%EB%82%98-%EC%BD%94%EB%93%9C%EB%A1%9C-%EA%B3%A0%EC%A0%95%ED%95%A0%EA%B9%8C">얼마나 코드로 고정할까</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+
+    <header class="article-category"><a href="/categories/software/">Software</a></header>
+
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/llm-wiki-authoring-sources/">LLM 위키에 원문과 해석을 함께 남기는 방법</a>
+        </h2>
+
+
+        <h3 class="article-subtitle">
+            원본 자료, AI가 정리한 페이지, 문서 간 관계를 따로 보관하는 여러 구현을 살펴봅니다.
+        </h3>
+
+    </div>
+
+
+
+
+
+    <footer class="article-time">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-07-02T12:00:00+09:00">Jul 02, 2026</time>
+            </div>
+
+
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span class="article-time--reading">읽는 시간 2분</span>
+            </div>
+
+    </footer>
+
+
+
+</div>
+
+</header>
+
+    <section class="article-content">
+<p>논문 두 편에서 서로 다른 수치를 발견했을 때 요약 숫자 하나만 남겨 두면 나중에 어느 쪽의 조건이 달랐는지 알기 어렵습니다. 원문은 보존하고, 비교 결과는 고칠 수 있는 별도 페이지에 적고, 각 주장에 원문의 위치를 연결하면 다음 질문을 그 자리에서 시작할 수 있습니다.</p>
+<h2 id="자료를-넣고-다시-읽는-경로">자료를 넣고 다시 읽는 경로</h2>
+<p>자료를 추가하고 연결하고 질의하는 동작을 명령으로 구분한 예입니다. 메모가 어떤 근거에서 나왔는지 질문하는 절차도 별도 작업으로 둡니다. <a href="https://medium.com/@tahirbalarabe2/build-an-ai-second-brain-llm-wiki-pattern-with-claude-code-and-obsidian-fc41cc213d50">개인 위키 수집 명령</a></p>
+<p>PDF를 대화마다 다시 올리는 경험을 출발점으로, 사람이 보는 편집기와 자료를 정리하는 도구의 역할을 나눕니다. <a href="https://pub.towardsai.net/llm-wiki-obsidian-claude-tutorial-87b0dc0872c4">Obsidian과 Claude로 만든 위키 · 공개 부분</a></p>
+<p>회의 메모와 문서를 함께 저장할 때 개체와 관계의 유형을 기입하면 에이전트가 같은 자료를 다른 세션에서 다시 해석할 수 있습니다. <a href="https://medium.com/@senol.isci/build-an-llm-wiki-for-your-ai-agents-b993af38d7c4">형식이 있는 지식 그래프</a></p>
+<p>개발 문서, 설계 결정, 회고를 개인 위키의 다른 자료와 함께 관리한 예입니다. 결론을 남길 때 선택 이유와 적용 범위도 적어 두면 이후 변경을 해석하기 쉽습니다. <a href="https://medium.com/@roanmonteiro/building-a-complete-personal-harness-llm-wiki-developers-second-brain-in-obsidian-d7b61c7398ff">개발자의 결정 기록과 위키 · 공개 부분</a></p>
+<p>프로젝트 전체를 한 번에 읽히기 어려운 문제에서 출발해 문서와 코드의 관계를 별도 표현으로 보관하는 도구를 소개합니다. <a href="https://medium.com/agentic-builders/how-to-use-lat-md-turn-any-folder-into-a-validated-knowledge-graph-8cffac54ceaa">폴더를 검증 가능한 지식 그래프로 만들기 · 공개 부분</a></p>
+<h2 id="얼마나-코드로-고정할까">얼마나 코드로 고정할까</h2>
+<p>같은 작업을 파이썬 패키지와 하나의 마크다운 지침으로 구현한 비교입니다. 재현되어야 하는 처리와 에이전트가 자료마다 판단해도 되는 부분을 나눠 볼 수 있습니다. <a href="https://pub.towardsai.net/i-built-karpathys-llm-wiki-twice-once-as-code-once-as-a-md-heres-what-each-one-gives-up-08b31170999a">패키지와 지침 파일로 만든 같은 위키</a></p>
+<p>원자료를 넣고 질문을 받는 동작 외에, 오래되거나 연결이 깨진 페이지를 확인하는 점검을 별도로 둔 구현입니다. 문서의 유지비를 수집 단계에서부터 고려합니다. <a href="https://medium.com/@k.balu124/i-used-karpathys-llm-wiki-to-build-a-knowledge-base-that-maintains-itself-with-ai-df968e4f5ea0">수집·질의·점검 명령</a></p>
+<p>코드 저장소를 입력으로 받아 사용자 문서와 내부 문서를 작성한 실험입니다. 같은 구현에서도 읽는 사람에 따라 설명해야 할 책임과 사용법이 달라집니다. <a href="https://medium.com/@k.balu124/how-i-turned-andrej-karpathys-llm-wiki-into-a-tool-that-writes-wiki-s-from-code-cfb7f73afa52">저장소에서 위키 생성</a></p>
+<p>문서를 매번 다시 조합하는 대신 미리 연결된 페이지를 만드는 구조를 분석합니다. 무엇을 개별 문서로 취급하고 어떤 연결을 허용하는지가 후속 질문의 경로를 결정합니다. <a href="https://medium.com/data-science-collective/the-schema-is-the-product-an-architectural-reading-of-karpathys-llm-wiki-abf2fbb838c8">지식 페이지의 스키마</a></p>
+</section>
+
+
+    <footer class="article-footer">
+
+    <section class="article-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/">개발 노트</a></section>
+
+
+
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+
+</article>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://utteranc.es/client.js"
+        repo="expiator8/expiator8.github.io"
+        issue-term="url"
+
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="빈 DB와 스냅샷 복원본에서 서로 다른 실패를 찾고, 서비스 교체와 스키마 변경의 순서를 정합니다.">
+<title>RDS 데이터베이스 변경을 두 가지 출발점에서 검증하기</title>
+
+<link rel='canonical' href='https://expiator8.github.io/p/rds-migration-rehearsal/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="RDS 데이터베이스 변경을 두 가지 출발점에서 검증하기">
+<meta property='og:description' content="빈 DB와 스냅샷 복원본에서 서로 다른 실패를 찾고, 서비스 교체와 스키마 변경의 순서를 정합니다.">
+<meta property='og:url' content='https://expiator8.github.io/p/rds-migration-rehearsal/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="AWS"><meta property='article:published_time' content='2026-11-12T12:00:00+09:00'/><meta property='article:modified_time' content='2026-11-12T12:00:00+09:00'/>
+<meta name="twitter:title" content="RDS 데이터베이스 변경을 두 가지 출발점에서 검증하기">
+<meta name="twitter:description" content="빈 DB와 스냅샷 복원본에서 서로 다른 실패를 찾고, 서비스 교체와 스키마 변경의 순서를 정합니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#%EB%B9%88-db%EC%99%80-%EB%B3%B5%EC%9B%90%EB%B3%B8%EC%97%90-%EA%B0%81%EA%B0%81-%EB%AC%BC%EC%96%B4%EB%B3%BC-%EA%B2%83">빈 DB와 복원본에 각각 물어볼 것</a></li>
+<li><a href="#%EC%84%9C%EA%B0%80-%EC%9C%84%EC%B9%98%EB%A5%BC-%EC%98%AE%EA%B8%B0%EB%8A%94-%EC%88%9C%EC%84%9C">서가 위치를 옮기는 순서</a></li>
+<li><a href="#%EB%B0%B0%ED%8F%AC-%EA%B8%B0%EB%A1%9D%EC%97%90%EC%84%9C-%EB%82%A8%EA%B2%A8%EC%95%BC-%ED%95%A0-%EC%A6%9D%EA%B1%B0">배포 기록에서 남겨야 할 증거</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+
+    <header class="article-category"><a href="/categories/software/">Software</a></header>
+
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/rds-migration-rehearsal/">RDS 데이터베이스 변경을 두 가지 출발점에서 검증하기</a>
+        </h2>
+
+
+        <h3 class="article-subtitle">
+            빈 DB와 스냅샷 복원본에서 서로 다른 실패를 찾고, 서비스 교체와 스키마 변경의 순서를 정합니다.
+        </h3>
+
+    </div>
+
+
+
+
+
+    <footer class="article-time">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-11-12T12:00:00+09:00">Nov 12, 2026</time>
+            </div>
+
+
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span class="article-time--reading">읽는 시간 2분</span>
+            </div>
+
+    </footer>
+
+
+
+</div>
+
+</header>
+
+    <section class="article-content">
+<p>도서 목록에서 서가 위치를 관리하는 방식을 바꾼다고 합시다. 문자열로 저장하던 위치를 별도 서가 테이블의 참조로 바꾸면 새 코드와 새 DB는 서로 맞습니다. 하지만 배포 중에는 예전 코드가 책을 계속 등록하고, 이미 쌓인 책에는 새 참조가 없습니다. 개발용 DB에서 변경이 한 번 통과했다는 사실만으로는 이 두 경우를 알 수 없습니다.</p>
+<h2 id="빈-db와-복원본에-각각-물어볼-것">빈 DB와 복원본에 각각 물어볼 것</h2>
+<table>
+<thead>
+<tr>
+<th>출발점</th>
+<th>확인할 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>격리된 빈 DB</td>
+<td>이력 전체를 순서대로 적용해 새 환경을 만들 수 있는가? 참조하는 기본 행은 먼저 생성되는가?</td>
+</tr>
+<tr>
+<td>접근을 제한한 스냅샷 복원본</td>
+<td>기존 행의 값이 변환 가능한가? 실제에 가까운 데이터량에서 소요 시간과 잠금은 어느 정도인가?</td>
+</tr>
+<tr>
+<td>로컬 작업용 DB</td>
+<td>앱이 어느 호스트와 DB 이름에 접속하는가? 검증용 볼륨이 일상 개발용 볼륨과 분리돼 있는가?</td>
+</tr>
+</tbody>
+</table>
+<p>빈 환경은 빠진 초기 데이터를 드러냅니다. 복원본은 중복값이나 사라진 참조처럼 기존 데이터에서만 만날 수 있는 경우를 보여 줍니다. RDS 스냅샷을 복원하면 새 DB 인스턴스가 생깁니다. 검증용 앱과 마이그레이션의 접속 대상이 새 엔드포인트인지 먼저 확인합니다. <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html">Amazon RDS 스냅샷 복원</a></p>
+<h2 id="서가-위치를-옮기는-순서">서가 위치를 옮기는 순서</h2>
+<ol>
+<li>새 서가 참조를 비워 둘 수 있게 추가합니다. 읽기는 기존 위치를 쓰고, 새 버전은 책을 등록하거나 이동할 때 두 표현을 함께 갱신합니다.</li>
+<li>기존 위치만 수정하는 서버와 예약 작업이 모두 교체된 뒤 과거 행을 나눠 채웁니다. 도중에 책이 이동할 수 있으므로 그 행의 현재 위치로 변환하고, 재실행해도 최신 참조를 덮어쓰지 않게 합니다.</li>
+<li>새 참조가 비어 있거나 기존 위치와 불일치하는 행을 확인한 뒤 읽기를 전환합니다. 이전 버전으로 되돌릴 수 있어야 하는 동안에는 기존 위치도 계속 갱신합니다.</li>
+<li>옛 컬럼의 읽기와 쓰기를 제거한 버전까지 모두 교체한 다음, 별도 변경으로 그 컬럼을 정리합니다. <a href="https://martinfowler.com/bliki/ParallelChange.html">Parallel Change의 세 단계</a></li>
+</ol>
+<h2 id="배포-기록에서-남겨야-할-증거">배포 기록에서 남겨야 할 증거</h2>
+<p>마이그레이션을 ECS 일회성 태스크로 실행한다면 태스크 실행 요청, 실제 컨테이너의 종료 코드, DB에 기록된 적용 이력을 차례로 확인합니다. 어느 구간에서 실패했는지에 따라 다음 행동이 달라집니다. 일부 변경이 이미 반영됐다면 이력과 실제 스키마를 대조한 뒤 재시도합니다. 앱 이미지를 이전 버전으로 돌릴 수 있는지는 그 시점의 스키마와 예전 코드의 호환성으로 판단합니다.</p>
+</section>
+
+
+    <footer class="article-footer">
+
+    <section class="article-tags"><a href="/tags/aws/">AWS</a></section>
+
+
+
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+
+</article>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://utteranc.es/client.js"
+        repo="expiator8/expiator8.github.io"
+        issue-term="url"
+
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

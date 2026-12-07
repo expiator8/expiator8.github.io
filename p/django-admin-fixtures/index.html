@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="도서 목록으로 관계 필드, 관리자 검색, 개발 픽스처가 맞물리는 지점을 확인합니다.">
+<title>Django 관리자 검색을 작은 데이터로 검증하기</title>
+
+<link rel='canonical' href='https://expiator8.github.io/p/django-admin-fixtures/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="Django 관리자 검색을 작은 데이터로 검증하기">
+<meta property='og:description' content="도서 목록으로 관계 필드, 관리자 검색, 개발 픽스처가 맞물리는 지점을 확인합니다.">
+<meta property='og:url' content='https://expiator8.github.io/p/django-admin-fixtures/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="Django"><meta property='article:published_time' content='2026-11-19T12:00:00+09:00'/><meta property='article:modified_time' content='2026-11-19T12:00:00+09:00'/>
+<meta name="twitter:title" content="Django 관리자 검색을 작은 데이터로 검증하기">
+<meta name="twitter:description" content="도서 목록으로 관계 필드, 관리자 검색, 개발 픽스처가 맞물리는 지점을 확인합니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#%ED%91%9C%EC%8B%9C%ED%95%A0-%EA%B0%92%EA%B3%BC-%EC%B0%BE%EC%9D%84-%EA%B0%92%EC%9D%84-%EB%94%B0%EB%A1%9C-%EC%84%A0%EC%96%B8%ED%95%98%EA%B8%B0">표시할 값과 찾을 값을 따로 선언하기</a></li>
+<li><a href="#%EA%B2%80%EC%83%89%EC%9D%B4-%ED%8B%80%EB%A6%B4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC-%EB%82%A8%EA%B8%B0%EA%B8%B0">검색이 틀릴 수 있는 데이터를 남기기</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+
+    <header class="article-category"><a href="/categories/software/">Software</a></header>
+
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/django-admin-fixtures/">Django 관리자 검색을 작은 데이터로 검증하기</a>
+        </h2>
+
+
+        <h3 class="article-subtitle">
+            도서 목록으로 관계 필드, 관리자 검색, 개발 픽스처가 맞물리는 지점을 확인합니다.
+        </h3>
+
+    </div>
+
+
+
+
+
+    <footer class="article-time">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-11-19T12:00:00+09:00">Nov 19, 2026</time>
+            </div>
+
+
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span class="article-time--reading">읽는 시간 2분</span>
+            </div>
+
+    </footer>
+
+
+
+</div>
+
+</header>
+
+    <section class="article-content">
+<p>사서가 저자 이름으로 책을 찾고 제목을 확인하는 화면을 만든다고 가정해 봅니다. 관리자 목록에 저자 열을 추가해도 저자 이름을 검색할 수 있는 것은 아닙니다. 어떤 값을 저장할지, 어떤 열을 표시할지, 입력한 문자열을 어떻게 비교할지는 각각 따로 결정합니다.</p>
+<h2 id="표시할-값과-찾을-값을-따로-선언하기">표시할 값과 찾을 값을 따로 선언하기</h2>
+<p>다음 예시는 <code>Book</code>에 <code>title</code> 필드와 <code>Author</code>를 가리키는 <code>author</code> 외래 키가 있고, 저자가 <code>name</code> 필드를 가진 모델을 전제로 합니다.</p>
+<pre><code class="language-python">from django.contrib import admin
+
+from .models import Book
+
+
+@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    list_display = (&quot;title&quot;, &quot;author&quot;)
+    list_select_related = (&quot;author&quot;,)
+    search_fields = (&quot;title&quot;, &quot;author__name&quot;)
+</code></pre>
+<p><code>list_display</code>는 목록의 열을 정합니다. <code>list_select_related</code>는 이 화면에서 사용할 저자까지 함께 읽습니다. <code>search_fields</code>의 <code>author__name</code>은 관계를 따라 저자 이름과 입력을 비교합니다. 기본 검색은 대소문자를 구분하지 않는 부분 일치를 사용합니다. 서지 코드처럼 짧은 입력이 지나치게 많은 행에 맞는 필드라면 <code>code__exact</code>처럼 원하는 비교 방식을 명시할 수 있습니다. <a href="https://docs.djangoproject.com/en/5.2/ref/contrib/admin/">Django ModelAdmin 설정</a></p>
+<h2 id="검색이-틀릴-수-있는-데이터를-남기기">검색이 틀릴 수 있는 데이터를 남기기</h2>
+<p>정확한 제목 하나와 저자 한 명만 넣으면 제목 검색만 구현한 화면도 검사를 통과할 수 있습니다. 저자가 같고 제목은 다른 책 두 권, 제목이 일부 겹치고 저자가 다른 책 한 권을 만듭니다. 첫 저자의 이름으로 검색하면 두 권이, 공통 제목 조각으로 검색하면 서로 다른 저자의 책이 보여야 합니다. 데이터가 적어서 누락된 행을 눈으로도 확인할 수 있습니다.</p>
+<p><code>catalog</code> 앱의 두 모델이 예시 데이터 전부인 경우, 이 데이터를 만든 로컬 DB에서 아래처럼 필요한 모델만 내보낼 수 있습니다. 두 번째 명령은 같은 마이그레이션을 적용한 <strong>별도의 빈 개발 DB</strong>에 연결한 뒤 실행합니다.</p>
+<pre><code class="language-sh">python manage.py dumpdata catalog.Author catalog.Book --indent 2 -o reading-room.json
+python manage.py loaddata reading-room.json
+</code></pre>
+<p>외래 키가 가리키는 저자도 함께 담아야 새 DB에서 관계를 복원할 수 있습니다. <code>loaddata</code>는 픽스처 값을 그대로 저장하므로 모델의 사용자 정의 <code>save()</code>가 평소에 채우던 필드도 확인합니다. 전체 DB를 내보내면 검색 재현에 필요 없는 사용자·권한까지 섞일 수 있습니다. 마이그레이션으로 자동 생성되는 권한과 콘텐츠 타입의 기본 키도 환경마다 달라질 수 있습니다. 모델 두 개로 좁힌 예시는 검색 동작이 바뀐 것인지 초기 데이터가 달라진 것인지를 구별하기 쉽습니다. <a href="https://docs.djangoproject.com/en/5.2/topics/db/fixtures/">Django 픽스처</a></p>
+</section>
+
+
+    <footer class="article-footer">
+
+    <section class="article-tags"><a href="/tags/django/">Django</a></section>
+
+
+
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+
+</article>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://utteranc.es/client.js"
+        repo="expiator8/expiator8.github.io"
+        issue-term="url"
+
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

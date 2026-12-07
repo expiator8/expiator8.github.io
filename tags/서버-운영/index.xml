@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>서버 운영 on Markdown 파일 정리하기</title>
+        <link>https://expiator8.github.io/tags/%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81/</link>
+        <description>Recent content in 서버 운영 on Markdown 파일 정리하기</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en-us</language>
+        <lastBuildDate>Fri, 27 Nov 2026 12:00:00 +0900</lastBuildDate><atom:link href="https://expiator8.github.io/tags/%EC%84%9C%EB%B2%84-%EC%9A%B4%EC%98%81/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>웹 요청은 끝났는데 백그라운드 작업이 멈춰 있을 때</title>
+        <link>https://expiator8.github.io/p/finding-where-a-worker-stalls/</link>
+        <pubDate>Fri, 27 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/finding-where-a-worker-stalls/</guid>
+        <description>&lt;p&gt;보고서 생성을 요청했더니 웹 서버는 곧바로 접수 번호를 줬지만 한참이 지나도 파일은 생기지 않습니다. 운영자가 확인해야 할 것은 ‘서버가 살아 있는가’보다 구체적입니다. &lt;strong&gt;이 접수 번호에 해당하는 작업을 마지막으로 확인한 곳은 어디인가?&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id="http-응답까지는-어느-경로를-거쳤나"&gt;HTTP 응답까지는 어느 경로를 거쳤나&lt;/h2&gt;
+&lt;p&gt;Nginx가 요청을 받아 Gunicorn의 웹 프로세스로 전달하고, 앱이 Celery 브로커에 작업을 발행하는 구성을 예로 들어 봅니다. Nginx의 접근 로그에 202가 남아 있으면 서버가 접수 응답을 보냈다는 사실을 알 수 있습니다. 하지만 큐에서 작업을 가져간 시각이나 보고서 저장 성공 여부는 그 로그로 확인할 수 없습니다.&lt;/p&gt;
+&lt;p&gt;반대로 응답부터 502라면 Nginx 오류 로그의 시각과 원인을 먼저 봅니다. &lt;code&gt;connection refused&lt;/code&gt;라면 upstream 주소·포트에 프로세스가 리스닝 중인지, 유닉스 소켓의 &lt;code&gt;permission denied&lt;/code&gt;라면 Nginx 프로세스에 해당 소켓과 상위 경로 접근 권한이 있는지 확인합니다. 프록시 설정을 고친 뒤에는 &lt;code&gt;nginx -t&lt;/code&gt;로 검사한 다음 Nginx를 리로드해 반영합니다. &lt;a href="https://gunicorn.org/deploy/"&gt;Gunicorn 배포 안내&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="접수-뒤에는-큐와-워커를-따라갑니다"&gt;접수 뒤에는 큐와 워커를 따라갑니다&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;마지막으로 확인한 지점&lt;/th&gt;
+&lt;th&gt;다음으로 볼 곳&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;앱이 작업 발행을 시도했습니다.&lt;/td&gt;
+&lt;td&gt;브로커 연결 오류와 발행 결과를 봅니다. 접수 번호를 생성한 시점도 확인합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;큐에 메시지가 쌓여 있습니다.&lt;/td&gt;
+&lt;td&gt;생산자가 넣은 큐의 이름과 워커가 구독하는 큐가 일치하는지 봅니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;워커 로그에 작업 수신이 남았습니다.&lt;/td&gt;
+&lt;td&gt;실행 시작·종료, 재시도, 외부 호출 대기 시간을 같은 작업 ID로 찾습니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;작업 성공 로그가 보입니다.&lt;/td&gt;
+&lt;td&gt;보고서가 저장된 위치와 조회 화면이 참조하는 결과를 확인합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;systemd가 관리하는 워커라면 예를 들어 &lt;code&gt;systemctl status report-worker.service&lt;/code&gt;로 현재 상태를, &lt;code&gt;journalctl -u report-worker.service --since &amp;quot;30 min ago&amp;quot;&lt;/code&gt;로 해당 시간대 기록을 봅니다. 서비스의 실행 사용자, 작업 디렉터리, 실행 파일의 절대 경로를 함께 확인하면 ‘터미널에서는 된다’는 증상도 좁힐 수 있습니다. 컨테이너 환경이면 종료된 컨테이너까지 보이는 &lt;code&gt;docker ps -a&lt;/code&gt;와 &lt;code&gt;docker logs&lt;/code&gt;가 같은 역할을 합니다.&lt;/p&gt;
+&lt;h2 id="대기와-계산을-나누면-대응이-달라집니다"&gt;대기와 계산을 나누면 대응이 달라집니다&lt;/h2&gt;
+&lt;p&gt;워커가 모두 바쁠 때는 처리 시간을 ‘외부 응답을 기다린 시간’과 ‘직접 계산한 시간’으로 나눠 봅니다. 동시 실행 수를 늘리면 외부 응답 대기를 겹칠 수 있지만, 같은 CPU에서 압축이나 렌더링을 더 많이 시작하면 작업들이 코어를 나눠 쓸 뿐입니다. Node.js에서도 CPU를 오래 쓰는 동기 함수에 &lt;code&gt;async&lt;/code&gt;를 붙이는 것만으로는 다른 요청이 끼어들지 못합니다. 계산은 제한된 수의 워커 스레드나 별도 프로세스에 맡기고, 큐 대기 시간과 실행 시간을 각각 재면 병목이 옮겨갔는지 알 수 있습니다. &lt;a href="https://nodejs.org/api/worker_threads.html"&gt;Node.js 워커 스레드&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;원인을 찾기 전에 작업을 다시 발행하면 같은 보고서가 두 번 만들어질 수 있습니다. 처리 결과가 같은 저장 키에 안전하게 반영되는지, 중복 알림 같은 외부 효과가 생기는지 확인합니다. 재시도는 작업이 어느 지점까지 진행됐는지 알고 있을 때 설계할 수 있습니다. &lt;a href="https://docs.celeryq.dev/en/stable/userguide/tasks.html"&gt;Celery 작업과 멱등성&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+
+    </channel>
+</rss>

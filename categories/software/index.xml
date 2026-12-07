@@ -6,7 +6,1274 @@
         <description>Recent content in Software on Markdown 파일 정리하기</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Thu, 06 Feb 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://expiator8.github.io/categories/software/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0900</lastBuildDate><atom:link href="https://expiator8.github.io/categories/software/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>오픈소스 도구를 바꾸기 전 돌려 볼 세 가지 실험</title>
+        <link>https://expiator8.github.io/p/testing-open-source-tools/</link>
+        <pubDate>Fri, 04 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/testing-open-source-tools/</guid>
+        <description>&lt;p&gt;문서 변환기를 교체한다고 가정해 봅니다. 데모 하나에서 빨랐어도 표가 합쳐진 문서를 읽지 못하면 기존 도구를 없앨 수 없습니다. 후보마다 같은 입력 파일, 허용한 권한, 통과 기준을 준비하면 기능 소개 글을 실제 선택에 사용할 수 있습니다.&lt;/p&gt;
+&lt;h2 id="원본-파일을-넣고-결과를-비교합니다"&gt;원본 파일을 넣고 결과를 비교합니다&lt;/h2&gt;
+&lt;p&gt;짧은 입력뿐 아니라 오래된 형식, 표나 이미지가 있는 파일, 빈 문서를 함께 넣습니다. 소요 시간에 앞서 출력에서 텍스트 순서와 표 관계가 유지되는지 봅니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;서로 다른 오피스 문서 형식을 하나의 내부 모델로 읽고 직렬화하는 파서를 소개합니다. 제목의 속도 수치를 옮기기보다 내 문서에서 보존해야 할 요소를 점검할 수 있습니다. &lt;a href="https://githubdaily.medium.com/250x-faster-than-libreoffice-pure-rust-document-parsing-powerhouse-anydoc-boosts-document-parsing-c16ab607b743"&gt;여러 문서 형식을 같은 모델로 읽기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Mac에서 복잡한 수식, 매크로, 외부 참조를 쓰던 이용자의 경험입니다. 파일이 열린다는 것과 실제 작업을 이어갈 수 있다는 것의 차이를 보여줍니다. &lt;a href="https://githubdaily.medium.com/cant-take-it-anymore-i-deleted-microsoft-office-on-my-mac-and-switched-to-this-319c4219ecfa"&gt;문서 도구 교체와 기능 호환성 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;메모리 사용을 줄인 브라우저를 소개하는 글입니다. 자동화에서 필요한 페이지와 이벤트를 어느 수준까지 지원하는지 검증하는 실험으로 연결할 수 있습니다. &lt;a href="https://medium.com/@monikasinghal713/rust-strikes-again-meet-obscura-the-headless-browser-making-chrome-look-like-a-memory-hog-e1236ad88cea"&gt;가벼운 헤드리스 브라우저 검토 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;브라우저에서 x86을 에뮬레이션하는 v86을 소개합니다. 같은 페이지 안에서 브라우저 자체 기능과 에뮬레이터가 구현한 기능을 구분해 볼 수 있습니다. &lt;a href="https://python.plainenglish.io/10-github-repositories-that-are-pure-genius-d093b8c56b4a"&gt;브라우저 안에서 운영체제 실행하기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="파일과-네트워크-접근-범위를-확인합니다"&gt;파일과 네트워크 접근 범위를 확인합니다&lt;/h2&gt;
+&lt;p&gt;로컬에서 실행하는 도구가 반드시 로컬 파일만 읽는 것은 아닙니다. 읽을 디렉터리와 호출할 외부 서비스를 확인하고, 먼저 작은 입력으로 읽기 전용 실험을 합니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;자가 호스팅 방식이 제공하는 제어권과 직접 관리해야 할 권한 문제를 함께 제시합니다. &lt;a href="https://medium.com/the-ai-studio/claude-just-launched-its-personal-ai-agent-claude-duet-993263d654db"&gt;자가 호스팅 에이전트의 운영 책임 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;구매나 설정 변경을 하기 전에 기동 시간을 재고, 도구에는 변경 없이 관찰만 요청했던 사례입니다. &lt;a href="https://medium.com/@JoshDubowsky/i-nearly-bought-a-new-laptop-claude-found-the-real-problem-in-ten-minutes-61061319a048"&gt;읽기 전용으로 느린 기기 진단하기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;대화를 공유하는 기능이 어떤 독자에게 열리는지에 대한 사례입니다. 링크를 보내는 사람과 페이지를 볼 수 있는 사람의 범위를 따로 확인할 이유가 됩니다. &lt;a href="https://ai.plainenglish.io/your-claude-chats-are-on-google-anthropic-says-thats-your-fault-e2df6558f3fb"&gt;공유 링크와 공개 페이지의 차이 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;컨테이너 기능의 사용 경험 가운데 홈 디렉터리 연결과 이미지 형식 지원을 언급합니다. 개발 환경을 평가할 때 호스트와 공유하는 자원을 확인할 수 있습니다. &lt;a href="https://medium.com/@cdcore/the-day-apple-turned-your-macbook-into-a-linux-box-b3005a5f8c21"&gt;macOS에서 Linux 환경 실행하기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;브라우저에 자료를 업로드하는 방식과 로컬 폴더에서 직접 파일을 읽고 쓰는 방식의 차이를 짚습니다. &lt;a href="https://medium.com/@JustSnehal/claude-code-just-replaced-10-apps-for-me-25-non-coding-use-cases-cfd152653182"&gt;로컬 파일을 직접 다루는 자동화 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;PHP의 역사를 돌아보며 메모리 안전성뿐 아니라 언어 기능의 기본 동작도 운영 부담을 만든다는 관점을 제시합니다. &lt;a href="https://medium.com/@jankammerath/think-php2shell-was-bad-php-is-about-to-face-an-absolute-bloodbath-f00dbd6c8eb1"&gt;언어와 런타임의 보안 책임 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="설치-후-누가-유지할지-정합니다"&gt;설치 후 누가 유지할지 정합니다&lt;/h2&gt;
+&lt;p&gt;서버 한 대가 더 필요하면 업데이트, 장애 대응, 백업에도 시간이 듭니다. 일주일간 실제 업무 하나에만 써 보고, 얻은 시간과 유지에 사용한 시간을 함께 적으면 후보를 줄이기 쉽습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;저자는 구독 가격 옆에 각 도구의 서버 필요 여부, 메모리, 초기 인증 설정을 함께 확인합니다. &lt;a href="https://nitingavhane.medium.com/18-github-repos-that-can-replace-744-a-year-of-subscriptions-7f44d6ad67e3"&gt;자가 호스팅 후보의 유지 비용 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;인기 순위에 오른 저장소를 실제 작업을 개선하는 기준으로 다시 거르는 과정을 소개합니다. &lt;a href="https://21zerixpm.medium.com/10-github-trending-repos-today-that-actually-make-you-a-better-developer-f9a8e5b91ffb"&gt;인기 저장소에서 업무용 후보 고르기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;여러 제공자에 접근하는 로컬 도구를 예로 듭니다. 채택할 때에는 개별 제공자의 인증·과금 조건과 일치하는지도 확인할 수 있습니다. &lt;a href="https://levelup.gitconnected.com/open-source-apps-to-replace-your-every-subscription-and-dont-suck-fe355bae7c75"&gt;구독형 도구의 오픈소스 대안 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
+        <title>코드 리뷰에서 어떤 증거를 요구할까</title>
+        <link>https://expiator8.github.io/p/software-review-and-evidence/</link>
+        <pubDate>Fri, 04 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/software-review-and-evidence/</guid>
+        <description>&lt;p&gt;메시지를 처리하는 함수를 고쳤더니 표본 하나에서 처리량이 크게 늘었습니다. 그 표본에는 중복 메시지도, 처리 중 연결이 끊기는 경우도 없습니다. ‘빠르게 끝났다’에서 ‘안전하게 합칠 수 있다’로 넘어가려면 변경이 보존해야 하는 동작을 먼저 표현해야 합니다.&lt;/p&gt;
+&lt;h2 id="통과한-테스트가-놓친-입력"&gt;통과한 테스트가 놓친 입력&lt;/h2&gt;
+&lt;p&gt;처리량과 함께 보낸 개수, 받은 개수, 중복과 누락을 셉니다. 또 작은 정적 데이터로 확인한 결과는 실제 업데이트가 겹치는 경우와 구분합니다. 같은 구현도 어떤 입력 집합과 기대값을 주느냐에 따라 전혀 다른 성적표를 받습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;서로 다른 검사에서 속도 향상과 메시지 유실이 각각 발견된 사례를 들어 어느 성질을 측정했는지 되묻습니다. &lt;a href="https://levelup.gitconnected.com/i-barely-read-my-ais-code-anymore-here-s-what-i-check-instead-d0ca8e4573af"&gt;빠르지만 메시지를 잃은 재작성 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;정해진 입력의 호환성 검사와 새 입력을 만들어 보는 검사가 서로 다른 결함을 찾는다는 사례입니다. &lt;a href="https://canartuc.medium.com/40-years-built-this-database-ai-copied-it-46-000-tests-passed-one-query-broke-it-7c8e308f5d84"&gt;데이터베이스 호환성 테스트의 빈틈 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;주말 동안 만든 서비스가 정식 공개 때 데이터베이스 문제를 겪은 경험을 소개합니다. 데모에서 쓰지 않은 동시 요청을 직접 모델링해 볼 계기가 됩니다. &lt;a href="https://levelup.gitconnected.com/the-vibe-coding-trap-why-ai-generated-mvps-are-quietly-bankrupting-early-stage-startups-f6d06065348e"&gt;빠르게 만든 MVP의 데이터 처리 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;작동하는 시제품을 만드는 일에서 운영 가능한 소프트웨어를 전달하는 일로 넘어가는 기준으로 검증을 제시합니다. &lt;a href="https://medium.com/data-science-collective/googles-new-sdlc-guide-draws-a-hard-line-between-vibe-coding-and-agentic-engineering-29ee5514c48c"&gt;개발 수명 주기에 검증을 넣는 방법 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;코드를 만드는 속도가 사람이 읽는 속도보다 빠를 때 리뷰를 어떻게 설계할지 묻는 의견 글입니다. &lt;a href="https://medium.com/@lordmoma/stop-reading-the-code-94ec2d9c7bfa"&gt;생성 속도와 검토 속도의 차이 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;언어 수준의 타입이나 계약을 검사하는 컴파일러와 코드를 생성하는 도구가 맡는 일을 비교합니다. &lt;a href="https://aiadvances.org/this-changes-everything-you-thought-about-ai-coding-03f9f295eef3"&gt;컴파일러가 확인할 수 있는 성질 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;대규모 오픈소스의 유지보수 경험을 다룬 칼럼입니다. 변경을 읽는 사람과 해당 하위 시스템을 책임질 사람의 역할을 생각해 볼 수 있습니다. &lt;a href="https://levelup.gitconnected.com/linus-torvalds-said-the-quiet-part-out-loud-about-ai-and-code-quality-934b2d4be398"&gt;유지보수자가 코드 품질을 판단하는 맥락 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="읽기-좋은-코드와-리뷰-책임"&gt;읽기 좋은 코드와 리뷰 책임&lt;/h2&gt;
+&lt;p&gt;리뷰 의견을 남길 때는 다음 개발자가 어느 입력이나 상태를 잘못 이해할지 적어 봅니다. 승인자 수를 늘리는 것만으로는 어떤 사람이 데이터 손실 가능성을 검토했는지 알 수 없습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;표면적으로 깔끔해진 변경이 실제 코드의 이해에도 도움이 되는지 묻습니다. &lt;a href="https://medium.com/codeelevation/7-clean-code-truths-that-look-wrong-until-you-gain-experience-c0b3734c6ded"&gt;클린 코드 원칙이 맞지 않는 순간 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;시간이 지난 뒤 읽어도 대상을 알아볼 수 있게 변수와 함수의 축약 이름을 역할 이름으로 바꾸는 예를 보여줍니다. &lt;a href="https://medium.com/skillstuff/10-clean-code-rules-i-never-break-d71351868a6e"&gt;클린 코드의 가독성 원칙 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;두 리뷰어가 상대방이 살폈으리라 믿었던 사례를 통해 확인할 범위를 드러내는 방식을 생각하게 합니다. &lt;a href="https://medium.com/javarevisited/10-popular-code-review-practices-that-are-actually-toxic-fc5ad8f0f8c6"&gt;승인자가 둘인데 버그가 통과한 이유 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;타입으로 이미 알 수 있는 내용보다 현재 단계에서 이 목록이 왜 필요한지를 이름으로 표현하는 사례입니다. &lt;a href="https://medium.com/javarevisited/10-proven-clean-code-truths-i-know-that-are-best-as-a-senior-developer-14e753309f15"&gt;변수 이름에 남겨야 할 정보 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;시니어가 어떤 변경을 요청했는지와 그 배경을 따라가며, 문법상 올바른 코드가 운영에서 보이는 행동을 살펴봅니다. &lt;a href="https://medium.com/futura-creative/5-coding-patterns-i-quietly-stole-from-senior-developers-757c9586c17d"&gt;리뷰 코멘트에서 배운 구현 패턴 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;PR에 변경을 담는 방식, 과거 변경을 추적하는 방법, 기본 브랜치 보호를 한 흐름으로 연결합니다. &lt;a href="https://medium.com/@rupalsinghal/i-used-git-wrong-for-years-634cb758ac9e"&gt;Git 이력을 나중의 조사에 쓰기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="오래-걸리는-일이-무엇인지-먼저-봅니다"&gt;오래 걸리는 일이 무엇인지 먼저 봅니다&lt;/h2&gt;
+&lt;p&gt;요청이 들어온 날부터 배포까지의 시간을 코드 작성, 의사결정 대기, 리뷰, 검증으로 나눠 기록합니다. 그래야 작성 시간을 줄였을 때 전체 전달 시간이 어느 정도 달라졌는지 알 수 있습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;동작하는 앱을 만드는 시간이 짧아졌을 때 엔지니어의 역할이 어떻게 바뀌는지를 실무자의 관점에서 묻습니다. &lt;a href="https://levelup.gitconnected.com/the-collapse-of-software-engineer-9796a96b8022"&gt;소프트웨어 엔지니어의 역할에 관한 전망 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;작성자가 자신의 리뷰 대기열을 예로 들어 코드 작성 외의 판단과 조정에 쓰는 시간을 설명합니다. &lt;a href="https://medium.com/@patrickkoss/ai-cant-do-95-of-my-job-and-i-m-a-software-engineer-1c4976d6055b"&gt;엔지니어의 하루에서 코드가 차지하는 부분 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;바쁘게 일하는 팀에서 성과가 늦어질 때 개인에게 속도를 요구하기 전에 작업 여건을 살피는 경험담입니다. &lt;a href="https://medium.com/@jekaterina.jegoscenko/your-developers-arent-slow-your-organization-is-7a4b225af271"&gt;개발 속도와 조직 내 대기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;인프라 담당자가 기술 설명을 남긴 사례로 문서, 개인 경험, 조직이 보유한 운영 지식 사이의 차이를 묻습니다. &lt;a href="https://levelup.gitconnected.com/atlassian-laid-him-off-after-8-years-he-responded-by-giving-away-everything-he-knew-46ff04017019"&gt;운영 지식은 어디에 남는가 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;제품 정의, 테스트, 배포에 참여하는 사람이 다른 도구로 정보를 옮기는 과정에서 맥락이 흩어지는 문제를 다룹니다. &lt;a href="https://medium.com/@balajibal/the-death-of-agile-jira-and-confluence-re-architecting-software-delivery-370044e5976a"&gt;티켓과 실행 맥락을 연결하기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
+        <title>테이블 관계에서 실행 계획까지, 데이터 설계 읽기</title>
+        <link>https://expiator8.github.io/p/relational-design-reading-notes/</link>
+        <pubDate>Fri, 04 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/relational-design-reading-notes/</guid>
+        <description>&lt;p&gt;도서관에서 대출일과 반납일을 기록한다면 ‘책’이라는 이름만으로는 행의 의미가 정해지지 않습니다. 같은 판본이 두 권 있을 때 어떤 실물을 빌렸는지, 과거 대출 기록까지 남겨야 하는지를 정해야 합니다. 스키마 다이어그램을 그리기 전에 이처럼 나중에 답해야 할 질문을 먼저 적어 봅니다.&lt;/p&gt;
+&lt;h2 id="사실-하나가-몇-행에-저장될까"&gt;사실 하나가 몇 행에 저장될까&lt;/h2&gt;
+&lt;p&gt;한 번의 대출은 하나의 실물과 한 명의 대출자를 참조합니다. 한 이용자가 여러 권을 빌리더라도 실물 식별자를 쉼표로 이어 붙이기보다 대출을 행으로 표현하면 각각의 관계에 외래 키와 제약을 적용할 수 있습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;주문과 주문 항목을 예로 들어 한 열에 여러 식별자를 넣을 때 잃는 참조 무결성을 설명합니다. &lt;a href="https://medium.com/beyond-localhost/sql-database-schema-design-one-to-one-one-to-many-many-to-many-and-foreign-keys-d207960028ec"&gt;관계 수와 외래 키 위치 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;여러 운영 스키마를 리뷰한 저자는 키와 정규화 규칙을 갖춘 설계라도 실제 조회와 변경이 시작된 뒤 문제가 드러날 수 있다고 설명합니다. &lt;a href="https://medium.com/javarevisited/how-i-design-database-schemas-as-a-senior-developer-for-better-results-ae5cf17e575d"&gt;정규형을 갖춘 스키마도 실패하는 이유 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;중복을 줄이는 설계로 시작한 뒤 실제 측정에서 느린 연산이 확인됐을 때 특정 조회를 위해 중복을 도입하는 접근입니다. &lt;a href="https://medium.com/production-ready/how-i-design-database-schemas-that-scale-normalisation-denormalisation-and-when-to-break-the-26f2a187a678"&gt;정규화와 비정규화의 시점 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;레이크하우스, 단계별 정제, 이벤트 흐름은 서로 다른 문제에 적용될 수 있습니다. 도구 이름보다 소유권과 흐름을 먼저 놓고 비교합니다. &lt;a href="https://medium.com/data-science-collective/the-12-data-architecture-patterns-every-data-engineer-should-master-in-2026-3598315879c0"&gt;데이터 아키텍처 패턴이 답하는 질문 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="한-요청에-필요한-데이터와-권한"&gt;한 요청에 필요한 데이터와 권한&lt;/h2&gt;
+&lt;p&gt;목록 화면이 읽을 열과 행을 정하고, 해당 사용자가 볼 수 있는 행인지도 같은 경로에서 확인합니다. 집계 SQL은 중간 결과에 사건의 이름을 붙여 두면 어떤 조건 때문에 건수가 달라졌는지 좁히기 쉽습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;여러 하위 쿼리와 시행 시점을 알기 어려운 필터 때문에 지표의 오류를 찾기 힘들었던 사례입니다. &lt;a href="https://medium.com/codetodeploy/the-sql-habit-that-quietly-made-me-a-better-developer-5e6213d043ca"&gt;중간 결과에 이름을 붙이는 SQL · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;필드가 많은 테이블에서 화면이 요구하는 몇 개의 값만 반환하는 예로 데이터베이스의 불필요한 일을 찾습니다. &lt;a href="https://cachecowboy.medium.com/sql-tricks-every-backend-engineer-should-know-ad733c100488"&gt;SQL이 읽고 반환하는 열 줄이기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;요청을 클라이언트에서 저장소까지 따라가며 각 계층이 막으려는 고장을 중심으로 설계 개념을 설명합니다. &lt;a href="https://medium.com/womenintechnology/28-core-system-design-concepts-explained-through-the-failures-they-prevent-35af0377520f"&gt;요청 하나가 지나는 시스템 구성 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;인덱스를 선택하는 비용, 트랜잭션과 MVCC, 백업과 특정 시점 복구를 데이터베이스의 서로 다른 책임으로 나눕니다. &lt;a href="https://medium.com/@abineshsiva1998/system-design-zero-to-architect-part-7-databases-data-models-schema-design-indexes-query-18984dc275ed"&gt;실행 계획, 동시성, 복구를 함께 읽기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;외부 로그인 뒤 누구인지 확인하는 일과 어떤 작업을 허용할지 결정하는 일이 어떻게 다른지 설명합니다. &lt;a href="https://medium.com/@TusharKanjariya/authentication-concepts-every-developer-gets-wrong-c09ace851e8b"&gt;인증과 인가에서 답하는 질문 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;인증된 요청이라도 그 사용자가 요청한 계정이나 리소스를 읽을 수 있는지 별도 판정이 필요하다는 사례를 다룹니다. &lt;a href="https://medium.com/codetodeploy/i-asked-100-senior-engineers-one-api-security-question-most-got-it-wrong-38bf1c3a1184"&gt;API에서 객체별 권한을 확인하는 이유 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;중간 실패와 사용자 간 데이터 분리가 있는 작은 과제를 고르면 저장 모델과 오류 처리의 선택 이유를 연습할 수 있습니다. &lt;a href="https://medium.com/me-n-stack-development/stop-following-tutorials-build-these-5-backend-projects-instead-4e69a1718cbf"&gt;백엔드 연습 문제에 실패 조건 넣기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
+        <title>코딩 에이전트가 다음 실행에서도 일을 이어가려면</title>
+        <link>https://expiator8.github.io/p/agent-context-and-workflows/</link>
+        <pubDate>Fri, 04 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/agent-context-and-workflows/</guid>
+        <description>&lt;p&gt;어제 찾았던 함수의 호출처를 오늘 다시 묻자 에이전트가 똑같은 탐색을 반복합니다. 반대로 지난 대화를 전부 돌려주면 이미 바뀐 코드까지 현재 사실처럼 받아들일 수 있습니다. 반복될 지침, 코드에서 다시 확인해야 할 사실, 이번 작업의 중간 결과를 나누면 어느 부분을 재사용할지 정하기 쉬워집니다.&lt;/p&gt;
+&lt;h2 id="반복되는-설명은-어디까지-저장할까"&gt;반복되는 설명은 어디까지 저장할까&lt;/h2&gt;
+&lt;p&gt;테스트 명령처럼 오래 쓰는 지침은 저장소에서 관리할 수 있습니다. 반면 ‘지금 3개 파일 중 2개를 고쳤다’는 정보는 다음 작업까지 따라가면 혼동을 줍니다. 지침을 추가할 때는 어떤 실수를 막는지, 바뀌었을 때 누가 갱신할지를 함께 정합니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;저자가 공개한 전문은 마이그레이션을 예로 들어 바꿀 대상, 통과할 검사, 갱신할 문서를 완료 조건으로 적습니다. 막연하게 더 고민해 달라는 주문과 결과를 검증할 수 있는 지시의 차이를 보여줍니다. &lt;a href="https://blog.vijayasekhardeepak.com/anthropic-just-revealed-12-new-rules-for-prompting-claude-opus-5-5-e57c6275efe0"&gt;모델을 바꿀 때 프롬프트 점검하기&lt;/a&gt; &lt;a href="https://read.vijayasekhardeepak.com/p/anthropic-just-revealed-12-new-rules-for-prompting-claude-opus-5-5"&gt;저자가 공개한 글&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;도구를 검색창처럼 사용할 때와 저장소에 변경을 가하게 할 때의 책임 차이를 짚습니다. &lt;a href="https://medium.com/codetodeploy/how-to-use-claude-like-a-senior-engineer-not-a-chatbot-6490dcaf1614"&gt;코딩을 위임하고 결과 확인하기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;저자는 양자화 구현에서 반복해서 만난 문제를 지침에 반영했습니다. 컴파일에 성공한 코드에서도 잘못된 가정이 어디서 들어오는지가 관찰 대상입니다. &lt;a href="https://www.towardsdeeplearning.com/i-built-a-monster-claude-md-and-my-coding-agent-got-scary-good-31f7fc24df7f"&gt;규칙 파일을 만든 개발자의 경험 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;번번이 배경을 다시 설명하던 경험에서 재사용할 정보를 Markdown에 보관하는 방식을 제안합니다. &lt;a href="https://medium.com/artificial-corner/before-you-use-claude-create-this-file-22049120b48a"&gt;다음 세션까지 필요한 맥락 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;공개된 지침을 사례로 삼아 일반적인 작성 요령과 실제 저장소가 필요로 한 예외가 갈리는 지점을 찾아봅니다. &lt;a href="https://medium.com/@n913239/apple-ships-a-claude-md-91-lines-not-one-wasted-what-about-yours-e925cfb65448"&gt;실제 저장소의 지침 파일 읽기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;저자는 루트 지침에는 도구가 모르는 프로젝트 맥락을 남기고, 작업별 지침을 다르게 제공하는 방식을 설명합니다. &lt;a href="https://ai.plainenglish.io/how-i-actually-use-claude-code-as-a-senior-engineer-ab58c81c5a0d"&gt;저장소 지침을 간결하게 쓰는 법 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;서로 다른 도구가 지침 파일을 읽는 방식 때문에 같은 규칙이 복제되는 문제를 다룹니다. 지원 여부는 사용할 도구의 버전에서 확인할 항목입니다. &lt;a href="https://medium.com/data-science-collective/anthropic-said-no-to-the-most-requested-feature-in-claude-code-8109051f804b"&gt;여러 에이전트가 공유하는 지침 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="검색-결과를-저장할-때-갱신-조건도-정합니다"&gt;검색 결과를 저장할 때 갱신 조건도 정합니다&lt;/h2&gt;
+&lt;p&gt;코드 검색을 빠르게 하려고 호출 그래프를 보관한다면 참조한 커밋을 함께 적어 둡니다. 함수 이동 뒤에도 오래된 그래프를 그대로 답으로 쓰면 탐색 시간은 줄고 정답률도 함께 떨어집니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;임베딩으로 비슷한 문단을 찾는 방법과 이미 연결된 문서를 따라가는 방법을 비교합니다. &lt;a href="https://secret-dev.medium.com/beyond-rag-how-googles-open-knowledge-format-okf-is-replacing-the-vector-database-2ffb5bc2f8eb"&gt;문서 검색과 지식 그래프&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;같은 호출처 질문을 할 때마다 저장소를 처음부터 읽는 사례로, 미리 만든 코드 그래프의 사용처를 설명합니다. &lt;a href="https://medium.com/ai-all-in/andrej-karpathys-fix-for-llm-memory-works-on-code-too-9a9e38b18b4e"&gt;코드의 호출 관계를 여러 번 묻는 비용 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;영상 입력이나 대규모 저장소 문맥처럼 기본 도구에서 자주 막힌 작업을 기준으로 확장을 선택합니다. &lt;a href="https://divadsanders.medium.com/4-skills-that-fix-95-of-claude-codes-problems-hero-claude-stack-440b6a55bd74"&gt;부족한 기능만 확장하기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;SQL 한 줄을 받는 방식에서 여러 변환과 파이프라인의 설계·품질을 함께 검토하는 방식으로 범위를 넓힌 경험입니다. &lt;a href="https://code.likeagirl.io/the-secret-to-using-claude-code-to-manage-data-engineering-02961de14ea7"&gt;데이터 엔지니어링에서 에이전트 쓰기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="반복-작업에는-종료-조건이-필요합니다"&gt;반복 작업에는 종료 조건이 필요합니다&lt;/h2&gt;
+&lt;p&gt;문서 변환을 예로 들면 ‘원본 한 개를 읽고, 결과를 저장하고, 형식을 검사한다’까지는 반복문으로 충분합니다. 형식 오류와 외부 서비스 중단에는 서로 다른 처리가 필요합니다. 재시도해도 되는 단계와 사람이 판단해야 할 단계를 먼저 나누면 도구 선택이 쉬워집니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;모델 바깥에서 도구 접근, 권한, 재시도와 종료를 관리하는 소프트웨어를 구체적인 예로 소개합니다. &lt;a href="https://generativeai.pub/8-new-ai-terms-you-should-know-to-be-ahead-of-90-of-people-b898cc0ebd1a"&gt;하네스라는 용어의 뜻 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;언제 시작하는지, 어느 상태를 저장하는지, 어떻게 결과를 검증하는지부터 차례로 정합니다. &lt;a href="https://levelup.gitconnected.com/how-to-create-loops-with-claude-code-a-practical-guide-to-agentic-automation-6f422390a143"&gt;트리거와 종료 조건을 갖춘 루프 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;웹훅과 모델 호출을 연결한 뒤에도 입력 검증·오류 분기·사람의 확인이 필요한 상황을 다룹니다. &lt;a href="https://medium.com/@JustSnehal/10-n8n-workflows-you-should-steal-immediately-because-they-run-80-of-a-modern-business-465d7e51d7de"&gt;n8n 자동화의 실패 처리 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;승인, 조건 분기, 예외 처리처럼 같은 단계를 단순히 반복해서 표현하기 어려운 흐름을 예로 듭니다. &lt;a href="https://medium.com/@GaoDalie_AI/forget-loop-engineering-graph-engineering-is-about-this-713a9cf2e985"&gt;의존성이 있는 작업을 그래프로 표현하기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;LangChain이 반복되는 호출 연결을 단순화한 배경을 돌아봅니다. 자신이 필요한 것이 호출 순서인지, 상태를 보존하는 분기인지 구분해 읽을 수 있습니다. &lt;a href="https://medium.com/@writertripathi/langchain-and-langgraph-are-dead-so-what-to-use-4a6033621fce"&gt;에이전트 프레임워크를 고르는 질문&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
+        <title>Route 53으로 DNS를 옮길 때 네임서버를 마지막에 바꾸는 이유</title>
+        <link>https://expiator8.github.io/p/route53-dns-delegation/</link>
+        <pubDate>Thu, 03 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/route53-dns-delegation/</guid>
+        <description>&lt;p&gt;웹사이트 주소는 잘 열리는데 같은 도메인의 메일만 받지 못할 수 있습니다. 웹 주소를 찾는 레코드와 메일을 받을 서버를 알려 주는 MX 레코드는 따로 있기 때문입니다. DNS 제공자를 옮길 때는 브라우저로 한 페이지를 열어 본 것만으로 전환을 마치기 어렵습니다.&lt;/p&gt;
+&lt;h2 id="새-서버에-먼저-물어보기"&gt;새 서버에 먼저 물어보기&lt;/h2&gt;
+&lt;p&gt;Route 53에서 퍼블릭 호스팅 영역을 하나 만들면 그 영역을 담당하는 네임서버가 배정됩니다. 이 시점에도 인터넷의 질의는 기존 위임을 따라갑니다. 이 시간을 이용해 새 영역을 준비합니다.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;기존 DNS의 레코드를 목록으로 만듭니다. 웹의 A·AAAA·CNAME, 메일의 MX와 발신 인증에 쓰는 TXT·CNAME, 인증서 검증용 레코드, 위임된 하위 도메인을 함께 살펴봅니다.&lt;/li&gt;
+&lt;li&gt;새 영역에 필요한 레코드를 만듭니다. 새 영역 자체의 NS와 SOA는 Route 53이 부여한 값을 유지합니다.&lt;/li&gt;
+&lt;li&gt;새 권한 서버를 지정해 필요한 이름과 레코드 유형을 직접 질의합니다. 예를 들어 &lt;code&gt;dig @&amp;lt;새-네임서버&amp;gt; example.org MX&lt;/code&gt;의 응답에 기대하는 메일 교환기와 우선순위가 있어야 합니다. 기존 서버에도 같은 종류로 물어보면 빠진 레코드를 발견하기 쉽습니다.&lt;/li&gt;
+&lt;li&gt;기존 TTL과 위임 캐시가 남는 시간을 반영해 전환 시점을 잡고, 등록기관에서 도메인의 네임서버를 바꿉니다. DNSSEC 서명 중이었다면 부모 영역의 DS 레코드와 새 서명 키를 별도 전환 절차에 맞춥니다. &lt;a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html"&gt;Route 53으로 기존 도메인 이전하기&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="질의하는-위치가-결과를-바꿉니다"&gt;질의하는 위치가 결과를 바꿉니다&lt;/h2&gt;
+&lt;p&gt;새 권한 서버의 응답은 &lt;strong&gt;새 영역에 어떤 데이터가 들어 있는지&lt;/strong&gt; 알려 줍니다. 일반 DNS 리졸버의 응답은 &lt;strong&gt;사용자가 지금 어느 값을 받을 수 있는지&lt;/strong&gt; 알려 줍니다. 위임을 바꾼 직후에는 기존 위임이나 레코드를 캐시한 리졸버가 남아 있을 수 있습니다. 이미 캐시된 값에는 나중에 낮춘 TTL이 소급 적용되지 않습니다. 이전 영역도 유지해 두어야 어느 쪽에 물어도 필요한 답을 받을 수 있습니다. &lt;a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-new-dns-settings-not-in-effect.html"&gt;DNS 설정 변경과 캐시&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;마지막으로 HTTPS와 메일 수신을 각각 확인합니다. 예를 들어 웹을 CloudFront에 연결했다면 공개 이름이 해석된 다음에도 배포의 대체 도메인 이름과 인증서가 일치해야 합니다. 메일은 수신 서버까지 도착하는지 따로 시험합니다. 두 확인은 같은 도메인에서 서로 다른 경로를 검사합니다. &lt;a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"&gt;CloudFront의 도메인과 TLS 인증서 요건&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>도서관의 ‘책’은 어디까지 같은 모델일까?</title>
+        <link>https://expiator8.github.io/p/bounded-context-and-aggregate/</link>
+        <pubDate>Thu, 03 Dec 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/bounded-context-and-aggregate/</guid>
+        <description>&lt;p&gt;같은 판본의 책을 도서관에서 세 권 구입했습니다. 목록 담당자가 제목의 오탈자를 고치면 검색 결과 세 권에 모두 반영돼야 합니다. 반면 대출 창구에서 한 권을 내주면 다른 두 권은 여전히 빌릴 수 있습니다. ‘책을 수정한다’는 말 하나에 서로 다른 대상과 책임이 들어 있습니다.&lt;/p&gt;
+&lt;h2 id="같은-단어를-두-개의-질문으로-나누기"&gt;같은 단어를 두 개의 질문으로 나누기&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;바운디드 컨텍스트&lt;/strong&gt;는 하나의 모델과 그 모델의 용어가 일관된 의미를 갖는 범위입니다. 이 예에서 서지 목록은 “어떤 판본인가?”에 답합니다. 저자, 제목, 출판 정보를 맡습니다. 대출은 “이 실물 한 권을 지금 누구에게 내줄 수 있는가?”에 답합니다. 바코드로 구분되는 책과 현재 대출을 다룹니다. 두 모델은 판본 식별자를 통해 연결할 수 있습니다. &lt;a href="https://martinfowler.com/bliki/BoundedContext.html"&gt;Martin Fowler의 Bounded Context&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;검색 화면에 제목과 대출 가능 여부가 한 줄에 표시돼도 제목의 수정 권한과 대출 결정의 책임까지 합칠 이유는 없습니다. 목록 화면의 ‘대출 가능’은 화면을 불러온 순간의 정보입니다. 잠시 뒤 창구가 대출을 확정할 때에는 해당 실물의 최신 상태로 판단합니다.&lt;/p&gt;
+&lt;h2 id="반드시-한-번에-지켜야-하는-규칙"&gt;반드시 한 번에 지켜야 하는 규칙&lt;/h2&gt;
+&lt;p&gt;같은 바코드의 책을 두 창구에서 동시에 스캔했다고 해 보겠습니다. 도서관에는 &lt;strong&gt;한 권에 진행 중인 대출은 최대 하나&lt;/strong&gt;라는 규칙이 있습니다. 두 요청이 모두 성공한다면 직전에 두 화면이 어떤 값을 표시했든 규칙을 어긴 셈입니다.&lt;/p&gt;
+&lt;p&gt;이 규칙을 책임질 애그리거트 후보는 실물 한 권과 그 현재 대출입니다. 대출을 확정할 때 한 요청만 상태를 바꾸도록 저장 시점까지 보호해야 합니다. 제목의 철자를 고치는 일은 이 결정에 참여할 필요가 없습니다. 바운디드 컨텍스트에서는 용어와 책임의 범위를 묻고, 애그리거트에서는 한 번의 변경이 끝날 때 함께 지켜야 할 규칙을 묻습니다. &lt;a href="https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_1.pdf"&gt;Vaughn Vernon의 Effective Aggregate Design&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="경계-사이의-화살표에-이름-붙이기"&gt;경계 사이의 화살표에 이름 붙이기&lt;/h2&gt;
+&lt;p&gt;가로축에는 이용자가 겪는 일을, 세로축에는 책임을 진 곳을 놓으면 한 화면에서 섞여 보이던 일이 나뉩니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;책임을 진 곳&lt;/th&gt;
+&lt;th&gt;검색&lt;/th&gt;
+&lt;th&gt;대출 확정&lt;/th&gt;
+&lt;th&gt;다음 검색&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;서지 목록&lt;/td&gt;
+&lt;td&gt;제목과 판본을 제공합니다.&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;제목과 판본을 제공합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;대출&lt;/td&gt;
+&lt;td&gt;실물의 대출 가능 여부를 제공합니다.&lt;/td&gt;
+&lt;td&gt;해당 실물의 대출을 기록합니다.&lt;/td&gt;
+&lt;td&gt;바뀐 대출 가능 여부를 제공합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;이 표만으로 데이터를 어떻게 전달하는지는 알 수 없습니다. 검색할 때마다 대출 쪽에 가능 여부를 물어본다면 화살표에는 &lt;strong&gt;현재 상태 조회&lt;/strong&gt;라고 적습니다. 대출이 확정될 때 별도의 검색용 사본을 갱신한다면 &lt;strong&gt;대출 확정 사실 전달&lt;/strong&gt;이라고 적습니다. 앞의 방식은 검색 시점에 대출 쪽이 응답해야 하고, 뒤의 방식은 사본에 늦게 반영될 수 있습니다. 두 경우 모두 창구에서 실물 한 권의 대출을 확정하는 책임은 같습니다.&lt;/p&gt;
+&lt;p&gt;경계를 검토할 때에는 먼저 한 가지 변경을 대입해 봅니다. 제목을 정정하려는데 대출 중인 모든 실물을 잠가야 한다면 어떤 업무 규칙이 그 잠금을 요구하는지 물을 수 있습니다. 반대로 두 창구에서 같은 실물을 내줄 수 있다면 한 번에 지켜야 할 규칙이 둘로 갈린 것입니다. 두 질문은 용어의 경계와 변경의 경계를 각각 점검해 줍니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>웹 요청은 끝났는데 백그라운드 작업이 멈춰 있을 때</title>
+        <link>https://expiator8.github.io/p/finding-where-a-worker-stalls/</link>
+        <pubDate>Fri, 27 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/finding-where-a-worker-stalls/</guid>
+        <description>&lt;p&gt;보고서 생성을 요청했더니 웹 서버는 곧바로 접수 번호를 줬지만 한참이 지나도 파일은 생기지 않습니다. 운영자가 확인해야 할 것은 ‘서버가 살아 있는가’보다 구체적입니다. &lt;strong&gt;이 접수 번호에 해당하는 작업을 마지막으로 확인한 곳은 어디인가?&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id="http-응답까지는-어느-경로를-거쳤나"&gt;HTTP 응답까지는 어느 경로를 거쳤나&lt;/h2&gt;
+&lt;p&gt;Nginx가 요청을 받아 Gunicorn의 웹 프로세스로 전달하고, 앱이 Celery 브로커에 작업을 발행하는 구성을 예로 들어 봅니다. Nginx의 접근 로그에 202가 남아 있으면 서버가 접수 응답을 보냈다는 사실을 알 수 있습니다. 하지만 큐에서 작업을 가져간 시각이나 보고서 저장 성공 여부는 그 로그로 확인할 수 없습니다.&lt;/p&gt;
+&lt;p&gt;반대로 응답부터 502라면 Nginx 오류 로그의 시각과 원인을 먼저 봅니다. &lt;code&gt;connection refused&lt;/code&gt;라면 upstream 주소·포트에 프로세스가 리스닝 중인지, 유닉스 소켓의 &lt;code&gt;permission denied&lt;/code&gt;라면 Nginx 프로세스에 해당 소켓과 상위 경로 접근 권한이 있는지 확인합니다. 프록시 설정을 고친 뒤에는 &lt;code&gt;nginx -t&lt;/code&gt;로 검사한 다음 Nginx를 리로드해 반영합니다. &lt;a href="https://gunicorn.org/deploy/"&gt;Gunicorn 배포 안내&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="접수-뒤에는-큐와-워커를-따라갑니다"&gt;접수 뒤에는 큐와 워커를 따라갑니다&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;마지막으로 확인한 지점&lt;/th&gt;
+&lt;th&gt;다음으로 볼 곳&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;앱이 작업 발행을 시도했습니다.&lt;/td&gt;
+&lt;td&gt;브로커 연결 오류와 발행 결과를 봅니다. 접수 번호를 생성한 시점도 확인합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;큐에 메시지가 쌓여 있습니다.&lt;/td&gt;
+&lt;td&gt;생산자가 넣은 큐의 이름과 워커가 구독하는 큐가 일치하는지 봅니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;워커 로그에 작업 수신이 남았습니다.&lt;/td&gt;
+&lt;td&gt;실행 시작·종료, 재시도, 외부 호출 대기 시간을 같은 작업 ID로 찾습니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;작업 성공 로그가 보입니다.&lt;/td&gt;
+&lt;td&gt;보고서가 저장된 위치와 조회 화면이 참조하는 결과를 확인합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;systemd가 관리하는 워커라면 예를 들어 &lt;code&gt;systemctl status report-worker.service&lt;/code&gt;로 현재 상태를, &lt;code&gt;journalctl -u report-worker.service --since &amp;quot;30 min ago&amp;quot;&lt;/code&gt;로 해당 시간대 기록을 봅니다. 서비스의 실행 사용자, 작업 디렉터리, 실행 파일의 절대 경로를 함께 확인하면 ‘터미널에서는 된다’는 증상도 좁힐 수 있습니다. 컨테이너 환경이면 종료된 컨테이너까지 보이는 &lt;code&gt;docker ps -a&lt;/code&gt;와 &lt;code&gt;docker logs&lt;/code&gt;가 같은 역할을 합니다.&lt;/p&gt;
+&lt;h2 id="대기와-계산을-나누면-대응이-달라집니다"&gt;대기와 계산을 나누면 대응이 달라집니다&lt;/h2&gt;
+&lt;p&gt;워커가 모두 바쁠 때는 처리 시간을 ‘외부 응답을 기다린 시간’과 ‘직접 계산한 시간’으로 나눠 봅니다. 동시 실행 수를 늘리면 외부 응답 대기를 겹칠 수 있지만, 같은 CPU에서 압축이나 렌더링을 더 많이 시작하면 작업들이 코어를 나눠 쓸 뿐입니다. Node.js에서도 CPU를 오래 쓰는 동기 함수에 &lt;code&gt;async&lt;/code&gt;를 붙이는 것만으로는 다른 요청이 끼어들지 못합니다. 계산은 제한된 수의 워커 스레드나 별도 프로세스에 맡기고, 큐 대기 시간과 실행 시간을 각각 재면 병목이 옮겨갔는지 알 수 있습니다. &lt;a href="https://nodejs.org/api/worker_threads.html"&gt;Node.js 워커 스레드&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;원인을 찾기 전에 작업을 다시 발행하면 같은 보고서가 두 번 만들어질 수 있습니다. 처리 결과가 같은 저장 키에 안전하게 반영되는지, 중복 알림 같은 외부 효과가 생기는지 확인합니다. 재시도는 작업이 어느 지점까지 진행됐는지 알고 있을 때 설계할 수 있습니다. &lt;a href="https://docs.celeryq.dev/en/stable/userguide/tasks.html"&gt;Celery 작업과 멱등성&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>개발 중인 변경을 보존하면서 핫픽스 내기</title>
+        <link>https://expiator8.github.io/p/hotfix-in-a-worktree/</link>
+        <pubDate>Thu, 26 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/hotfix-in-a-worktree/</guid>
+        <description>&lt;p&gt;한창 코드를 고치는 중에 운영 버전의 날짜 표기가 잘못됐다는 연락이 왔습니다. 현재 폴더에는 아직 서로 분리하기 어려운 수정이 섞여 있습니다. 이럴 때는 배포된 태그를 출발점으로 별도 작업 폴더를 열면, 원래 폴더를 그대로 둔 채 오류가 발생한 버전을 재현할 수 있습니다.&lt;/p&gt;
+&lt;h2 id="운영-버전을-별도-폴더에-엽니다"&gt;운영 버전을 별도 폴더에 엽니다&lt;/h2&gt;
+&lt;p&gt;운영 버전이 실제로 &lt;code&gt;v2.4.1&lt;/code&gt;인지 배포 기록에서 먼저 확인합니다. 아래 명령은 로컬에 그 태그가 이미 있다는 가정입니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-bash"&gt;git worktree add -b fix/date-format ../date-format-fix v2.4.1
+git -C ../date-format-fix status --short --branch
+git worktree list
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;두 폴더는 커밋과 일반 브랜치 참조를 공유합니다. 작업 파일, 인덱스, 현재 체크아웃한 브랜치는 따로 관리합니다. 새 폴더에는 원래 폴더의 추적되지 않은 설정이나 설치된 패키지가 자동 복사되지 않습니다. Python은 프로젝트에서 정한 인터프리터로 가상환경을 만들고 잠금 파일에 따라 복원합니다. Node 프로젝트에서는 &lt;code&gt;.nvmrc&lt;/code&gt;가 있다면 &lt;code&gt;nvm use&lt;/code&gt;로 버전을 맞춘 뒤 잠금 파일에 맞게 설치합니다. 개발 폴더의 의존성을 그대로 가리키면 애초에 재현하려던 환경이 달라질 수 있습니다. &lt;a href="https://git-scm.com/docs/git-worktree"&gt;Git worktree&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="수정이-끝나는-조건을-정합니다"&gt;수정이 끝나는 조건을 정합니다&lt;/h2&gt;
+&lt;p&gt;재현 입력을 작게 하나 고릅니다. 예를 들어 화면에 ‘2026-01-09’로 보여야 하는 날짜가 한 자리 월과 일에서도 제대로 나오는지 확인합니다. 팀원이나 코딩 에이전트에게 위임할 때도 기준 태그, 이 입력, 기대 출력, 실행할 검사를 함께 넘깁니다. 작업을 이어받을 때는 대화 기록과 별도로 실제 브랜치와 변경 파일을 확인합니다.&lt;/p&gt;
+&lt;p&gt;커밋은 검토자가 변경을 되짚을 수 있을 만큼 좁게 만듭니다. 이 예에서는 &lt;code&gt;fix(calendar): 한 자리 월과 일의 날짜 표기 수정&lt;/code&gt; 정도면 수정 이유를 찾을 수 있습니다. &lt;code&gt;git diff --cached&lt;/code&gt;로 담긴 변경을 확인하고, 저장소가 사용하는 릴리스 절차를 거쳐 배포합니다.&lt;/p&gt;
+&lt;h2 id="다음-릴리스에서도-같은-입력을-확인합니다"&gt;다음 릴리스에서도 같은 입력을 확인합니다&lt;/h2&gt;
+&lt;p&gt;현재 운영 브랜치와 다음 릴리스 브랜치가 갈라져 있다면 수정이 양쪽에 들어갔는지 확인합니다. 머지로 이력을 공유할 수 있으면 수정 커밋이 다음 릴리스의 조상인지 확인할 수 있습니다. 체리픽한 커밋에는 새 해시가 생기므로 이 경우에는 해당 브랜치에서 변경 내용과 재현 입력의 결과를 확인합니다.&lt;/p&gt;
+&lt;p&gt;공유 브랜치에 반영한 수정을 취소할 때 &lt;code&gt;git revert &amp;lt;커밋&amp;gt;&lt;/code&gt;은 반대 변경을 새 커밋으로 남깁니다. 긴급 수정이 취소되어야 할 브랜치도 각각 확인합니다. 마지막으로 새 폴더의 수정이 모두 커밋되고 필요한 브랜치에 반영됐는지 확인한 뒤 &lt;code&gt;git worktree remove ../date-format-fix&lt;/code&gt;로 작업 폴더를 정리합니다. &lt;a href="https://git-scm.com/docs/git-revert"&gt;Git revert&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>코드에서 이벤트 스토밍 초안을 만드는 법</title>
+        <link>https://expiator8.github.io/p/event-storming-from-code/</link>
+        <pubDate>Mon, 23 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/event-storming-from-code/</guid>
+        <description>&lt;p&gt;정원 열 명인 강좌에서 한 사람이 신청을 취소했습니다. 대기 1번은 곧바로 수강생이 될까요? 취소 버튼만 보고 그린 보드에는 ‘신청 취소됨 → 대기자 등록됨’이라고 적기 쉽습니다. 기존 시스템을 분석할 때는 그 화살표가 실제로 어떻게 이어지는지부터 확인해야 합니다.&lt;/p&gt;
+&lt;h2 id="저장되는-결과까지-따라가기"&gt;저장되는 결과까지 따라가기&lt;/h2&gt;
+&lt;p&gt;가상의 강좌 시스템에서 취소 요청 처리기를 열어 봅니다. 유효한 신청이면 상태를 취소로 저장하고 끝납니다. 대기 명단을 건드리는 코드는 없습니다. 반대로 대기 명단에서 사람을 꺼내는 코드를 찾아보니 빈자리를 주기적으로 확인하는 작업이 있습니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;확인한 경로&lt;/th&gt;
+&lt;th&gt;코드에서 알 수 있는 사실&lt;/th&gt;
+&lt;th&gt;보드에 붙일 내용&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;취소 요청 처리기&lt;/td&gt;
+&lt;td&gt;진행 중인 신청을 찾아 취소 시각을 기록합니다.&lt;/td&gt;
+&lt;td&gt;신청이 취소됐다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;주기 작업&lt;/td&gt;
+&lt;td&gt;빈자리와 대기 순서를 확인하고, 첫 사람에게 응답 기한이 있는 제안을 만듭니다.&lt;/td&gt;
+&lt;td&gt;대기자에게 자리가 제안됐다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;제안 수락 처리기&lt;/td&gt;
+&lt;td&gt;제안이 유효할 때 수강 신청을 확정합니다.&lt;/td&gt;
+&lt;td&gt;수강이 확정됐다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;빈자리가 생긴 시각과 제안한 시각 사이에는 주기 작업을 기다리는 틈이 있습니다. 제안 이후에는 대기자의 선택도 필요합니다. 이 두 단계가 드러나야 “어제 빈자리가 났는데 아직 연락을 못 받았다”는 문의를 어느 경로에서 확인할지 정할 수 있습니다.&lt;/p&gt;
+&lt;h2 id="조회-실패-수작업을-보드에-남기는-기준"&gt;조회, 실패, 수작업을 보드에 남기는 기준&lt;/h2&gt;
+&lt;p&gt;신청 내역 화면은 상태를 읽기만 합니다. 그래도 대기자가 제안을 수락하기 전에 남은 기한을 확인한다면, 그 화면은 결정을 돕는 &lt;strong&gt;리드 모델&lt;/strong&gt;로 적을 수 있습니다. 반대로 응답 코드가 성공이어도 이미 취소한 신청을 조회해서 그대로 돌려준 경우라면 새 취소 사건은 일어나지 않았습니다. 반환값과 실제 저장 결과를 함께 봐야 하는 이유입니다.&lt;/p&gt;
+&lt;p&gt;코드만으로 확인하기 어려운 내용도 있습니다. 기한이 지난 뒤 담당자가 전화로 자리를 제안하는지, 전화를 받지 못하면 다음 사람에게 넘어가는지는 창구 담당자에게 물어봅니다. 담당자가 수기로 처리한다고 답하면 보드에 사람과 전화 단계를 붙입니다. 답을 구하기 전에는 해당 위치에 질문을 남겨 둡니다.&lt;/p&gt;
+&lt;h2 id="초안을-다른-사람이-읽어-보기"&gt;초안을 다른 사람이 읽어 보기&lt;/h2&gt;
+&lt;p&gt;개발자에게는 ‘빈자리가 생겼다’와 ‘자리가 제안됐다’ 사이를 짚어 달라고 합니다. 작업이 다음 주기까지 멈춘 경우에도 취소가 유지되는지, 재개했을 때 같은 자리의 제안이 겹칠 수 있는지 확인합니다. 담당자에게는 “제안을 받은 사람이 아직 대답하지 않았을 때 자리가 몇 개 남았다고 안내하나요?”라고 묻습니다.&lt;/p&gt;
+&lt;p&gt;이렇게 만든 초안에는 코드로 확인한 현재 동작, 실제 창구에서 일어나는 일, 앞으로 바꾸고 싶은 규칙이 서로 구별됩니다. 특히 ‘취소 즉시 대기자를 올리자’는 제안은 이미 운영 중인 동작과 구분해 두어야 변경의 효과도 비교할 수 있습니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>새 체크아웃에서 같은 개발 환경을 다시 만드는 법</title>
+        <link>https://expiator8.github.io/p/rebuild-a-local-development-environment/</link>
+        <pubDate>Thu, 19 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/rebuild-a-local-development-environment/</guid>
+        <description>&lt;p&gt;같은 커밋을 내려받았는데 한 컴퓨터에서는 테스트가 통과하고 다른 컴퓨터에서는 모듈을 찾을 수 없다고 합니다. 설치부터 반복하기 전에 세 가지를 비교하면 원인을 좁힐 수 있습니다. 어느 런타임이 프로그램을 실행했는지, 어떤 의존성 버전을 골랐는지, 빌드 도구가 필요한 시점에 설치돼 있었는지입니다.&lt;/p&gt;
+&lt;h2 id="어떤-python이-실행됐는지-확인하기"&gt;어떤 Python이 실행됐는지 확인하기&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;python -m venv .venv&lt;/code&gt;는 명령을 실행한 Python을 바탕으로 가상환경을 만듭니다. 원하는 인터프리터를 먼저 선택해야 합니다. macOS나 Linux의 셸에서는 가상환경을 활성화하지 않고도 아래처럼 가상환경의 Python이 어느 pip를 사용하는지 확인할 수 있습니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-sh"&gt;python --version
+python -m venv .venv
+.venv/bin/python -m pip --version
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;마지막 줄에 출력되는 경로가 방금 만든 폴더 안에 있는지 봅니다. 전역의 &lt;code&gt;pip&lt;/code&gt;로 설치하고 가상환경의 Python으로 실행하면 설치는 성공해도 앱은 그 패키지를 찾을 수 없습니다. 가상환경 안에는 실행 파일의 절대 경로를 담은 스크립트가 있으므로 다른 폴더로 옮길 때는 다시 만드는 편이 확실합니다. &lt;a href="https://docs.python.org/3/library/venv.html"&gt;Python venv 문서&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Poetry 프로젝트라면 저장소의 &lt;code&gt;pyproject.toml&lt;/code&gt;과 &lt;code&gt;poetry.lock&lt;/code&gt;을 함께 확인합니다. 전자는 허용하는 의존성을, 후자는 해석한 버전을 기록합니다. 잠금 파일이 있는 작업 폴더에서 &lt;code&gt;poetry install&lt;/code&gt; 뒤 &lt;code&gt;poetry run python --version&lt;/code&gt;을 실행하면 실제로 사용한 환경을 확인할 수 있습니다. 재현하려는 시점에 &lt;code&gt;poetry update&lt;/code&gt;부터 실행하면 비교 대상 버전이 달라집니다. &lt;a href="https://python-poetry.org/docs/basic-usage/"&gt;Poetry의 의존성 설치&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="프런트엔드에서-빌드-도구가-사라지는-경우"&gt;프런트엔드에서 빌드 도구가 사라지는 경우&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;.nvmrc&lt;/code&gt;와 &lt;code&gt;package-lock.json&lt;/code&gt;을 쓰는 저장소라면 &lt;code&gt;nvm use&lt;/code&gt;로 런타임을 고르고, 해당 버전이 설치돼 있지 않으면 &lt;code&gt;nvm install&lt;/code&gt;로 준비합니다. 이어서 &lt;code&gt;npm ci&lt;/code&gt;로 잠겨 있는 의존성을 설치하고 &lt;code&gt;npm run build&lt;/code&gt;를 실행합니다. 앱을 새로 만드는 Vite 스캐폴딩 명령은 기존 저장소를 복원하는 과정에는 필요하지 않습니다. &lt;a href="https://github.com/nvm-sh/nvm#nvmrc"&gt;nvm의 .nvmrc 사용법&lt;/a&gt; · &lt;a href="https://docs.npmjs.com/cli/commands/npm-ci"&gt;npm ci&lt;/a&gt; · &lt;a href="https://vite.dev/guide/"&gt;Vite 시작하기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Vite가 개발 의존성인데 빌드 단계에서 &lt;code&gt;npm ci --omit=dev&lt;/code&gt;를 실행하면 잠금 파일이 정확해도 빌드 실행 파일은 설치되지 않습니다. 정적 사이트라면 빌드 단계에는 Vite를 설치하고, 서빙 단계에는 완성된 정적 파일만 넘길 수 있습니다. 컨테이너에서도 같은 질문이 통합니다. 새 이미지를 빌드한 뒤 화면이 그대로라면 &lt;code&gt;docker ps&lt;/code&gt;에서 현재 요청을 받는 컨테이너를 찾고 &lt;code&gt;docker inspect&lt;/code&gt;로 그 컨테이너가 사용 중인 이미지 ID를 비교합니다. 같은 태그로 이미지를 다시 빌드해도 이미 실행 중인 컨테이너의 내용까지 교체되지는 않습니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>.gitignore에 적은 파일이 계속 변경 목록에 뜨는 이유</title>
+        <link>https://expiator8.github.io/p/git-index-and-working-tree/</link>
+        <pubDate>Thu, 19 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/git-index-and-working-tree/</guid>
+        <description>&lt;p&gt;실행할 때마다 달라지는 &lt;code&gt;local-report.json&lt;/code&gt;을 &lt;code&gt;.gitignore&lt;/code&gt;에 적었습니다. 그런데 다음 날에도 VS Code가 수정된 파일로 표시합니다. 이때 가장 먼저 확인할 정보는 이 파일이 이미 Git의 인덱스에 들어 있는지입니다.&lt;/p&gt;
+&lt;h2 id="두-비교의-기준점"&gt;두 비교의 기준점&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;git status --short&lt;/code&gt;의 두 칸은 순서대로 인덱스와 마지막 커밋의 차이, 작업 폴더와 인덱스의 차이를 보여 줍니다. &lt;code&gt; M&lt;/code&gt;이면 파일을 고친 뒤 아직 그 변경을 스테이징하지 않은 상태입니다. &lt;code&gt;MM&lt;/code&gt;도 가능합니다. 일부 수정을 스테이징한 뒤 같은 파일을 더 수정하면 두 비교 모두 차이가 생깁니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-sh"&gt;git ls-files -- local-report.json
+git diff -- local-report.json
+git diff --cached -- local-report.json
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;첫 명령에 파일명이 나오면 Git이 추적하는 파일입니다. 아래 두 명령을 나란히 보면 커밋할 변경과 아직 폴더에만 있는 변경을 구별할 수 있습니다. 편집기에서 추가·수정·삭제 표시의 색을 바꿔도 이 상태는 그대로입니다. &lt;a href="https://git-scm.com/docs/git-status"&gt;Git status&lt;/a&gt; · &lt;a href="https://code.visualstudio.com/docs/sourcecontrol/overview"&gt;VS Code 소스 제어&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="다음-커밋부터-추적을-끝내는-경우"&gt;다음 커밋부터 추적을 끝내는 경우&lt;/h2&gt;
+&lt;p&gt;팀이 생성 파일을 공유하지 않기로 했다면 &lt;code&gt;.gitignore&lt;/code&gt;에 규칙을 적고 &lt;code&gt;git rm --cached -- local-report.json&lt;/code&gt;으로 해당 경로만 인덱스에서 제거합니다. 현재 폴더의 파일은 남지만, 다음 커밋에는 추적 중이던 파일을 삭제하는 변경이 들어갑니다. 이 커밋을 받는 다른 작업 폴더에는 저장소 버전의 파일 삭제가 반영되므로, 각자 보관해야 하는 파일이라면 적용 전에 사본을 준비합니다. &lt;a href="https://git-scm.com/docs/gitignore"&gt;Git ignore&lt;/a&gt; · &lt;a href="https://git-scm.com/docs/git-rm"&gt;Git rm&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;아직 추적되지 않은 파일이 어떤 규칙에 해당하는지만 알고 싶다면 &lt;code&gt;git check-ignore -v -- local-report.json&lt;/code&gt;을 씁니다. 출력에는 규칙을 적은 파일과 줄이 함께 나옵니다. 팀 전체에 필요한 규칙은 저장소의 &lt;code&gt;.gitignore&lt;/code&gt;, 나만 쓰는 도구의 생성 파일은 로컬의 &lt;code&gt;.git/info/exclude&lt;/code&gt;에 두면 됩니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>Django 관리자 검색을 작은 데이터로 검증하기</title>
+        <link>https://expiator8.github.io/p/django-admin-fixtures/</link>
+        <pubDate>Thu, 19 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/django-admin-fixtures/</guid>
+        <description>&lt;p&gt;사서가 저자 이름으로 책을 찾고 제목을 확인하는 화면을 만든다고 가정해 봅니다. 관리자 목록에 저자 열을 추가해도 저자 이름을 검색할 수 있는 것은 아닙니다. 어떤 값을 저장할지, 어떤 열을 표시할지, 입력한 문자열을 어떻게 비교할지는 각각 따로 결정합니다.&lt;/p&gt;
+&lt;h2 id="표시할-값과-찾을-값을-따로-선언하기"&gt;표시할 값과 찾을 값을 따로 선언하기&lt;/h2&gt;
+&lt;p&gt;다음 예시는 &lt;code&gt;Book&lt;/code&gt;에 &lt;code&gt;title&lt;/code&gt; 필드와 &lt;code&gt;Author&lt;/code&gt;를 가리키는 &lt;code&gt;author&lt;/code&gt; 외래 키가 있고, 저자가 &lt;code&gt;name&lt;/code&gt; 필드를 가진 모델을 전제로 합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-python"&gt;from django.contrib import admin
+
+from .models import Book
+
+
+@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    list_display = (&amp;quot;title&amp;quot;, &amp;quot;author&amp;quot;)
+    list_select_related = (&amp;quot;author&amp;quot;,)
+    search_fields = (&amp;quot;title&amp;quot;, &amp;quot;author__name&amp;quot;)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;list_display&lt;/code&gt;는 목록의 열을 정합니다. &lt;code&gt;list_select_related&lt;/code&gt;는 이 화면에서 사용할 저자까지 함께 읽습니다. &lt;code&gt;search_fields&lt;/code&gt;의 &lt;code&gt;author__name&lt;/code&gt;은 관계를 따라 저자 이름과 입력을 비교합니다. 기본 검색은 대소문자를 구분하지 않는 부분 일치를 사용합니다. 서지 코드처럼 짧은 입력이 지나치게 많은 행에 맞는 필드라면 &lt;code&gt;code__exact&lt;/code&gt;처럼 원하는 비교 방식을 명시할 수 있습니다. &lt;a href="https://docs.djangoproject.com/en/5.2/ref/contrib/admin/"&gt;Django ModelAdmin 설정&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="검색이-틀릴-수-있는-데이터를-남기기"&gt;검색이 틀릴 수 있는 데이터를 남기기&lt;/h2&gt;
+&lt;p&gt;정확한 제목 하나와 저자 한 명만 넣으면 제목 검색만 구현한 화면도 검사를 통과할 수 있습니다. 저자가 같고 제목은 다른 책 두 권, 제목이 일부 겹치고 저자가 다른 책 한 권을 만듭니다. 첫 저자의 이름으로 검색하면 두 권이, 공통 제목 조각으로 검색하면 서로 다른 저자의 책이 보여야 합니다. 데이터가 적어서 누락된 행을 눈으로도 확인할 수 있습니다.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;catalog&lt;/code&gt; 앱의 두 모델이 예시 데이터 전부인 경우, 이 데이터를 만든 로컬 DB에서 아래처럼 필요한 모델만 내보낼 수 있습니다. 두 번째 명령은 같은 마이그레이션을 적용한 &lt;strong&gt;별도의 빈 개발 DB&lt;/strong&gt;에 연결한 뒤 실행합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-sh"&gt;python manage.py dumpdata catalog.Author catalog.Book --indent 2 -o reading-room.json
+python manage.py loaddata reading-room.json
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;외래 키가 가리키는 저자도 함께 담아야 새 DB에서 관계를 복원할 수 있습니다. &lt;code&gt;loaddata&lt;/code&gt;는 픽스처 값을 그대로 저장하므로 모델의 사용자 정의 &lt;code&gt;save()&lt;/code&gt;가 평소에 채우던 필드도 확인합니다. 전체 DB를 내보내면 검색 재현에 필요 없는 사용자·권한까지 섞일 수 있습니다. 마이그레이션으로 자동 생성되는 권한과 콘텐츠 타입의 기본 키도 환경마다 달라질 수 있습니다. 모델 두 개로 좁힌 예시는 검색 동작이 바뀐 것인지 초기 데이터가 달라진 것인지를 구별하기 쉽습니다. &lt;a href="https://docs.djangoproject.com/en/5.2/topics/db/fixtures/"&gt;Django 픽스처&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>로컬 모델과 호스팅 모델을 같은 과제로 비교하기</title>
+        <link>https://expiator8.github.io/p/evaluating-models-on-real-work/</link>
+        <pubDate>Wed, 18 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/evaluating-models-on-real-work/</guid>
+        <description>&lt;p&gt;노트북에서 문서 제목을 분류하는 모델을 고른다고 해봅시다. 데모에서는 같은 정답을 내더라도 문서가 길어질 때, 낯선 표기가 나올 때, 네트워크가 끊길 때의 결과는 다릅니다. 평소 다루는 문서 몇 개에서 정답·지연·실패 시 동작을 정해 놓으면 서로 다른 비교 글을 같은 기준으로 읽을 수 있습니다.&lt;/p&gt;
+&lt;h2 id="가격표에서-실제-사용-시간으로"&gt;가격표에서 실제 사용 시간으로&lt;/h2&gt;
+&lt;p&gt;기기 구입비와 구독료를 비교하려면 한 달에 몇 번 실행할지, 작업에 필요한 메모리가 있는지, 오답을 고치는 시간은 어느 정도인지가 필요합니다. 개인정보를 외부에 보낼 수 있는지도 별도 조건입니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;기기 가격을 월 구독료로 나눈 손익분기 계산을 출발점으로 삼습니다. 같은 일을 같은 품질로 처리할 수 있는지가 먼저 충족되어야 합니다. &lt;a href="https://medium.com/@loengnavy/i-compared-a-2-499-mac-studio-to-a-200-month-ai-plan-the-math-surprised-me-dc6e9133e028"&gt;로컬 하드웨어와 구독의 비용 비교 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;품질·비용 외에 모델 고정과 데이터 보관 위치를 따로 놓고 비교합니다. &lt;a href="https://medium.com/data-science-collective/is-running-a-local-llm-still-worth-it-after-haiku-5-5-0ab49c1f7fe2"&gt;로컬 모델을 선택하는 여러 이유 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;메모리와 양자화 조건이 응답 속도를 바꿀 수 있고, 음성·임베딩·채팅은 서로 다른 작업이라는 점을 보여줍니다. &lt;a href="https://medium.com/data-science-collective/what-is-the-best-local-llm-for-mac-in-2026-74997dc26341"&gt;Mac에서 로컬 모델의 실행 조건 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;도구 사용률과 예산 소진 사례를 다룬 칼럼입니다. 팀에서 같은 질문을 하려면 월 지출과 작업당 비용을 따로 관찰해야 합니다. &lt;a href="https://levelup.gitconnected.com/microsoft-told-its-engineers-to-stop-using-ai-e670b40ec63d"&gt;조직의 코딩 도구 예산을 읽는 방법 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;사용이 늘 때의 자원 비용과 도구 선택을 연결합니다. 기업의 실제 내부 정책은 글의 해석과 구별해서 읽을 부분입니다. &lt;a href="https://ai.plainenglish.io/why-microsoft-and-uber-are-pulling-the-plug-on-ai-agents-1e1063469e08"&gt;에이전트 운영비를 어떻게 제한할까 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="평가-과제의-난도와-범위"&gt;평가 과제의 난도와 범위&lt;/h2&gt;
+&lt;p&gt;대표 입력에 오답이 비슷해 보이는 예외도 섞습니다. 개발 도구라면 완성 시간, 사람이 개입한 횟수, 결과가 맞은 기능 수를 따로 기록합니다. 하나의 성공 사례를 다른 과제의 성능으로 일반화하기 어렵습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;출시 전망을 제시한 칼럼이 제기하는 개발상의 질문은 평가 점수와 의도한 문제 해결 능력을 어떻게 구분하느냐입니다. 전망을 제품 명세로 인용하지 않습니다. &lt;a href="https://ai.plainenglish.io/openai-shocks-the-world-with-gpt-6-dc54b0db5d04"&gt;모델 출시 전망과 평가 환경 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;한 공개 모델의 성적을 출발점으로 삼은 글입니다. 관심 있는 입력에서 그 결과가 재현되는지가 따로 남습니다. &lt;a href="https://medium.com/the-ai-studio/the-american-deepseek-is-here-and-it-just-beat-opus-5-on-a-viral-test-3588a89eb350"&gt;공개 모델의 단일 벤치마크 비교 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;특정 스도쿠 과제의 격차가 모든 언어 작업의 순위를 의미하는지 묻습니다. &lt;a href="https://medium.com/data-science-collective/did-stanford-just-kill-chatgpt-i-looked-heres-the-truth-55f2267c3903"&gt;작은 모델의 퍼즐 결과 해석 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;같은 요구를 주고 소요 시간, 중간 개입, 완성한 기능을 구분해서 살핀 사례입니다. &lt;a href="https://www.towardsdeeplearning.com/i-gave-fable-5-and-gpt-5-6-the-same-build-task-results-were-shocking-c39d7222991b"&gt;동일한 개발 과제로 에이전트 비교하기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;저자는 대화형 응답에서 장시간의 작업 위임으로 바뀌는 상황을 다룹니다. 사람이 중간에 확인할 수 있는 산출물을 무엇으로 정할지 함께 읽어볼 만합니다. &lt;a href="https://ai.plainenglish.io/claude-fable-5-2-just-broke-every-rule-in-software-engineering-3af80d5ee0d6"&gt;장시간 에이전트 작업에 관한 관점 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;가끔 채팅을 쓰는 사람과 긴 개발 작업을 맡기는 사람이 서로 다른 기능을 평가할 수 있다는 관점입니다. &lt;a href="https://ai.plainenglish.io/most-people-think-ai-is-overhyped-they-have-no-idea-whats-coming-0b7f104f09d0"&gt;AI에 대한 서로 다른 사용 경험 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;기술에 대한 전망과 별개로 답변을 만드는 일과 실제 상태를 변경하는 일을 구분해서 보자는 의견입니다. &lt;a href="https://www.towardsdeeplearning.com/you-think-ai-is-overhyped-just-wait-until-you-see-what-comes-next-e581fc2e5a55"&gt;대화형 인터페이스에서 작업 실행으로 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="배울-역량도-평가할-작업에서-고릅니다"&gt;배울 역량도 평가할 작업에서 고릅니다&lt;/h2&gt;
+&lt;p&gt;문서 질문에 답하는 서비스라면 근거 문서를 찾는 일과 답변을 검증하는 일을 연습할 수 있습니다. 실행형 도구까지 붙인다면 작업 상태를 복구하거나 사람에게 확인을 요청하는 과제도 추가됩니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;모든 직무에 같은 개발 프레임워크 학습을 권하는 로드맵이 맞는지부터 묻습니다. &lt;a href="https://medium.com/illumination/learn-these-5-ai-skills-before-2027-a6437ec4d7b6"&gt;직무에 맞는 AI 학습 범위 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;검색, 임베딩, 구조화 출력 등 실제 애플리케이션의 구성 요소를 기준으로 배울 대상을 제시합니다. &lt;a href="https://code.likeagirl.io/how-to-become-an-ai-engineer-in-2026-the-complete-learning-roadmap-d21e5748a0aa"&gt;AI 애플리케이션 개발의 학습 순서 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;모델이 다음 단계와 도구를 고르는 시스템을 예로 들어 상태 유지와 실패 복구를 연습 대상으로 둡니다. &lt;a href="https://medium.com/data-science-collective/the-agentic-ai-engineer-roadmap-for-2026-skills-stack-and-order-fc1dfa17948d"&gt;에이전트 개발의 학습 순서 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
+        <title>AI로 만든 화면에 제품의 사용 맥락을 남기는 방법</title>
+        <link>https://expiator8.github.io/p/designing-ai-assisted-interfaces/</link>
+        <pubDate>Wed, 18 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/designing-ai-assisted-interfaces/</guid>
+        <description>&lt;p&gt;날씨 관측용 화면에서 가장 급한 정보가 ‘마지막 측정이 몇 분 전이었나’라면, 외부 시안의 환영 문구보다 마지막 측정 시각을 먼저 배치할 이유가 있습니다. 디자인 도구에 색상과 글꼴을 알려 주는 것만으로는 이런 판단이 전달되기 어렵습니다.&lt;/p&gt;
+&lt;h2 id="팀이-이미-무엇을-만들고-있는지-살핍니다"&gt;팀이 이미 무엇을 만들고 있는지 살핍니다&lt;/h2&gt;
+&lt;p&gt;자주 쓰는 화면 하나를 골라 내용의 우선순위, 빈 상태, 입력 실패 때 할 일을 기록합니다. 처음 시안을 만들 때와 고칠 때 같은 자료를 사용하면 시안 간 차이가 장식 때문인지 동작 때문인지 비교할 수 있습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;팀원들이 따로 도구와 절차를 만들어 온 상황을 조사한 뒤, 공유할 기반을 만들기로 한 사례입니다. &lt;a href="https://medium.com/tripadvisor/i-spent-two-months-building-an-ai-workflow-for-my-design-team-heres-what-i-actually-learned-663abf48b287"&gt;디자인 팀이 작업 방식을 공유한 경험&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;같은 크기의 카드와 어느 서비스에나 어울리는 문구를 예로 들어 제품에 맞춘 시각적 우선순위를 묻습니다. &lt;a href="https://medium.com/codex/5-things-you-should-do-so-your-web-ui-doesnt-look-ai-generated-3f8123ac31b0"&gt;생성된 화면이 서로 비슷해지는 이유 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Figma에서 가져온 색상·간격·타입 정보는 있어도 생성한 화면은 여전히 비슷했던 경험을 설명합니다. &lt;a href="https://medium.com/design-bootcamp/i-used-design-md-for-30-days-with-claude-code-heres-what-actually-changed-9bf9d659ace8"&gt;디자인 지침에서 토큰만으로 부족한 부분 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;도입부는 설명 문장에서 도식 초안을 만드는 도구를 소개합니다. 팀의 실제 단계와 예외가 도표에 남았는지 비교할 수 있습니다. &lt;a href="https://ai.plainenglish.io/10-ai-tools-everyone-will-be-using-in-six-months-but-almost-nobodys-found-yet-735a5471ea22"&gt;문장으로 흐름도를 만드는 도구 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;커뮤니티가 추천한 영상으로 후보를 제한한 서비스를 예로 들어 인터페이스가 같더라도 입력 데이터의 출처가 결과를 바꾼다는 점을 보여줍니다. &lt;a href="https://www.towardsdeeplearning.com/andrej-karpathy-got-sick-of-youtube-slop-so-he-built-a-hackertube-88b0c0e190d5"&gt;추천에 사용할 데이터부터 고르는 사례 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="화면에-드러나는-상태와-테스트-입력"&gt;화면에 드러나는 상태와 테스트 입력&lt;/h2&gt;
+&lt;p&gt;도구의 기능 이름이 바뀌면 기존 작업이 어느 화면에 있는지부터 확인합니다. 화면에 지표를 더할 때도 사용자가 그 값을 보고 내릴 판단이 무엇인지 정해야 합니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;대화와 코딩 탭에서 세션을 어떻게 정리하는지 화면 변화에 초점을 둔 글입니다. &lt;a href="https://uxplanet.org/anthropic-just-shipped-claude-2-0-bbb46a9c1383"&gt;데스크톱 앱에서 작업 위치가 바뀐 사례 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;제품 별칭으로 유통되는 표현과 실제 앱에서 달라진 동작을 나눠 설명합니다. 모델 버전을 확인할 때는 별도 근거가 필요합니다. &lt;a href="https://medium.com/ai-engineering-simplified/8-claude-2-0-features-that-change-how-you-work-most-people-still-use-claude-the-old-way-aa960eea2b1a"&gt;제품의 별칭과 실제 화면 변경 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;작성자가 입력창 앞에 진행 중인 세션의 지표를 노출한 예를 들어 확장 UI의 쓰임을 설명합니다. &lt;a href="https://uxplanet.org/5-new-claude-mods-that-will-change-how-you-work-618fa55bc7db"&gt;세션 지표를 입력창 가까이 두는 확장 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;같은 일반 이미지 요청과 동일한 수정 요청을 여러 도구에 주고, 생성 결과와 게시 규칙을 나누어 비교합니다. &lt;a href="https://generativeai.pub/best-uncensored-ai-image-generators-what-four-tools-actually-allow-d90ccbe73919"&gt;이미지 도구를 같은 입력으로 비교하기 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;예상 가능한 제안만 반복하는 도구에 다른 발상 방식의 지시를 추가한 사례입니다. 제안의 다양성과 실제 쓸 수 있는 후보 수는 각각 비교해 볼 수 있습니다. &lt;a href="https://medium.com/data-science-collective/how-to-use-claude-adhd-skill-better-than-99-of-people-9876934d8548"&gt;아이디어 발산을 위한 스킬 실험 · 공개 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
+        <title>반납함에 책을 넣으면 반납이 끝났을까?</title>
+        <link>https://expiator8.github.io/p/event-storming-library-returns/</link>
+        <pubDate>Tue, 17 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/event-storming-library-returns/</guid>
+        <description>&lt;p&gt;일요일 밤에 책을 반납함에 넣었습니다. 월요일 아침까지도 내 대출 목록에 책이 남아 있습니다. 그렇다면 책은 언제 반납된 걸까요? 이용자는 책을 손에서 놓은 시각을, 사서는 바코드를 확인한 시각을 떠올릴 수 있습니다. 두 사람에게 똑같이 ‘반납 완료’라는 메모지를 주면 이 차이를 발견하기 어렵습니다.&lt;/p&gt;
+&lt;h2 id="사건이-일어난-순간을-찾기"&gt;사건이 일어난 순간을 찾기&lt;/h2&gt;
+&lt;p&gt;이벤트 스토밍에서는 업무를 아는 사람들이 모여 일어난 일을 과거형으로 적고 시간순으로 놓습니다. 이때 서로 다른 답이 나오는 순간이 좋은 출발점입니다. &lt;a href="https://www.eventstorming.com/"&gt;EventStorming 공식 소개&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;예시 도서관은 반납함에 시계를 달지 않았고, 사서가 책을 꺼낸 뒤 바코드를 읽으면 대출 기록을 닫는다고 가정합니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;일어난 일&lt;/th&gt;
+&lt;th&gt;누가 무엇을 확인할 수 있나&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;이용자가 책을 반납함에 넣었다&lt;/td&gt;
+&lt;td&gt;이용자는 기억하지만 시스템에는 기록이 없습니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;사서가 책을 수거했다&lt;/td&gt;
+&lt;td&gt;사서는 책을 보관하고 있습니다. 어느 대출이 끝났는지는 아직 모릅니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;대출 기록이 닫혔다&lt;/td&gt;
+&lt;td&gt;이용자의 대출 목록에서 빠집니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;예약자 몫으로 책이 배정됐다&lt;/td&gt;
+&lt;td&gt;예약자는 수령 기한 안에 이 책을 받을 수 있습니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;첫 줄도 업무에서 일어난 사건입니다. 서버에 흔적이 없다고 빼면 일요일과 월요일 사이에 연체 일수가 늘어나는 문제를 놓칩니다. 이 도서관이 휴관일 반납을 어느 날짜로 인정하는지는 관련 메모지 옆에 질문으로 남겨야 합니다. 장비가 읽은 시각만으로 이용 규정을 결정할 수는 없습니다.&lt;/p&gt;
+&lt;h2 id="요청과-후속-행동-사이의-규칙"&gt;요청과 후속 행동 사이의 규칙&lt;/h2&gt;
+&lt;p&gt;이제 사건 사이에 누가 무엇을 요청했는지 붙입니다. 사서가 책의 바코드를 읽고 &lt;strong&gt;반납 처리&lt;/strong&gt;를 요청하면, 시스템은 그 책에 진행 중인 대출이 있는지 확인한 뒤 기록을 닫습니다. 같은 책을 두 번 스캔해도 두 번째 대출이 닫히지는 않습니다. ‘진행 중인 대출이 있어야 한다’는 요청을 받아들일 조건입니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;대출 기록이 닫히면 대기 중인 첫 예약자에게 책을 배정한다&lt;/strong&gt;는 다음 행동을 시작하는 정책입니다. 대기자가 없으면 책은 서가로 돌아갑니다. 대기자가 있으면 책은 예약 보관대로 이동합니다. 두 갈래는 하나의 반납에서 출발하므로 보드에 분기를 그을 수 있습니다.&lt;/p&gt;
+&lt;h2 id="문자를-보냈다는-어느-시점일까"&gt;‘문자를 보냈다’는 어느 시점일까?&lt;/h2&gt;
+&lt;p&gt;예약자가 책을 찾으러 오는 과정까지 따라가면 ‘안내 문자가 발송됐다’도 모호해집니다. 문자 발송 업체가 요청을 접수했다는 응답을 주더라도 이용자의 휴대전화에 도착한 시각은 모를 수 있습니다. 보드에는 확인할 수 있는 사실인 &lt;strong&gt;문자 발송 요청이 접수됐다&lt;/strong&gt;를 적습니다.&lt;/p&gt;
+&lt;p&gt;이제 사서에게 구체적으로 물을 수 있습니다. “문자 발송이 늦어진 경우에도 책을 보관대로 옮긴 날부터 수령 기한을 세나요?” 답이 정해지면 기한을 계산할 출발 사건과 안내에 표시할 날짜가 결정됩니다. 처음의 ‘반납 완료’ 한 장으로는 답할 수 없던 질문입니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>RDS 데이터베이스 변경을 두 가지 출발점에서 검증하기</title>
+        <link>https://expiator8.github.io/p/rds-migration-rehearsal/</link>
+        <pubDate>Thu, 12 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/rds-migration-rehearsal/</guid>
+        <description>&lt;p&gt;도서 목록에서 서가 위치를 관리하는 방식을 바꾼다고 합시다. 문자열로 저장하던 위치를 별도 서가 테이블의 참조로 바꾸면 새 코드와 새 DB는 서로 맞습니다. 하지만 배포 중에는 예전 코드가 책을 계속 등록하고, 이미 쌓인 책에는 새 참조가 없습니다. 개발용 DB에서 변경이 한 번 통과했다는 사실만으로는 이 두 경우를 알 수 없습니다.&lt;/p&gt;
+&lt;h2 id="빈-db와-복원본에-각각-물어볼-것"&gt;빈 DB와 복원본에 각각 물어볼 것&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;출발점&lt;/th&gt;
+&lt;th&gt;확인할 질문&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;격리된 빈 DB&lt;/td&gt;
+&lt;td&gt;이력 전체를 순서대로 적용해 새 환경을 만들 수 있는가? 참조하는 기본 행은 먼저 생성되는가?&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;접근을 제한한 스냅샷 복원본&lt;/td&gt;
+&lt;td&gt;기존 행의 값이 변환 가능한가? 실제에 가까운 데이터량에서 소요 시간과 잠금은 어느 정도인가?&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;로컬 작업용 DB&lt;/td&gt;
+&lt;td&gt;앱이 어느 호스트와 DB 이름에 접속하는가? 검증용 볼륨이 일상 개발용 볼륨과 분리돼 있는가?&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;빈 환경은 빠진 초기 데이터를 드러냅니다. 복원본은 중복값이나 사라진 참조처럼 기존 데이터에서만 만날 수 있는 경우를 보여 줍니다. RDS 스냅샷을 복원하면 새 DB 인스턴스가 생깁니다. 검증용 앱과 마이그레이션의 접속 대상이 새 엔드포인트인지 먼저 확인합니다. &lt;a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html"&gt;Amazon RDS 스냅샷 복원&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="서가-위치를-옮기는-순서"&gt;서가 위치를 옮기는 순서&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;새 서가 참조를 비워 둘 수 있게 추가합니다. 읽기는 기존 위치를 쓰고, 새 버전은 책을 등록하거나 이동할 때 두 표현을 함께 갱신합니다.&lt;/li&gt;
+&lt;li&gt;기존 위치만 수정하는 서버와 예약 작업이 모두 교체된 뒤 과거 행을 나눠 채웁니다. 도중에 책이 이동할 수 있으므로 그 행의 현재 위치로 변환하고, 재실행해도 최신 참조를 덮어쓰지 않게 합니다.&lt;/li&gt;
+&lt;li&gt;새 참조가 비어 있거나 기존 위치와 불일치하는 행을 확인한 뒤 읽기를 전환합니다. 이전 버전으로 되돌릴 수 있어야 하는 동안에는 기존 위치도 계속 갱신합니다.&lt;/li&gt;
+&lt;li&gt;옛 컬럼의 읽기와 쓰기를 제거한 버전까지 모두 교체한 다음, 별도 변경으로 그 컬럼을 정리합니다. &lt;a href="https://martinfowler.com/bliki/ParallelChange.html"&gt;Parallel Change의 세 단계&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="배포-기록에서-남겨야-할-증거"&gt;배포 기록에서 남겨야 할 증거&lt;/h2&gt;
+&lt;p&gt;마이그레이션을 ECS 일회성 태스크로 실행한다면 태스크 실행 요청, 실제 컨테이너의 종료 코드, DB에 기록된 적용 이력을 차례로 확인합니다. 어느 구간에서 실패했는지에 따라 다음 행동이 달라집니다. 일부 변경이 이미 반영됐다면 이력과 실제 스키마를 대조한 뒤 재시도합니다. 앱 이미지를 이전 버전으로 돌릴 수 있는지는 그 시점의 스키마와 예전 코드의 호환성으로 판단합니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>문서를 읽는 AI는 무엇을 맞혀야 할까?</title>
+        <link>https://expiator8.github.io/p/ai-document-evaluation/</link>
+        <pubDate>Thu, 12 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/ai-document-evaluation/</guid>
+        <description>&lt;p&gt;공연 안내문에서 날짜와 장소를 뽑는 기능을 생각해 봅니다. ‘이 문서를 요약해 줘’의 답은 자연스럽게 읽혀도 장소가 바뀐 사실을 놓칠 수 있습니다. 기능을 검증하려면 문서에서 찾아야 할 값, 답의 근거가 되는 위치, 정보가 없을 때의 동작을 먼저 정해야 합니다.&lt;/p&gt;
+&lt;h2 id="입력을-잘라-읽고-근거를-보관하기"&gt;입력을 잘라 읽고 근거를 보관하기&lt;/h2&gt;
+&lt;p&gt;안내문 한 건을 JSONL 한 줄로 저장하면 한 줄씩 읽어 처리하고 실패한 건만 다시 시도하기 쉽습니다. 줄 자체가 레코드의 경계이므로 문자열 속 줄바꿈은 JSON 문자열의 이스케이프 규칙에 맞춰야 합니다. 여러 열이 있는 시간표에서는 올바른 값만큼 어떤 행·열에서 나왔는지도 중요합니다. 문서 추출 글은 출력 형식과 레이아웃 사이의 관계를, 지식 그래프 사례는 원자료에 이미 존재하는 연결을 활용하는 방법을 소개합니다. &lt;a href="https://levelup.gitconnected.com/jsonl-the-format-we-didnt-know-we-needed-405e3ed407ab"&gt;JSONL을 쓰는 이유 · 미리보기&lt;/a&gt; · &lt;a href="https://aiadvances.org/how-to-accurately-extract-everything-from-documents-using-ai-cf12d0125238"&gt;복잡한 문서의 출력 형식 · 미리보기&lt;/a&gt; · &lt;a href="https://levelup.gitconnected.com/structuring-40-million-documents-into-an-agentic-knowledge-graph-92010e609dfa"&gt;문서 간 관계와 지식 그래프 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;도구를 써서 답을 찾는 에이전트에게는 문서를 읽는 권한과 원자료를 바꾸는 권한을 구분해야 합니다. 정확한 페이지를 찾았지만 날짜를 읽지 못한 경우와 다른 문서를 찾은 경우도 구분해 기록합니다. 기계학습의 입문 개념과 로컬 자료로 에이전트 시스템을 구성하는 글을 함께 읽으면 모델 자체가 배운 규칙과 실행 중 검색한 자료를 구별하기 좋습니다. &lt;a href="https://medium.com/data-science-collective/a-step-by-step-guide-for-developing-your-personal-agentic-system-24c6cd6fa849"&gt;로컬 자료를 활용하는 에이전트 시스템 · 미리보기&lt;/a&gt; · &lt;a href="https://pub.towardsai.net/machine-learning-explained-like-youre-10-b1721023e37c"&gt;기계학습 입문 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="모델의-크기-대신-실제-입력으로-비교하기"&gt;모델의 크기 대신 실제 입력으로 비교하기&lt;/h2&gt;
+&lt;p&gt;메모리가 제한된 기기에서는 같은 다섯 문서를 주고 정확한 필드 수, 첫 결과가 나올 때까지의 시간, 동시에 처리할 수 있는 건수를 비교합니다. 데이터가 외부로 나갈 수 없는 요구가 있다면 도구 호출과 로그의 경로까지 확인합니다. 로컬 모델 비교와 macOS 모델 활용 글의 사용 환경·가용 기능은 작성자가 사용한 기기와 버전을 전제로 읽습니다. &lt;a href="https://medium.com/macoclock/i-tried-100-llms-on-m4-mac-mini-these-9-are-insane-772306e6eca3"&gt;Mac mini의 로컬 모델 비교 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/macoclock/macos-27-has-a-hidden-llm-inside-10-amazing-things-you-can-do-with-it-44a28d8cc042"&gt;macOS에서 로컬 모델 활용 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;분류 결과가 몇 가지 정해진 상태 중 하나여야 하는 경우에는 정해진 형식의 결정을 출력하는 접근이 후보가 됩니다. 정답을 고를 수 없는 입력도 평가 집합에 포함해야 합니다. 원문이 제품에 대해 제시하는 성능 수치는 다른 환경에 그대로 적용할 수 없습니다. &lt;a href="https://medium.com/@unicodeveloper/the-ultimate-guide-to-jev-the-new-frontier-ai-for-faster-decisions-acd78e5f4c56"&gt;형식이 정해진 모델 출력과 의사결정&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;결과물이 이미지라면 자연스러워 보이는지와 원자료를 사실대로 나타내는지도 분리해서 봐야 합니다. 생성 이미지에 다른 모델과 추가 학습 가중치를 적용한 사례는 결과를 공유하거나 제품에 넣기 전에 모델과 가중치의 이용 조건, 생성 사실의 표시 방법을 함께 점검할 이유를 보여 줍니다. &lt;a href="https://medium.com/@halfjourney/ai-is-already-making-images-of-things-that-never-happened-and-you-barely-notice-1a4f0cbe9bbe"&gt;이미지 변환 모델과 결과물의 이용 조건 · 미리보기&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>코딩 에이전트에게 맡긴 변경을 어떻게 인수할까?</title>
+        <link>https://expiator8.github.io/p/ai-agent-handoff/</link>
+        <pubDate>Thu, 12 Nov 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/ai-agent-handoff/</guid>
+        <description>&lt;p&gt;에이전트에게 ‘검색을 빠르게 해 줘’라고 하면 색인을 추가할 수도, 화면 캐시를 늘릴 수도 있습니다. ‘같은 검색어를 연속해서 입력할 때 서버 요청이 중복된다. 동일 입력에서는 한 번만 요청하고, 검색어를 바꾸면 새 결과가 나와야 한다’고 적으면 방향도 완료 조건도 훨씬 선명합니다.&lt;/p&gt;
+&lt;h2 id="세션을-나누는-경계"&gt;세션을 나누는 경계&lt;/h2&gt;
+&lt;p&gt;긴 대화에서 이미 찾았던 파일을 다시 찾는 시간이 늘어난다면 작업을 쪼갤 수 있습니다. 한 세션에 재현 절차를, 다른 세션에 요청 경로 조사를 맡길 수 있습니다. 둘이 같은 파일을 동시에 쓰면 합칠 비용이 커지므로 조사와 수정의 경계도 지정합니다. Claude Code 사용법을 다룬 글은 컨텍스트 전환 비용을, 여러 세션을 운영한 글은 각각의 결과를 누가 최종 검토하는지를 묻습니다. &lt;a href="https://alirezarezvani.medium.com/10-claude-code-commands-that-cut-my-dev-time-60-a-practical-guide-60036faed17f"&gt;Claude Code 명령과 반복 작업 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/codetodeploy/how-to-run-claude-like-a-tech-lead-not-a-senior-engineer-fba295ade37d"&gt;여러 코딩 세션을 함께 운영하기 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;에이전트가 작업하는 동안 무작정 다음 일을 더 넣기보다 문제를 재현하는 입력과 올바른 결과를 준비할 수 있습니다. 병렬 작업 수가 늘어도 최종 검토자는 하나인 경우가 많습니다. 구현 시간이 줄었다면 리뷰 대기 시간과 수정 왕복 횟수도 함께 재야 전체 속도를 알 수 있습니다. &lt;a href="https://scottbatson.dev/what-should-programmers-do-while-the-ai-writes-code-a2ce2e6de88e"&gt;AI가 코딩하는 동안 개발자가 할 일 · 미리보기&lt;/a&gt; · &lt;a href="https://aiadvances.org/the-top-1-of-ai-coders-barely-prompt-they-do-this-instead-0015703c6064"&gt;프롬프트와 개발 생산성 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="도구와-명세는-언제-도움이-되는가"&gt;도구와 명세는 언제 도움이 되는가&lt;/h2&gt;
+&lt;p&gt;모델에 도구와 작업 상태를 제공하는 실행 환경을 흔히 하네스라고 부릅니다. 검색, 파일 편집, 검사 명령은 결과가 다르고 권한도 다릅니다. 계약을 반복적으로 확인하는 일은 재사용할 지침으로 남기되, 특정 라이브러리 버전에만 맞는 예시는 변경 시 같이 갱신해야 합니다. &lt;a href="https://levelup.gitconnected.com/agent-harness-a-no-bs-guide-8f69e3c0a3da"&gt;에이전트 하네스의 구성 · 미리보기&lt;/a&gt; · &lt;a href="https://uxplanet.org/anthropic-just-revealed-3-new-rules-for-claude-skills-bf6d5ff66930"&gt;재사용할 Claude Skill 지침 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;하나의 오타를 고칠 때와 여러 서비스의 응답 형식을 바꿀 때 필요한 명세의 길이는 다릅니다. 명세 주도 개발 도구 비교 글은 버그 수정, 기존 기능 변경, 구성 요소를 가로지르는 작업을 구분합니다. 인수할 때에는 문서 분량보다 ‘다음 개발자가 같은 입력으로 결과를 확인할 수 있는가’를 먼저 봅니다. &lt;a href="https://levelup.gitconnected.com/spec-driven-development-frameworks-a-year-later-pattern-families-measurements-and-a-choice-matrix-125bcddf1e64"&gt;변경 유형별 명세 주도 개발 방식 · 미리보기&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>롤링 배포에서 마지막 요청은 언제 끝날까?</title>
+        <link>https://expiator8.github.io/p/rolling-release-lifetime/</link>
+        <pubDate>Thu, 22 Oct 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/rolling-release-lifetime/</guid>
+        <description>&lt;p&gt;HTTP 연결을 연 직후 배포가 시작됐습니다. 새 서버의 준비 상태 검사가 통과했다는 사실만으로 이전 서버의 느린 파일 다운로드가 끝났는지는 알 수 없습니다. 이때 확인할 대상은 새 서버를 향하는 &lt;strong&gt;다음 요청&lt;/strong&gt;과 이전 서버가 아직 처리 중인 &lt;strong&gt;현재 요청&lt;/strong&gt;입니다.&lt;/p&gt;
+&lt;h2 id="새-요청을-받을-때와-기존-요청을-마칠-때"&gt;새 요청을 받을 때와 기존 요청을 마칠 때&lt;/h2&gt;
+&lt;p&gt;롤링 배포에서는 새 인스턴스가 준비되면 기존 인스턴스를 점차 줄입니다. 새 인스턴스가 실제 요청을 감당할 수 있는지와, 교체 중인 두 버전이 같은 DB를 읽을 수 있는지를 따로 확인합니다. Kubernetes에서 종료 신호를 받은 프로세스, 로드 밸런서가 대상을 목록에서 빼는 시점, 이미 연결된 클라이언트는 서로 다른 속도로 움직일 수 있습니다. &lt;a href="https://medium.com/@gohilkosha/ship-without-breaking-how-zero-downtime-deployments-actually-work-aa6ccb8a31e7"&gt;롤링 배포·DB·롤백&lt;/a&gt; · &lt;a href="https://medium.com/write-a-catalyst/kubernetes-deployments-rolling-updates-rollbacks-zero-downtime-deployments-complete-guide-1eee3cc18230"&gt;Kubernetes Deployment의 교체 전략 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/hamburger-berater-team/achieving-zero-downtime-in-kubernetes-d9e3e5b5927c"&gt;파드 종료와 요청 전달의 시간차&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;배포 도구의 규모가 달라도 점검할 질문은 비슷합니다. Rails와 Kamal을 사용한 사례는 웹·DB·백그라운드 작업이 있는 앱의 교체를 다룹니다. 사설 서버 자동화 사례는 외부 CI에서 실행 환경으로 변경을 전달할 때의 인증과 경로부터 검토합니다. 연결할 수 있는지와 새 앱이 요청을 완수할 수 있는지를 각각 확인합니다. &lt;a href="https://codescaptain.medium.com/deploy-rails-8-with-kamal-2-zero-downtime-ci-cd-d6033ec56802"&gt;Rails와 Kamal 배포 사례 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@chandraarcychan/building-a-secure-zero-downtime-ci-cd-pipeline-to-a-private-homelab-f77c8c377bf1"&gt;사설 서버의 배포 자동화 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="제어-중인-장비는-다음-요청까지-기다려-주지-않는다"&gt;제어 중인 장비는 다음 요청까지 기다려 주지 않는다&lt;/h2&gt;
+&lt;p&gt;물류 설비와 연결된 소프트웨어에서는 HTTP 오류율만으로 현장 상태를 판단하기 어렵습니다. 컨베이어에 이미 들어간 물체가 어디에 있는지, 제어권을 넘기는 동안 어떤 작업이 진행 중인지도 관측해야 합니다. 실행 중 코드를 교체하는 기법을 다룬 글 역시 교체 시점에 실행 중인 작업의 일관성과 복구 가능성을 중요한 제약으로 다룹니다. &lt;a href="https://medium.com/@InditexTech/engineering-zero-downtime-deployments-for-large-scale-industrial-automation-3d4a8d00a7fa"&gt;물류 설비의 배포와 현장 관측&lt;/a&gt; · &lt;a href="https://medium.com/@lanceharvieruntime/zero-downtime-live-patching-dynamic-in-memory-function-replacement-for-mission-critical-edge-086672c2d960"&gt;실행 중 교체와 작업 일관성&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>새 API가 통과한 테스트로 옛 앱도 보호할 수 있을까?</title>
+        <link>https://expiator8.github.io/p/rest-change-old-clients/</link>
+        <pubDate>Thu, 22 Oct 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/rest-change-old-clients/</guid>
+        <description>&lt;p&gt;응답에 있던 &lt;code&gt;state&lt;/code&gt; 문자열을 더 자세한 객체로 바꾼다고 합시다. 새 서버와 새 앱을 함께 실행하면 잘 동작합니다. 그러나 업데이트를 미룬 앱이 다음 날 예전 문자열을 읽으려는 순간 오류가 발생할 수 있습니다. 서버 배포에 걸린 시간과 실제 사용자 기기가 바뀌는 시간은 다릅니다. &lt;a href="https://medium.com/@mike.salari.dev/backward-compatible-is-five-properties-and-your-api-change-probably-checked-one-01df548faa6f"&gt;버전이 다른 모바일 클라이언트의 호환성&lt;/a&gt; · &lt;a href="https://medium.com/spring-boot-world/designing-backward-compatible-rest-apis-across-multiple-releases-cdb932c957e3"&gt;여러 릴리스에 걸친 REST 계약 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="요청과-응답을-별도로-확인하기"&gt;요청과 응답을 별도로 확인하기&lt;/h2&gt;
+&lt;p&gt;서버가 예전 요청을 읽을 수 있는지와 예전 앱이 새 응답을 읽을 수 있는지는 다른 질문입니다. 새 필드를 추가해도 알 수 없는 필드를 거부하는 클라이언트가 있으면 실패할 수 있습니다. 타입이 그대로여도 기존 상태 값의 뜻을 바꾸면 화면은 조용히 잘못된 동작을 합니다. Go API 변경 사례의 공개 부분은 필드를 추가하고 다른 필드의 이름을 고친 뒤에 호출자별로 다른 오류가 나타난 상황을 소개합니다. &lt;a href="https://levelup.gitconnected.com/i-rebuilt-our-go-apis-to-stop-breaking-clients-heres-what-happened-78e15b00defa"&gt;Go API의 필드 변경과 기존 클라이언트 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="무엇을-유지하고-언제-없앨까"&gt;무엇을 유지하고 언제 없앨까&lt;/h2&gt;
+&lt;p&gt;기존 응답을 읽는 클라이언트 표본으로 새 응답을 재생해 봅니다. 이어서 구버전이 보내는 요청을 새 서버에 넣고, 실패 시 예전 오류 코드와 재시도 조건도 유지되는지 봅니다. 옛 필드를 제거하기 전에는 아직 읽는 클라이언트가 있는지 측정할 방법과 지원 종료 기준이 있어야 합니다. 측정할 수 없는 호출자를 임의로 ‘모두 전환됨’으로 처리하면 호환 기간이 사실상 추측이 됩니다.&lt;/p&gt;
+&lt;p&gt;병행 변경과 점진적 API 배포에 관한 아래 두 주소는 본문 열람이 제한돼 관련 원문으로만 남깁니다. &lt;a href="https://medium.com/@milwojarski/make-backward-incompatible-changes-backward-compatible-parallel-changes-deferred-changes-35b80881f2fa"&gt;병행 변경·지연 변경 패턴 · 본문 미확인&lt;/a&gt; · &lt;a href="https://medium.com/@yilialinn.api7/how-to-deal-with-uncertainties-in-api-deployment-2910169cef2f"&gt;API 배포의 불확실성 · 본문 미확인&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>DB 컬럼을 바꿀 때 구버전은 무엇을 읽고 쓸까?</title>
+        <link>https://expiator8.github.io/p/database-change-compatibility-window/</link>
+        <pubDate>Thu, 22 Oct 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/database-change-compatibility-window/</guid>
+        <description>&lt;p&gt;대여 기간을 ‘일’에서 ‘시간’으로 바꾼다고 합시다. 컬럼 이름만 바꾸면 구버전은 조회에 실패합니다. 같은 숫자 컬럼을 재사용하면서 단위만 바꾸면 더 알아채기 어렵습니다. 쿼리는 성공해도 이틀이라는 기간이 두 시간으로 읽힐 수 있습니다.&lt;/p&gt;
+&lt;h2 id="두-표현이-함께-사는-기간"&gt;두 표현이 함께 사는 기간&lt;/h2&gt;
+&lt;p&gt;새 컬럼을 추가하고 신버전이 두 값을 일관되게 기록하도록 배포합니다. 이전 쓰기 경로가 남아 있는 동안에는 새 값이 최신이라는 보장이 없습니다. 옛 버전과 배치가 모두 교체된 뒤 누락 행을 채우고, 기존 일수가 새 시간 수와 일치하는지 확인한 다음 읽기를 전환합니다. 시간 단위의 새 값이 온전한 일수로 표현되지 않는다면, 옛 버전으로 되돌릴 수 있는 마지막 지점이 어디인지도 미리 정해야 합니다. &lt;a href="https://medium.com/codex/zero-downtime-database-migration-in-laravel-changing-your-schema-on-a-live-production-database-6f82aa8b6343"&gt;Laravel의 확장·수축 마이그레이션 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@theturtlecode/zero-downtime-database-migrations-how-to-change-a-production-schema-without-breaking-your-spring-457146b12fe2"&gt;Spring Boot와 구버전 호환 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/codex/zero-downtime-database-migrations-change-a-production-schema-without-breaking-your-app-24512fc27232"&gt;호환 기간과 분할 백필 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="실제-부하에서-무엇이-기다리는가"&gt;실제 부하에서 무엇이 기다리는가&lt;/h2&gt;
+&lt;p&gt;과거 데이터를 한 트랜잭션으로 모두 고치면 잠금을 오래 잡고 실패 시 같은 일을 다시 해야 할 수 있습니다. 작은 범위로 진행률을 기록하면서 실행하고, 최신 쓰기를 덮어쓰지 않는 조건을 둡니다. 열 추가 자체가 짧은 작업이어도 이미 긴 트랜잭션이 잠금을 잡고 있다면 대기열이 생길 수 있습니다. 여러 운영 사례에서 말하는 ‘중단 없음’은 사용자가 체감하는 지연과 오류까지 측정해야 확인할 수 있는 목표입니다. &lt;a href="https://levelup.gitconnected.com/zero-downtime-database-migrations-how-to-alter-50m-row-tables-without-locking-production-e179ce9dc23a"&gt;큰 테이블의 잠금 대기와 백필 · 미리보기&lt;/a&gt; · &lt;a href="https://javascript.plainenglish.io/zero-downtime-database-migrations-the-strategy-that-stopped-waking-me-up-at-night-e9e1f4e101b9"&gt;운영 중 변경 실패를 분석한 사례 · 미리보기&lt;/a&gt; · &lt;a href="https://mdjamilkashemporosh.medium.com/zero-downtime-database-migration-how-to-change-the-engine-while-the-plane-is-flying-f4f4a86804c0"&gt;서비스를 유지하면서 데이터 옮기기 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;서로 다른 개발·운영 DB에 같은 이력을 적용하고 어느 시점에 실패했는지 남기는 배포 흐름도 중요합니다. 코드 환경만 되돌릴 수 있어도 변경한 데이터나 단위의 의미까지 저절로 복구되지는 않습니다. PostgreSQL 새 기능 소개는 글이 전제로 삼은 버전과 운영 버전, 실제 잠금 동작을 대조해 읽습니다. &lt;a href="https://medium.com/@usman_qb/ship-database-changes-safely-a-zero-downtime-dev-to-prod-migration-pipeline-with-next-js-3c1d7b244e3e"&gt;Drizzle·Prisma Postgres 변경 이력 전달&lt;/a&gt; · &lt;a href="https://githubdaily.medium.com/postgresql-19-coming-soon-maintain-200gb-tables-with-zero-downtime-new-features-at-a-glance-50f15a77cc49"&gt;PostgreSQL 변경과 큰 테이블 유지보수 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="행-수가-같아도-실패일-수-있다"&gt;행 수가 같아도 실패일 수 있다&lt;/h2&gt;
+&lt;p&gt;클러스터를 옮길 때는 노드 건강 상태와 복제 진행률을 별도로 관찰합니다. 데이터 플랫폼의 검증에는 읽기 권한, 증분 처리가 따라잡은 시각, 사용자가 보는 집계 결과도 포함됩니다. 예를 들어 대여 건수가 같아도 총 대여 시간이 틀렸다면 전환을 끝낼 수 없습니다. &lt;a href="https://medium.com/hepsiburadatech/zero-downtime-cluster-migration-in-apache-cassandra-6276cc47e2a2"&gt;Cassandra 클러스터의 운영체제 전환 · 미리보기&lt;/a&gt; · &lt;a href="https://pub.towardsai.net/the-7-step-databricks-migration-checklist-every-data-team-needs-before-cutover-95c6f72ade27"&gt;Databricks 전환 전 업무 지표 검증&lt;/a&gt; · &lt;a href="https://anandtripathi5.medium.com/upgrading-postgresql-with-zero-downtime-using-blue-green-deployment-in-rds-5b60363c3239"&gt;RDS PostgreSQL 블루·그린 업그레이드 · 미리보기&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>블루·그린 배포에서 전환 버튼을 누르기 전에</title>
+        <link>https://expiator8.github.io/p/blue-green-release-evidence/</link>
+        <pubDate>Thu, 22 Oct 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/blue-green-release-evidence/</guid>
+        <description>&lt;p&gt;서로 다른 배포 두 개에서 한쪽은 ‘파랑’, 다른 쪽은 ‘초록’이라고 응답하게 만들어 봅니다. 테스트 요청은 초록에, 일반 요청은 파랑에 도착합니다. 이제 트래픽을 초록으로 바꿀 때 무엇이 검증된 셈일까요?&lt;/p&gt;
+&lt;h2 id="실행-중인-버전과-요청이-도착하는-버전"&gt;실행 중인 버전과 요청이 도착하는 버전&lt;/h2&gt;
+&lt;p&gt;Kubernetes에서는 두 버전의 파드를 동시에 띄워 두고 Service가 선택하는 레이블을 바꿀 수 있습니다. Minikube 예제 두 편은 같은 이름의 기법을 다른 작성자의 실습으로 보여 줍니다. 전환 뒤 새 요청이 초록에 도착했는지와 전환 전에 맺어진 연결이 어떻게 끝났는지는 별도로 관찰해야 합니다. &lt;a href="https://blog.devops.dev/how-to-implement-blue-green-deployments-in-kubernetes-using-minikube-a494910c0474"&gt;Usama Malik의 Minikube 실습 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@imafzal/how-to-implement-blue-green-deployments-in-kubernetes-using-minikube-0809ca1c6031"&gt;Muhammad Afzal의 Minikube 실습 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Argo Rollouts의 블루·그린 방식과 Argo CD로 배포 설정을 동기화하면서 선택자를 전환하는 방법은 관리하는 대상이 다릅니다. 현재 서비스와 미리보기 서비스가 어느 버전을 가리키는지 기록하면 관측 결과를 되짚기 쉽습니다. Kubernetes의 트래픽 전환을 다룬 별도의 저장 주소는 본문을 확인하지 못했습니다. &lt;a href="https://medium.com/kotaicode/blue-green-deployments-in-kubernetes-using-argo-rollouts-b90d5615969f"&gt;Argo Rollouts의 블루·그린 배포 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/curious-devs-corner/argo-cd-blue-green-deployments-in-kubernetes-full-guide-33510e467c8e"&gt;Argo CD와 레이블 전환 · 미리보기&lt;/a&gt; · &lt;a href="https://shivanksingh01.medium.com/blue-green-deployments-in-kubernetes-how-traffic-switches-without-downtime-58b50e859673"&gt;Kubernetes 트래픽 전환 원문 · 본문 미확인&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="검사-결과로-알-수-있는-것"&gt;검사 결과로 알 수 있는 것&lt;/h2&gt;
+&lt;p&gt;CI 플랫폼을 갈아타는 동안에는 애플리케이션 코드가 같아도 빌드·테스트·배포 권한이 달라질 수 있습니다. Pipedrive 사례에서는 CI를 옮기면서 파이프라인의 어느 단계에서 작업 완료를 확인할지도 다시 정합니다. 검사가 초록이어도 어떤 결함을 잡을 수 있는지는 다른 문제입니다. PIT의 변이 테스트는 조건 등을 바꾼 프로그램에서 기존 테스트가 실제로 실패하는지 살핍니다. 변경 범위 위주로 돌리는 방식은 대기 시간을 줄이는 대신 검사한 범위를 명시해야 합니다. &lt;a href="https://medium.com/pipedrive-engineering/all-aboard-the-github-actions-express-pipedrives-big-ci-cd-switch-part-2-fcacf834afd2"&gt;Pipedrive의 GitHub Actions 전환&lt;/a&gt; · &lt;a href="https://medium.com/trendyol-tech/pit-mutation-testing-on-ci-cd-pipeline-1298f355bae5"&gt;변경 코드에 대한 PIT 변이 테스트&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;데이터 작업을 배포했다면 잡 정의 갱신과 그 잡이 올바른 데이터를 만든 시점을 구분합니다. 테스트 버전이 실제 저장소에 기록할 수 있는 경우에는 트래픽을 예전 버전으로 돌려도 이미 쓴 값은 사라지지 않습니다. 따라서 배포 승인에는 준비 상태 확인, 독립된 시험 요청, 롤백 후에도 유지해야 할 데이터 조건을 따로 둡니다. &lt;a href="https://medium.com/databrickscommunity/databricks-dabs-ci-cd-4-ways-to-automate-your-deployments-6a732d9e928c"&gt;Databricks 배포 이후 잡 실행 · 미리보기&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>ECS 배포에서 IAM 역할을 고르는 기준</title>
+        <link>https://expiator8.github.io/p/ecs-iam-roles/</link>
+        <pubDate>Thu, 15 Oct 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/ecs-iam-roles/</guid>
+        <description>&lt;p&gt;보고서를 만드는 프로그램에 S3 쓰기 권한을 줬는데 앱은 여전히 접근 거부를 받습니다. 정책의 동작과 객체 범위가 정확해도 그 정책을 어느 역할에 붙였는지에 따라 결과가 달라집니다. 실패한 AWS API를 누가 호출했는지부터 살펴봅니다.&lt;/p&gt;
+&lt;h2 id="배포할-때-시작할-때-실행-중일-때"&gt;배포할 때, 시작할 때, 실행 중일 때&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;시점&lt;/th&gt;
+&lt;th&gt;AWS를 호출하는 주체&lt;/th&gt;
+&lt;th&gt;필요한 권한의 예&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;새 버전을 배포할 때&lt;/td&gt;
+&lt;td&gt;CI에서 임시 자격 증명을 받은 배포 역할&lt;/td&gt;
+&lt;td&gt;이미지 업로드, 태스크 정의 등록과 서비스 갱신&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;태스크를 띄울 때&lt;/td&gt;
+&lt;td&gt;ECS 에이전트가 사용하는 태스크 실행 역할&lt;/td&gt;
+&lt;td&gt;사설 이미지 가져오기, 시작 시 비밀값 읽기, 로그 보내기&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;보고서를 저장할 때&lt;/td&gt;
+&lt;td&gt;컨테이너 안의 코드가 사용하는 태스크 역할&lt;/td&gt;
+&lt;td&gt;결과를 저장할 S3 객체 경로에 쓰기&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;두 번째 행의 실행 역할에 객체 쓰기 권한을 추가해도 세 번째 행의 프로그램에는 그 자격 증명이 전달되지 않습니다. 반대로 컨테이너가 시작되기 전에 이미지 인증이 실패했다면 앱의 태스크 역할을 넓혀도 해결되지 않습니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html"&gt;ECS 태스크 실행 역할&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="ci가-역할을-맡는-과정"&gt;CI가 역할을 맡는 과정&lt;/h2&gt;
+&lt;p&gt;GitHub Actions에서 OIDC를 쓰면 작업이 발급받은 토큰을 AWS STS의 임시 자격 증명으로 교환합니다. 역할의 &lt;strong&gt;신뢰 정책&lt;/strong&gt;에는 어느 발급자와 토큰을 받아들일지 적습니다. 예를 들어 대상 서비스(&lt;code&gt;aud&lt;/code&gt;)와 허용할 저장소·브랜치 또는 배포 환경(&lt;code&gt;sub&lt;/code&gt;)을 제한합니다. &lt;strong&gt;권한 정책&lt;/strong&gt;에는 그 역할을 맡은 뒤 호출할 동작과 대상을 적습니다. 워크플로의 &lt;code&gt;id-token: write&lt;/code&gt;는 토큰을 요청하는 데 쓰이며, 실제 배포 범위는 AWS 쪽 역할이 정합니다. &lt;a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"&gt;GitHub Actions와 AWS의 OIDC 연동&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="설정값의-수명도-확인하기"&gt;설정값의 수명도 확인하기&lt;/h2&gt;
+&lt;p&gt;Secrets Manager의 값을 ECS가 컨테이너 환경변수에 넣으면 그 값은 시작할 때 정해집니다. 저장된 비밀을 교체했다면 실행 중인 프로세스가 언제 새 값으로 바뀌는지도 확인합니다. 이 방식에서는 새 태스크를 시작해야 새 값이 들어갑니다. 설정을 검증하는 로그는 필요한 항목의 이름과 누락 여부만 기록하면 됩니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html"&gt;ECS 환경변수에 Secrets Manager 값 주입하기&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>S3에 올린 영상은 언제 재생할 수 있을까</title>
+        <link>https://expiator8.github.io/p/s3-media-events/</link>
+        <pubDate>Wed, 30 Sep 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/s3-media-events/</guid>
+        <description>&lt;p&gt;강의 영상을 올린 직후에는 원본이 저장돼 있어도 저해상도 재생 파일은 아직 없을 수 있습니다. 업로드 요청 하나로 시작하지만, 화면에 ‘재생 가능’이라고 표시할 근거는 그보다 뒤에 생깁니다.&lt;/p&gt;
+&lt;h2 id="브라우저가-올릴-수-있는-조건"&gt;브라우저가 올릴 수 있는 조건&lt;/h2&gt;
+&lt;p&gt;서버가 특정 객체에 대해 유효 시간이 짧은 서명된 PUT URL을 발급하면 브라우저는 그 URL로 원본을 보낼 수 있습니다. 이때 서명한 역할에는 해당 객체에 대한 쓰기 권한이 필요합니다. 버킷에는 브라우저가 보내는 출처, 메서드, 요청 헤더에 맞는 CORS 규칙도 필요합니다. 서명과 CORS는 각각 확인합니다. 버킷을 공개로 바꿔도 허용되지 않은 출처의 사전 요청은 해결되지 않습니다. &lt;a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html"&gt;S3 CORS 구성 요소&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="같은-업로드를-두-번-통보받아도-한-번-처리하기"&gt;같은 업로드를 두 번 통보받아도 한 번 처리하기&lt;/h2&gt;
+&lt;p&gt;S3의 객체 생성 이벤트는 한 번 이상 전달될 수 있고 도착 순서도 보장되지 않습니다. 입력과 출력에 서로 다른 접두사를 쓰고, 입력 쪽에만 알림을 설정하면 변환 결과가 다시 변환을 일으키는 순환을 끊을 수 있습니다. S3 버전 관리를 쓴다면 객체 키와 버전 ID를 함께 기록해 같은 이름으로 다시 올린 원본도 구별합니다. &lt;a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html"&gt;S3 이벤트의 대상과 전달 순서&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;SQS의 가시성 제한 시간 동안에는 수신한 메시지가 보통 다른 소비자에게 보이지 않습니다. 표준 큐에서는 이 시간 안에도 드물게 중복 전달될 수 있습니다. 작업을 끝내기 전에 제한 시간이 지나거나 성공을 기록한 직후 프로세스가 종료돼도 같은 입력을 다시 볼 수 있습니다. 입력 버전별 작업을 하나만 등록하고 이미 등록된 요청은 기존 작업에 연결해야 합니다. 메시지를 삭제하는 시점은 적어도 다음 단계에서 작업을 이어 갈 수 있도록 접수 결과를 저장한 뒤입니다. &lt;a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"&gt;SQS 메시지 가시성 제한 시간&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="재생-버튼을-켜는-기준"&gt;재생 버튼을 켜는 기준&lt;/h2&gt;
+&lt;p&gt;변환 요청을 MediaConvert에 보내며 받은 작업 ID를 저장합니다. 접수 직후에는 화면에 ‘처리 중’을 표시합니다. EventBridge로 받은 &lt;code&gt;COMPLETE&lt;/code&gt;가 현재 입력 버전의 작업과 일치하면 결과 경로를 저장하고 재생 버튼을 엽니다. &lt;code&gt;ERROR&lt;/code&gt;일 때는 실패한 작업 ID와 오류 코드를 남깁니다. 사용자가 영상을 교체한 뒤 예전 작업의 완료 알림이 늦게 도착하더라도 현재 버전의 결과를 덮어쓰지 않게 됩니다. &lt;a href="https://docs.aws.amazon.com/mediaconvert/latest/ug/mediaconvert_event_list.html"&gt;MediaConvert 작업 상태 이벤트&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>마지막 좌석을 두 사람이 동시에 예약하면</title>
+        <link>https://expiator8.github.io/p/storage-concurrency-and-cost/</link>
+        <pubDate>Mon, 07 Sep 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/storage-concurrency-and-cost/</guid>
+        <description>&lt;p&gt;좌석이 하나 남았다는 응답을 두 고객이 동시에 받았습니다. 화면을 자주 갱신해도 두 사람이 동시에 예약을 확정할 수 있는 문제는 해결되지 않습니다. 티켓 판매 예제에서 쟁점은 목록이 얼마나 빨리 보이느냐와, 마지막 좌석의 소유자를 어디서 확정하느냐로 나뉩니다. &lt;a href="https://codefarm0.medium.com/building-a-ticketing-system-concurrency-locks-and-race-conditions-182e0932d962"&gt;티켓 판매의 경합과 잠금 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="데이터가-바뀌는-바로-그-순간"&gt;데이터가 바뀌는 바로 그 순간&lt;/h2&gt;
+&lt;p&gt;잔여 수가 양수인 경우에만 하나 줄이는 조건부 갱신이라면, 갱신한 행 수가 0인 요청에는 이미 소진됐다는 결과를 줄 수 있습니다. 이미 읽은 문서를 수정하는 화면은 읽을 때 본 버전이 여전히 최신인지 저장 시점에 검사할 수도 있습니다. 같은 레코드에 업데이트가 몰리는 빈도와 실패한 요청을 다시 처리할 수 있는지가 판단 기준입니다. 두 담당자가 같은 항목을 고치는 상황을 제시한 글이 이 차이를 보여 줍니다. &lt;a href="https://blog.stackademic.com/junior-devs-rely-on-pessimistic-locks-senior-devs-prefer-optimistic-or-atomic-sql-heres-exactly-6177e3569355"&gt;낙관적 잠금과 원자적 갱신 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;연결 풀은 DB에 들어갈 동시 연결 수를 제어합니다. 풀을 키운다고 좌석이 늘거나 같은 행을 두 번 갱신할 수 있는 것은 아닙니다. 여러 프로세스의 풀을 합한 최대치와 실제 쿼리 대기를 함께 봅니다. 저장된 풀 설정 원문은 본문을 확인하지 못해 특정 권장값과 효과 수치는 인용하지 않습니다. &lt;a href="https://rizqimulki.com/%EF%B8%8F-the-connection-pool-setting-that-prevents-99-of-database-crashes-according-to-real-data-c12e796f7f73"&gt;DB 연결 풀 설정에 관한 원문 · 본문 미확인&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="어떤-질문에-답할-자료를-저장할-것인가"&gt;어떤 질문에 답할 자료를 저장할 것인가&lt;/h2&gt;
+&lt;p&gt;이미 팔린 좌석인지 확인하는 조회, 앞에서부터 몇 개를 가져오는 조회, 판매량 순으로 공연을 나열하는 조회는 접근 방식이 다릅니다. 자료구조 입문 글처럼 먼저 어떤 연산을 자주 할지 적어 보면, 반복 조회를 위해 중복 데이터를 유지할 만큼 읽기 비용이 큰지 판단하기 쉽습니다. JOIN의 비용을 다룬 사례도 실행 계획, 반환 행 수, 갱신 시 추가 비용까지 재현해야 다른 데이터에 적용할 수 있습니다. &lt;a href="https://medium.com/@noahblogwriter2025/the-12-data-structures-every-developer-should-master-before-an-interview-a5be06a5c71d"&gt;문제에 맞는 자료구조 선택 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@Krishnajlathi/forget-sql-joins-these-4-patterns-made-my-queries-10x-faster-c1b052598ba0"&gt;여러 테이블을 결합하는 조회의 비용 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;엔진 선택에서도 측정 조건을 유지해야 합니다. 같은 읽기·쓰기 비율과 일관성 요구, 인덱스, 백업·복구 조건으로 가격과 지연을 비교합니다. PostgreSQL 18의 변경을 다룬 글은 버전을 바꾼 뒤에도 같은 조건에서 다시 측정해야 한다는 질문을 더해 줍니다. &lt;a href="https://medium.com/@maahisoft20/postgres-18-arrives-7-features-that-will-change-your-stack-bc35f79fbe78"&gt;PostgreSQL 18의 성능 변화 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;다음 두 주소는 같은 저자가 문서형 DB와 관계형 DB의 용도 및 운영 비용을 비교한 글입니다. 본문을 확인하지 못해 금액이나 어느 제품이 유리하다는 결론을 근거로 쓰지 않았습니다. &lt;a href="https://medium.com/@ArkProtocol1/mongodbs-only-use-case-is-developers-who-don-t-understand-postgresql-d9d1130dbf80"&gt;MongoDB와 PostgreSQL의 사용 사례 · 본문 미확인&lt;/a&gt; · &lt;a href="https://medium.com/@ArkProtocol1/mongodb-charged-us-94k-month-postgresql-does-it-for-free-f1a521dff245"&gt;MongoDB와 PostgreSQL의 운영비 비교 · 본문 미확인&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>Spring 서비스의 실패는 어느 계층에서 다룰까?</title>
+        <link>https://expiator8.github.io/p/spring-error-boundary/</link>
+        <pubDate>Mon, 07 Sep 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/spring-error-boundary/</guid>
+        <description>&lt;p&gt;도서 대출을 요청했더니 서버에서 오류 응답이 돌아왔습니다. 이미 대출된 책이라 거절한 경우와 DB 연결이 끊긴 경우를 같은 문구로 돌려주면, 이용자도 운영자도 다음 행동을 고를 수 없습니다.&lt;/p&gt;
+&lt;h2 id="처리할-수-있는-위치에서-예외를-읽기"&gt;처리할 수 있는 위치에서 예외를 읽기&lt;/h2&gt;
+&lt;p&gt;대출 규칙을 판단하는 코드는 ‘지금 빌릴 수 없음’을 설명할 수 있습니다. 연결이 끊겼다는 예외를 받은 저장소는 그 사유만으로 책이 없었다고 판단할 수 없습니다. 모든 예외를 포괄적으로 잡아 빈 결과로 바꾸면 두 경우가 합쳐집니다. Java 예외 처리 글의 공개 부분도 넓은 catch와 삼켜진 예외가 실패의 의미를 흐리는 사례에서 시작합니다. &lt;a href="https://blog.stackademic.com/99-of-java-developers-get-exception-handling-wrong-heres-what-senior-devs-do-instead-0377133e06cd"&gt;Java의 예외 처리와 오류 은폐 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;계층은 이런 판단이 어디에 있어야 하는지 알려 주어야 합니다. 서비스 클래스가 입력 해석, 대출 규칙, 응답 작성까지 모두 맡으면 규칙을 바꿔도 웹 의존성이 따라옵니다. 제안된 구조를 평가할 때에는 호출을 한 번 더 감싸는 것만으로 해결되는지보다, 예외가 원래 의미를 보존한 채 필요한 지점까지 도착하는지를 봅니다. &lt;a href="https://blog.stackademic.com/junior-devs-use-service-senior-devs-use-these-6-spring-boot-layering-patterns-instead-e36074e1999b"&gt;큰 Spring 서비스의 책임 분리 · 미리보기&lt;/a&gt; · &lt;a href="https://blog.stackademic.com/stop-writing-crud-apis-5-advanced-spring-boot-patterns-that-impress-in-code-reviews-7a6ff72032d5"&gt;기본 CRUD 이후의 Spring 설계 질문 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="저장소에-무엇을-물을지-먼저-정하기"&gt;저장소에 무엇을 물을지 먼저 정하기&lt;/h2&gt;
+&lt;p&gt;대출 확정과 검색 페이지는 같은 데이터를 보더라도 필요한 답이 다릅니다. 전자는 지금 이 책을 내줘도 되는지, 후자는 여러 책의 제목과 대출 가능 여부를 빠르게 표시할 수 있는지 묻습니다. 두 경로의 읽기 모양이 다르면 반환 타입이나 조회식도 달라질 수 있습니다. Spring Data JPA 저장소 패턴에 관한 저장 주소는 본문을 확인하지 못해 관련 원문 안내로 남깁니다. &lt;a href="https://blog.stackademic.com/junior-devs-use-jparepository-senior-devs-use-these-6-data-access-patterns-instead-d743ecfe21e5"&gt;Spring Data JPA의 데이터 접근 패턴 · 본문 미확인&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>목록 API를 처음 쓰는 사람에게 무엇을 약속할까?</title>
+        <link>https://expiator8.github.io/p/api-shapes-and-pagination/</link>
+        <pubDate>Mon, 07 Sep 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/api-shapes-and-pagination/</guid>
+        <description>&lt;p&gt;강연 자료 목록 API를 처음 사용하는 개발자가 원하는 것은 단순합니다. 무엇을 요청해야 첫 페이지를 받는지, 어떤 값을 보내야 다음 페이지로 가는지, 자료가 사라졌을 때 어떻게 해야 하는지 알고 싶습니다. API 사용 경험을 다룬 글은 좋은 설명과 예제가 이런 통합 시간을 줄이는 데서 출발합니다. &lt;a href="https://javascript.plainenglish.io/design-your-api-like-a-senior-engineer-9db7da681a92"&gt;클라이언트가 쉽게 통합할 수 있는 API&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="페이지를-넘기면-어떤-데이터가-이어지는가"&gt;페이지를 넘기면 어떤 데이터가 이어지는가&lt;/h2&gt;
+&lt;p&gt;목록에 새 강연이 추가되는 동안 페이지 번호만 증가시키면 같은 자료가 다시 보이거나 일부가 빠질 수 있습니다. 커서 방식에서는 정렬 기준과 동점 해소 키를 함께 정하고 마지막 항목 이후부터 읽습니다. 개수 제한보다 한 건 더 읽어 다음 페이지 유무를 판단하는 NestJS 예시가 이 계약을 서버 쪽 조회까지 따라갑니다. 임의의 페이지로 바로 이동하는 기능이 중요한 화면은 오프셋의 사용성도 함께 고려합니다. &lt;a href="https://medium.com/@Modexa/pagination-in-nestjs-fast-pages-happy-users-812d8d457c7f"&gt;NestJS의 안정된 정렬과 커서&lt;/a&gt; · &lt;a href="https://blog.stackademic.com/like-a-senior-api-pagination-101-5d0382c7d79c"&gt;페이지 번호와 커서의 차이 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="같은-요청을-두-번-보내도-되는가"&gt;같은 요청을 두 번 보내도 되는가&lt;/h2&gt;
+&lt;p&gt;자료 등록 버튼을 눌렀는데 응답이 유실되면 클라이언트는 같은 등록을 다시 보낼 수 있습니다. 이때 서버가 같은 의도를 알아볼 방법과, 오래된 편집 화면이 최신 내용을 덮어쓰지 않게 할 조건을 정의합니다. REST 설계 연재는 멱등성·ETag·필드 선택을 다룬 뒤 의존 서비스 실패까지 질문을 넓힙니다. 깊게 중첩된 JSON의 일부만 필요한 경우에도 어떤 정보를 항상 반환하는지 문서로 고정해 두는 편이 낫습니다. &lt;a href="https://blog.stackademic.com/stop-designing-rest-apis-like-a-mid-level-dev-4advanced-patterns-senior-engineers-use-instead-c8ecbd116b27"&gt;REST 계약 설계 1편 · 미리보기&lt;/a&gt; · &lt;a href="https://blog.stackademic.com/stop-designing-rest-apis-like-a-mid-level-dev-4advanced-patterns-senior-engineers-use-instead-1990a61f2df6"&gt;REST 계약 설계 2편 · 미리보기&lt;/a&gt; · &lt;a href="https://codingplainenglish.medium.com/stop-using-json-like-this-senior-dev-tips-inside-86f1c1702410"&gt;JSON 중첩과 값의 표현 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;몇백 MB인 강연 영상을 같은 API 서버가 끝까지 중계할 필요는 없습니다. 서버가 업로드할 객체와 허용할 작업을 결정하고 서명 URL을 발급하면, 클라이언트는 저장소로 직접 보낼 수 있습니다. API 서버가 요청을 승인한 시점과 파일 업로드가 끝난 시점은 별개이므로, 목록에 다운로드 가능으로 표시할 근거도 따로 정합니다. &lt;a href="https://medium.com/@priyasrivastava18official/system-design-pattern-handling-large-blobs-with-presigned-urls-the-secret-sauce-behind-0e73f4adbe63"&gt;서명 URL로 큰 파일 전송하기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="인터페이스를-처음-만든다면"&gt;인터페이스를 처음 만든다면&lt;/h2&gt;
+&lt;p&gt;처음 설계할 때는 접근할 &lt;strong&gt;자원&lt;/strong&gt;, 가능한 &lt;strong&gt;동작&lt;/strong&gt;, 생길 수 있는 &lt;strong&gt;오류&lt;/strong&gt;, 재시도했을 때의 &lt;strong&gt;결과&lt;/strong&gt;를 작은 표로 적어 봅니다. HTTP의 의미를 익히는 글, DB 테이블에서 곧바로 경로 이름을 정하는 관행을 짚는 글, 프로토콜과 인증·권한까지 다루는 발표는 이 표에서 서로 다른 칸을 점검하게 해 줍니다. &lt;a href="https://medium.com/@kanishks772/i-asked-senior-engineers-how-they-mastered-apis-they-all-mentioned-these-topics-14175ac62fa0"&gt;API 학습에서 먼저 볼 HTTP 기초 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@kanishks772/8-rest-api-design-rules-that-separate-senior-engineers-from-beginners-799245cdb674"&gt;테이블과 API 리소스 모델 · 미리보기&lt;/a&gt; · &lt;a href="https://levelup.gitconnected.com/how-to-design-apis-like-a-senior-engineer-rest-graphql-auth-security-e6dec6cf718f"&gt;REST·GraphQL과 인가 설계&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;리소스와 하위 리소스에 관한 아래 글과 별도의 API 설계 글은 원문을 확인하지 못했습니다. 마지막 링크는 같은 주제를 다루는 저자의 공개 글 목록입니다. &lt;a href="https://medium.com/@habib11wahid/junior-devs-write-rest-apis-4-patterns-senior-devs-use-to-design-resources-and-sub-resources-bceb1058c602"&gt;리소스와 하위 리소스 설계 · 본문 미확인&lt;/a&gt; · &lt;a href="https://medium.com/skillstuff/how-to-design-apis-like-a-senior-engineer-d0fd4fc01419"&gt;API 설계 원문 · 본문 미확인&lt;/a&gt; · &lt;a href="https://medium.com/@habib11wahid"&gt;HabibWahid의 글 목록 · 저자 목록&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>데이터가 커질 때 무엇부터 나눌까</title>
+        <link>https://expiator8.github.io/p/scaling-data-services/</link>
+        <pubDate>Wed, 26 Aug 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/scaling-data-services/</guid>
+        <description>&lt;p&gt;처리가 느릴 때 서버를 늘리기 전에 어떤 자원이 먼저 소진되는지 기록합니다. 파일 하나가 메모리보다 큰지, 처리기가 네트워크 응답을 기다리는지, 저장소의 검색이 병목인지에 따라 나눌 대상이 달라집니다.&lt;/p&gt;
+&lt;h2 id="데이터와-처리-단위"&gt;데이터와 처리 단위&lt;/h2&gt;
+&lt;p&gt;한 레코드씩 읽거나 제한된 배치로 묶으면 전체 입력을 메모리에 올릴 필요가 없습니다. 이미 처리한 레코드를 기록하면 오류 뒤에 어디서 이어갈지도 정할 수 있습니다. &lt;a href="https://medium.com/@sarveshkhamkar321/i-have-a-10gb-csv-file-and-only-512mb-ram-the-interview-question-that-stumped-me-f5c5c0994d3a"&gt;메모리보다 큰 CSV 처리&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;여러 작업을 번갈아 진행하는 것, 실제로 동시에 실행하는 것, 결과를 기다리는 동안 제어를 돌려주는 것은 구분할 수 있습니다. 네트워크 대기와 CPU 계산을 따로 측정해야 할 이유입니다. &lt;a href="https://code.likeagirl.io/concurrency-parallelism-async-47312e0be553"&gt;동시성·병렬성·비동기 처리 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;기존 관계형 DB와 같은 곳에서 임베딩을 검색할 수 있게 하는 pgvector를 전용 저장소와 비교한 글입니다. 자료형과 인덱스가 제공되더라도 필요한 재현율과 응답 시간은 보유한 데이터로 측정해야 합니다. &lt;a href="https://medium.com/@ArkProtocol1/the-new-postgres-feature-that-just-killed-the-vector-database-hype-cycle-556146ed5961"&gt;PostgreSQL 벡터 검색 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="서비스를-나눌-때-생기는-작업"&gt;서비스를 나눌 때 생기는 작업&lt;/h2&gt;
+&lt;p&gt;프로세스 안의 호출을 네트워크 너머로 옮기면 직렬화, 시간 초과 처리, 서비스 간 추적까지 필요합니다. 실제로 독립 확장이 필요한 기능부터 찾는 편이 판단하기 쉽습니다. &lt;a href="https://medium.com/@yashbatra11111/how-netflix-accidentally-proved-monoliths-scale-better-than-microservices-f2d66f0a0bb5"&gt;모놀리스와 서비스 경계 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Kubernetes 운영에 드는 구성과 유지보수 비용을 지적하는 의견입니다. 작은 서비스를 올리는 팀이라면 장애 원인을 찾고 설정을 갱신할 사람의 시간도 계산에 넣습니다. &lt;a href="https://medium.com/the-tech-notes/kubernetes-is-officially-doomed-and-linus-torvalds-warned-us-6f0532202ee8"&gt;컨테이너 오케스트레이션 비용 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;다중 노드 클러스터에 GitOps, 비밀 관리, 관측 도구를 붙인 실습 회고입니다. 배포 명령이 성공한 뒤 장애 원인을 추적할 수 있는지도 별도의 결과로 확인합니다. &lt;a href="https://medium.com/@yawgyamfiprempeh27/i-built-a-production-grade-kubernetes-platform-in-48-hours-db5629fba0e3"&gt;Kubernetes 구축 회고&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;요청 하나가 많은 대상에 알림을 보낼 때는 애플리케이션·저장소·외부 발송 업체 각각의 처리 한도가 다릅니다. 접수량과 실제 전송 속도를 구분합니다. &lt;a href="https://codefarm0.medium.com/system-design-interview-how-would-you-send-1-million-notifications-without-overwhelming-your-5a59b723127d"&gt;대량 알림 전송 설계 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;데이터가 쌓인 뒤 기본키 인덱스를 사용하는 같은 쿼리의 지연이 커진 사례입니다. 실행 계획과 버퍼 읽기 수를 먼저 비교해야 키 형식 변경이 실제 문제를 해결할지 판단할 수 있습니다. &lt;a href="https://medium.com/@ArkProtocol1/after-3-years-and-200m-rows-i-finally-stopped-using-uuids-as-primary-keys-36f1f48f291b"&gt;UUID 기본키와 저장 비용 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>검색할 자료와 미리 정리할 지식을 고르는 기준</title>
+        <link>https://expiator8.github.io/p/retrieval-memory-and-wikis/</link>
+        <pubDate>Wed, 26 Aug 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/retrieval-memory-and-wikis/</guid>
+        <description>&lt;p&gt;처음 읽는 보고서에서 한 문장을 찾는 일과, 매주 여러 보고서의 같은 지표를 비교하는 일은 다른 작업입니다. 첫 경우에는 최신 원문을 찾는 경로가 짧아야 합니다. 두 번째에는 이미 확인한 정의와 비교 기준을 저장해 두는 편이 반복 작업을 줄일 수 있습니다.&lt;/p&gt;
+&lt;h2 id="질문할-때-찾기와-미리-정리하기"&gt;질문할 때 찾기와 미리 정리하기&lt;/h2&gt;
+&lt;p&gt;같은 문서에 비슷한 질문을 해도 매 세션 처음부터 문맥을 쌓아야 했던 사례를 소개합니다. 다시 쓸 해석이 있는지에 따라 저장할 단위를 바꿀 수 있습니다. &lt;a href="https://ai.plainenglish.io/rag-is-dead-karpathys-llm-wiki-is-the-future-project-explained-2ae6541616cb"&gt;반복되는 문서 질의&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;여러 자료를 종합하는 리서치와 책을 이어 읽는 사례로 축적된 페이지가 필요한 경우를 살펴봅니다. 원문 한 곳을 찾는 검색의 효용까지 이 비교로 사라지지는 않습니다. &lt;a href="https://pub.towardsai.net/andrej-karpathy-killed-rag-or-did-he-the-llm-wiki-pattern-7824d876e790"&gt;RAG와 위키에 어울리는 작업&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;문서를 찾아오는 것, 관련 정보를 유지하는 것, 그 정보로 행동하는 절차를 서로 다른 기능으로 비교합니다. 운영 절차를 자동화할 때는 실행 조건을 따로 기록해야 합니다. &lt;a href="https://ai.gopubby.com/rag-llm-wiki-or-gbrain-how-your-agent-remembers-changes-everything-56829e66725c"&gt;검색·위키·실행 가능한 지식 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;같은 자료 조각을 여러 번 조합하는 비용과 사람이 링크를 갱신하는 비용을 함께 제시합니다. 자주 묻지 않는 주제도 전부 정리하면 관리량이 새로 늘어납니다. &lt;a href="https://evoailabs.medium.com/why-andrej-karpathys-llm-wiki-is-the-future-of-personal-knowledge-7ac398383772"&gt;관리 부담을 고려한 개인 위키&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="저장-방식과-품질-확인하기"&gt;저장 방식과 품질 확인하기&lt;/h2&gt;
+&lt;p&gt;데스크톱 앱, 플러그인, 기록 전용 위키 등 입력 자료와 실행 위치가 다른 구현을 비교합니다. 기존 자료 형식 및 사람이 확인할 편집 화면부터 정하면 선택 범위가 줄어듭니다. &lt;a href="https://blog.stackademic.com/rag-is-dead-llm-wiki-andrej-karpathys-idea-is-what-comes-next-a71fa3c414a4"&gt;여러 LLM 위키 구현 비교&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;PDF, 메모, 북마크로 흩어진 자료에서 이미 본 개념의 관계를 찾는 문제를 다룹니다. 주제가 같은 자료를 연결한 뒤 어떤 원문 문장이 연결을 뒷받침하는지 확인합니다. &lt;a href="https://pub.towardsai.net/i-used-karpathys-llm-wiki-to-build-a-research-brain-that-updates-itself-ff02dda47335"&gt;연구 노트 위키 사용기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;프로젝트의 결정과 제약을 새 대화마다 다시 설명하는 문제를 다룹니다. 저장된 모든 대화를 통째로 넣는 방식과 관련 기록을 선별하는 방식의 비용이 다릅니다. &lt;a href="https://medium.com/@creativeaininja/mempalace-the-viral-ai-memory-system-that-got-22k-stars-in-48-hours-an-honest-look-and-setup-26c234b0a27b"&gt;MemPalace의 세션 간 기억 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;원문 연구 자료에서 설명 페이지를 갱신하는 워크플로를 소개합니다. 변경 이력을 사람이 읽을 수 있는 파일로 두면 잘못 정리된 내용을 고치기 쉽습니다. &lt;a href="https://medium.com/neuralnotions/andrej-karpathy-stopped-using-ai-to-write-code-hes-using-it-to-build-a-second-brain-instead-cddceadc5df5"&gt;연구 자료를 누적하는 마크다운 위키&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;중복 자료를 줄이고 키워드와 벡터 검색 후보를 결합한 뒤 다시 순위를 매기는 구현입니다. 근거 인용이나 답변 보류를 평가해야 그럴듯한 오답을 찾을 수 있습니다. &lt;a href="https://levelup.gitconnected.com/building-a-rag-pipeline-for-10m-documents-with-near-zero-hallucination-788e4b5b7f25"&gt;대규모 RAG와 근거 표시 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>로컬 코딩 모델의 성능을 작업으로 비교하기</title>
+        <link>https://expiator8.github.io/p/coding-model-evaluation/</link>
+        <pubDate>Wed, 26 Aug 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/coding-model-evaluation/</guid>
+        <description>&lt;p&gt;도구 두 개에 같은 저장소를 주고 동일한 실패를 고치게 해 봅니다. 이것만으로도 설치 가능 여부, 첫 응답 시간, 변경 후 검사 결과를 따로 잴 수 있습니다. 모델의 크기와 코드 품질을 한 숫자로 비교하기 전에 어떤 과제를 시킬지 정합니다.&lt;/p&gt;
+&lt;h2 id="모델과-실행기가-맡는-것"&gt;모델과 실행기가 맡는 것&lt;/h2&gt;
+&lt;p&gt;외부 딥러닝 프레임워크를 걷어 낸 교육용 구현을 소개합니다. 학습과 추론이 어디서 연결되는지 따라가기에는 한 파일의 작은 예제가 유리합니다. &lt;a href="https://www.towardsdeeplearning.com/andrej-karpathy-just-built-an-entire-gpt-in-243-lines-of-python-7d66cfdfa301"&gt;작은 파이썬 GPT 구현 읽기 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;코딩 서비스 비용을 관리하려는 소규모 팀의 관점에서 로컬 모델의 하드웨어 조건과 작업 품질을 비교합니다. 가중치를 올릴 수 있는지와 도구 연동까지 되는지는 별개의 기준입니다. &lt;a href="https://agentnativedev.medium.com/local-llms-that-can-replace-claude-code-6f5b6cac93bf"&gt;로컬 LLM과 코딩 도우미 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;대화창의 모양과 실제로 기기 안에서 실행되는 작업 환경의 차이를 묻는 글입니다. 실행 주체와 보관되는 데이터의 위치를 구분해 살펴볼 수 있습니다. &lt;a href="https://www.towardsdeeplearning.com/pewdiepie-released-his-trillion-dollar-ai-project-for-free-442573dedd43"&gt;로컬 AI 작업 공간 사례&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;동일한 Go 명령줄 도구 작성과 사이트 이전 경로 매핑을 여러 모델에 맡겼습니다. 코드가 실행되는지와 매핑이 얼마나 정확한지처럼 과제마다 합격 기준을 다르게 둡니다. &lt;a href="https://pub.towardsai.net/best-llms-for-opencode-tested-locally-6f10ae80f733"&gt;OpenCode에서 모델을 비교한 실험&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="입력-비용과-언어-선택"&gt;입력 비용과 언어 선택&lt;/h2&gt;
+&lt;p&gt;컴파일러의 빠른 오류 피드백이 코드 생성과 수정 반복에 미치는 영향을 논합니다. 개발 편의성 비교에 컴파일과 테스트에서 피드백을 얻는 시간도 포함할 수 있습니다. &lt;a href="https://medium.com/@NMitchem/if-ai-writes-your-code-why-use-python-bf8c4ba1a055"&gt;코드 생성 도구와 언어 선택&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Python, TypeScript, Rust의 서로 다른 생태계와 특성을 한 가지 순위로 정리하기 어려운 이유를 다룹니다. 실제 프로젝트의 런타임과 팀이 익힌 도구를 기준으로 비교합니다. &lt;a href="https://blog.stackademic.com/the-best-programming-language-for-2026-according-to-reality-not-twitter-df2a690a984d"&gt;프로그래밍 언어 선택 기준 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;임포트가 수행되는 시점과 앱 기동 비용의 관계를 다룹니다. 사용 중인 버전과 코드 경로에서 초기화 비용을 직접 측정해야 효과를 판단할 수 있습니다. &lt;a href="https://medium.com/pythonic-af/i-didnt-expect-python-3-15-to-change-this-much-bd4909d15e88"&gt;Python 3.15를 살펴본 글 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;도구 정보를 필요할 때 불러오는 방법, 프롬프트 캐시, 작업에 따른 모델 선택을 비교합니다. 입력 크기와 캐시 적중 여부를 나눠 관찰해야 실제 절감을 알 수 있습니다. &lt;a href="https://medium.com/data-science-collective/agentic-ai-how-to-save-on-tokens-9a1571ac6c85"&gt;에이전트 입력 토큰 비용&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;공개된 첫 예시는 구조화된 데이터를 변환하는 Polars와 지연 평가를 다룹니다. 같은 데이터와 연산으로 측정하면 라이브러리 자체의 효과와 입력 형식의 차이를 구분할 수 있습니다. &lt;a href="https://medium.com/the-pythonworld/9-modern-python-libraries-you-must-know-in-2026-e8a60611646b"&gt;데이터 처리 라이브러리 Polars · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>코딩 에이전트를 위한 작업 폴더와 스킬 설계</title>
+        <link>https://expiator8.github.io/p/agent-workspace-and-skills/</link>
+        <pubDate>Wed, 26 Aug 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/agent-workspace-and-skills/</guid>
+        <description>&lt;p&gt;같은 이름의 초안 세 개와 최종본 한 개가 한 폴더에 있다면, “문서를 고쳐 줘”라는 요청만으로는 시작점이 정해지지 않습니다. 원자료와 결과물을 구분하고 반복할 절차를 이름 붙이면 사람도 작업을 이어받을 수 있습니다.&lt;/p&gt;
+&lt;h2 id="정보와-도구의-위치"&gt;정보와 도구의 위치&lt;/h2&gt;
+&lt;p&gt;Tolaria의 마크다운 파일, 양방향 링크, 블록 단위 편집을 비교한 글입니다. 파일을 직접 읽는 도구와 사람이 쓰는 편집기가 같은 문서를 공유하는 데 어떤 장단점이 있는지 보여 줍니다. &lt;a href="https://kurtis-redux.medium.com/tolaria-the-local-first-open-source-note-app-that-blends-the-best-of-obsidian-and-notion-82a090bc9672"&gt;로컬 우선 노트 앱의 자료 구조&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;비슷한 이름의 이전 초안과 최신본이 섞인 상황에서 출발합니다. 파일이 무엇을 담는지와 결과를 어디에 남겨야 하는지를 폴더와 이름에서 읽을 수 있게 합니다. &lt;a href="https://medium.com/artificial-corner/if-you-use-claude-you-need-this-simple-folder-system-f4f89137cf94"&gt;작업 공간의 파일명과 폴더 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;자료를 읽는 도구가 코드 실행 및 여러 형식의 결과물 생성까지 맡는 변화를 살펴봅니다. 결과물에 들어간 내용이 어느 원자료에서 왔는지 확인하는 경로도 함께 점검할 수 있습니다. &lt;a href="https://medium.com/@mubashirburfat4/notebooklm-just-got-its-biggest-upgrade-ever-heres-what-s-actually-worth-your-time-1997aa4d7dda"&gt;NotebookLM과 실행 가능한 결과물&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="반복할-절차와-도구-선택"&gt;반복할 절차와 도구 선택&lt;/h2&gt;
+&lt;p&gt;발표 자료를 만들 때 반복 지침으로 색과 형식을 지정해 결과를 비교한 사용기입니다. 같은 입력을 규칙 적용 전후에 실행하면 바꾸려는 특성이 일관되게 반영되는지 볼 수 있습니다. &lt;a href="https://medium.com/artificial-corner/i-tried-100-claude-skills-these-are-the-best-047f0db71764"&gt;같은 입력에 스킬을 적용한 사례 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;같은 직업군에서도 반복하는 작업이 다르다는 점을 각자 만든 스킬로 보여 줍니다. 자신이 매주 수정하는 부분을 찾아 입력과 완성 조건을 적는 것이 스킬 설계의 출발점입니다. &lt;a href="https://medium.com/artificial-corner/we-built-70-claude-skills-these-are-the-best-f68034e32dbb"&gt;직접 만든 스킬 사례 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;비개발자용 환경에서 제한된 동작을 넘어 코드 작업 환경이 필요했던 사례에서 출발합니다. 스킬을 고를 때 그 절차가 실제로 호출할 파일과 도구부터 확인합니다. &lt;a href="https://medium.com/artificial-corner/i-tried-33-claude-code-skills-these-are-the-best-daf8caf92a2a"&gt;Claude Code용 스킬 실험 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;프로젝트 지침, 도구 제약, 컨텍스트 관리, 검증, 장애 복구를 서로 다른 책임으로 나눠 보는 분석입니다. 플랫폼이 일부를 제공하면 남은 부분의 관측과 비용 부담을 확인합니다. &lt;a href="https://medium.com/data-science-collective/anthropic-just-shipped-three-of-the-five-harness-layers-for-managed-agent-and-the-other-two-are-on-14979cb4cf00"&gt;관리형 에이전트와 직접 운영할 계층&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;고정 순서의 호출로 시작한 작업에 반복과 도구 선택이 생기는 경우를 다룹니다. 필요한 것이 정해진 파이프라인인지, 결과를 보고 다음 행동을 선택할 실행기인지 판단하는 기준이 됩니다. &lt;a href="https://pub.towardsai.net/langchain-just-released-deep-agents-and-it-changes-how-you-build-ai-systems-cc2371b04714"&gt;Deep Agents와 실행 단계&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="모델이-받는-입력"&gt;모델이 받는 입력&lt;/h2&gt;
+&lt;p&gt;토큰은 항상 단어 하나와 대응하지 않습니다. 단어 일부와 문장부호도 입력 단위가 될 수 있어 같은 글자 수라도 실제 모델 입력 길이는 달라질 수 있습니다. &lt;a href="https://pub.towardsai.net/if-you-understand-these-5-ai-terms-youre-ahead-of-90-of-people-c7622d353319"&gt;토큰과 모델 입력 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;도구 이름을 외우기 전에 신경망과 언어 모델의 기초 개념을 연결해 읽는 입문 자료입니다. 모델의 예측과 그 예측을 받아 실행하는 소프트웨어의 역할을 구분하는 출발점으로 쓸 수 있습니다. &lt;a href="https://medium.com/lets-code-future/20-most-important-ai-concepts-explained-in-just-20-minute-b7dd3ad2b506"&gt;신경망에서 시작하는 AI 개념 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>데이터베이스가 느릴 때 무엇부터 측정할까?</title>
+        <link>https://expiator8.github.io/p/storage-latency-and-locks/</link>
+        <pubDate>Wed, 19 Aug 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/storage-latency-and-locks/</guid>
+        <description>&lt;p&gt;요청이 느려졌을 때 평균 쿼리 시간만 보면 서로 다른 문제가 비슷하게 보입니다. 어떤 연결은 한 행의 잠금을 기다리고, 다른 연결은 짧은 SQL을 수천 번 실행할 수 있습니다. 먼저 ‘지금 무엇을 기다리는가’와 ‘관측 기간에 시간을 가장 많이 쓴 작업은 무엇인가’를 나눠 봅니다.&lt;/p&gt;
+&lt;h2 id="현재-대기와-누적-통계"&gt;현재 대기와 누적 통계&lt;/h2&gt;
+&lt;p&gt;PostgreSQL에서 아래 쿼리는 현재 DB의 다른 클라이언트 연결이 어떤 상태이고 어디서 대기하는지 요약합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-sql"&gt;SELECT state, wait_event_type, wait_event, count(*) AS connections
+FROM pg_stat_activity
+WHERE datname = current_database()
+  AND backend_type = 'client backend'
+  AND pid &amp;lt;&amp;gt; pg_backend_pid()
+GROUP BY state, wait_event_type, wait_event
+ORDER BY connections DESC;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;active&lt;/code&gt;인 연결도 잠금을 기다릴 수 있습니다. &lt;code&gt;idle in transaction&lt;/code&gt;은 SQL이 끝났지만 트랜잭션은 열린 상태입니다. 다른 계정으로 연결한 세션의 상태까지 보려면 관측 계정에 &lt;code&gt;pg_read_all_stats&lt;/code&gt; 같은 권한이 필요합니다. 열린 트랜잭션 자체로 잠금 원인이 확정되지는 않으므로, 잠금을 기다리는 세션의 PID에 &lt;code&gt;pg_blocking_pids(pid)&lt;/code&gt;를 적용해 실제로 누가 막고 있는지 확인합니다. &lt;a href="https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW"&gt;PostgreSQL 활동 통계&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;pg_stat_statements&lt;/code&gt;가 활성화되어 있다면 누적 통계도 함께 봅니다. &lt;code&gt;mean_exec_time&lt;/code&gt;은 1회 평균, &lt;code&gt;calls&lt;/code&gt;는 실행 횟수, &lt;code&gt;total_exec_time&lt;/code&gt;은 총 실행 시간입니다. 한 번에 5ms인 SQL이 10만 번 호출되면 실행 시간의 합은 500초입니다. 누적값으로 최근 10분을 분석하려면 시작과 끝의 호출 수와 총 시간 차이를 비교하고, 두 관측 사이에 통계 초기화가 있었는지도 확인합니다. &lt;a href="https://www.postgresql.org/docs/current/pgstatstatements.html"&gt;pg_stat_statements&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="잠깐-기다리는-상태와-교착-상태"&gt;잠깐 기다리는 상태와 교착 상태&lt;/h2&gt;
+&lt;p&gt;두 트랜잭션이 각각 1번과 2번 행을 잠근 뒤 상대가 가진 행을 요청하면 어느 쪽도 진행할 수 없습니다. DB는 교착 상태를 감지해 한 트랜잭션을 중단할 수 있습니다. 여러 행을 수정하는 모든 경로가 항상 작은 ID부터 잠그면 이 예시의 순환이 사라집니다. 실패 후에는 같은 트랜잭션 안에서 마지막 SQL만 반복할 수 없으므로, 이미 외부로 보낸 작업이 중복되지 않는지도 확인한 뒤 트랜잭션 전체를 재시도합니다. &lt;a href="https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS"&gt;PostgreSQL 교착 상태&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="저장소가-바뀌면-측정-단위도-바뀝니다"&gt;저장소가 바뀌면 측정 단위도 바뀝니다&lt;/h2&gt;
+&lt;p&gt;Redis에서 특정 접두사의 키를 찾을 때는 &lt;code&gt;SCAN&lt;/code&gt;의 다음 커서를 이어 받아 0으로 돌아올 때까지 순회합니다. 한 번의 응답에 키가 없어도 커서가 0이 아니면 끝난 것이 아닙니다. 스캔 중 같은 키가 여러 번 나올 수 있으므로 결과 건수를 곧바로 고유 키 수로 해석하지 않습니다. &lt;a href="https://redis.io/docs/latest/commands/scan/"&gt;Redis SCAN&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;MongoDB에서 한 문서가 커졌는지 확인하려면 해당 문서를 일찍 필터링한 뒤 집계에 &lt;code&gt;{ $project: { bytes: { $bsonSize: &amp;quot;$$ROOT&amp;quot; } } }&lt;/code&gt;를 넣습니다. 결과는 그 문서의 BSON 바이트 수입니다. 압축, 인덱스, 할당된 빈 공간이 반영되는 컬렉션의 디스크 사용량과는 측정 대상이 다릅니다. &lt;a href="https://www.mongodb.com/docs/manual/reference/operator/aggregation/bsonSize/"&gt;MongoDB $bsonSize&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>목록 API에서 행이 늘 때 쿼리도 늘어나는 이유</title>
+        <link>https://expiator8.github.io/p/list-queries-and-input-bounds/</link>
+        <pubDate>Mon, 27 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/list-queries-and-input-bounds/</guid>
+        <description>&lt;p&gt;책 제목, 출판사 이름, 서평 수를 보여 주는 목록이 있습니다. 책 한 권에서는 빠르지만 50권을 보여 주면 갑자기 느려집니다. 이때 한 번의 쿼리가 느린지, 작은 쿼리를 책마다 반복하는지부터 구분합니다.&lt;/p&gt;
+&lt;h2 id="화면에-보일-값에서-쿼리를-고릅니다"&gt;화면에 보일 값에서 쿼리를 고릅니다&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;Book.publisher&lt;/code&gt;는 출판사 한 곳을 가리키는 외래 키이고 &lt;code&gt;reviews&lt;/code&gt;는 책에 달린 여러 서평의 역방향 관계라고 가정합니다. 다음 조회는 출판사까지 JOIN하고 서평 수를 같은 쿼리에서 집계합니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-python"&gt;from django.db.models import Count
+
+books = (
+    Book.objects.select_related(&amp;quot;publisher&amp;quot;)
+    .annotate(review_count=Count(&amp;quot;reviews&amp;quot;))
+    .order_by(&amp;quot;title&amp;quot;, &amp;quot;pk&amp;quot;)[:50]
+)
+
+for book in books:
+    print(book.title, book.publisher.name, book.review_count)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;화면이 서평 본문 세부 목록까지 요구한다면 개수만 계산하는 방식으로는 부족합니다. &lt;code&gt;prefetch_related(&amp;quot;reviews&amp;quot;)&lt;/code&gt;로 책 묶음에 속한 서평을 한 번에 읽고 메모리에서 연결할 수 있습니다. 공개 서평만 쓸 때는 처음부터 &lt;code&gt;Prefetch&lt;/code&gt;에 필터를 넣고 &lt;code&gt;to_attr&lt;/code&gt;로 결과를 받습니다. 미리 읽은 뒤 각 책에서 &lt;code&gt;book.reviews.filter(...)&lt;/code&gt;를 호출하면 새로운 쿼리가 생깁니다. 존재 여부만 보여 주는 화면이라면 &lt;code&gt;Exists&lt;/code&gt;로 질문의 범위를 더 줄일 수 있습니다. &lt;a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#prefetch-related"&gt;Django 관계 조회&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="결과를-소비하는-곳까지-셉니다"&gt;결과를 소비하는 곳까지 셉니다&lt;/h2&gt;
+&lt;p&gt;QuerySet은 보통 실제 순회할 때 평가됩니다. 조회식을 만드는 한 줄만 감싸서 시간을 재면 템플릿이나 직렬화기가 각 행의 관계를 읽으며 낸 쿼리를 놓칩니다. Django의 &lt;code&gt;assertNumQueries&lt;/code&gt;나 &lt;code&gt;CaptureQueriesContext&lt;/code&gt; 안에서 목록 전체를 순회하고 출력 필드를 읽습니다. 같은 데이터 모양에서 책을 1권에서 20권으로 늘렸을 때 쿼리 수가 따라 늘어나는지가 좋은 단서입니다. 관리자 목록의 계산 열에도 같은 방법을 쓸 수 있습니다. &lt;a href="https://docs.djangoproject.com/en/5.2/topics/testing/tools/#django.test.TransactionTestCase.assertNumQueries"&gt;Django 쿼리 수 검사&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;쿼리 수가 일정해도 응답 하나가 모든 책과 서평을 메모리에 올리면 느릴 수 있습니다. 목록 크기의 상한을 API 입력에서 검사하고 그 제한을 실제 조회에도 전달합니다. 예를 들어 FastAPI에서는 &lt;code&gt;limit: Annotated[int, Query(ge=1, le=50)] = 20&lt;/code&gt;으로 1~50의 정수를 받도록 선언할 수 있습니다. 이 경우 기본 검증에서 0이나 51은 요청 오류가 되고, 생략하면 조회 코드가 20을 받습니다. &lt;a href="https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/"&gt;FastAPI 숫자 범위 검증&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>버튼을 눌렀는데 폼도 제출되는 이유</title>
+        <link>https://expiator8.github.io/p/dom-submit-and-propagation/</link>
+        <pubDate>Wed, 22 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/dom-submit-and-propagation/</guid>
+        <description>&lt;p&gt;설문 폼에 ‘도움말’ 버튼을 추가했더니 도움말과 함께 설문이 제출됐습니다. 버튼의 클릭이 부모 폼으로 전파된 탓이라고 생각해서 &lt;code&gt;stopPropagation()&lt;/code&gt;을 넣어도 여전히 제출됩니다. 한 번의 클릭에서 이벤트가 이동하는 일과 브라우저가 수행하는 동작이 각각 일어나기 때문입니다.&lt;/p&gt;
+&lt;h2 id="버튼의-역할부터-정합니다"&gt;버튼의 역할부터 정합니다&lt;/h2&gt;
+&lt;pre&gt;&lt;code class="language-html"&gt;&amp;lt;form id=&amp;quot;survey&amp;quot;&amp;gt;
+  &amp;lt;label&amp;gt;관심 주제 &amp;lt;input name=&amp;quot;topic&amp;quot; required&amp;gt;&amp;lt;/label&amp;gt;
+  &amp;lt;button type=&amp;quot;button&amp;quot; id=&amp;quot;help&amp;quot;&amp;gt;도움말&amp;lt;/button&amp;gt;
+  &amp;lt;button type=&amp;quot;submit&amp;quot;&amp;gt;응답 보내기&amp;lt;/button&amp;gt;
+&amp;lt;/form&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;일반적인 폼 안에서 &lt;code&gt;type&lt;/code&gt;을 생략한 버튼은 제출 버튼으로 동작할 수 있습니다. 도움말 버튼에 &lt;code&gt;type=&amp;quot;button&amp;quot;&lt;/code&gt;을 주면 클릭을 관찰하는 상위 요소도 그대로 쓸 수 있고 폼 제출은 일어나지 않습니다. 자바스크립트로 제출을 처리할 때는 제출 버튼의 &lt;code&gt;click&lt;/code&gt;보다 폼의 &lt;code&gt;submit&lt;/code&gt;을 받는 편이 정확합니다. 그러면 텍스트 입력 중 Enter 키로 제출하는 경로도 함께 처리합니다. &lt;a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"&gt;HTML 버튼 명세&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="두-메서드는-다른-질문에-답합니다"&gt;두 메서드는 다른 질문에 답합니다&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;원하는 동작&lt;/th&gt;
+&lt;th&gt;사용할 방법&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;제출 시 브라우저의 페이지 이동을 취소하고 현재 화면에 결과를 표시합니다.&lt;/td&gt;
+&lt;td&gt;폼의 &lt;code&gt;submit&lt;/code&gt; 리스너에서 &lt;code&gt;event.preventDefault()&lt;/code&gt;를 호출합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;자식 요소 클릭을 이미 처리했고 버블링 단계에서 부모의 클릭 리스너가 작동하면 안 됩니다.&lt;/td&gt;
+&lt;td&gt;자식 리스너에서 &lt;code&gt;event.stopPropagation()&lt;/code&gt;을 호출합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;부모가 어느 버튼에서 클릭이 시작됐는지 알고 싶습니다.&lt;/td&gt;
+&lt;td&gt;전파를 유지하고 부모 리스너에서 &lt;code&gt;event.target&lt;/code&gt;으로 최초 대상을 확인합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;code&gt;preventDefault()&lt;/code&gt;는 취소할 수 있는 이벤트에만 효과가 있고, &lt;code&gt;passive&lt;/code&gt; 리스너에서는 기본 동작을 막을 수 없습니다. &lt;code&gt;stopPropagation()&lt;/code&gt;은 같은 요소의 다른 리스너 실행까지 막지는 않습니다. 또 자식이 처리할 때에는 이미 부모의 캡처 단계 리스너가 실행됐을 수 있습니다. &lt;a href="https://dom.spec.whatwg.org/#interface-event"&gt;DOM 이벤트 명세&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;비동기 제출에서는 취소 시점도 중요합니다. 폼 리스너의 첫 부분에서 &lt;code&gt;event.preventDefault()&lt;/code&gt;를 호출한 뒤 서버 응답을 기다립니다. 첫 &lt;code&gt;await&lt;/code&gt;를 지나서 취소하려 하면 브라우저가 이미 기본 동작을 실행할 수 있습니다. 확인할 때는 도움말 클릭, 제출 버튼 클릭, 입력칸에서 Enter의 세 경로를 따로 시도합니다. 세 경로를 나누면 ‘버튼 종류가 잘못됐다’와 ‘폼 리스너가 기본 동작을 취소하지 않았다’를 바로 구분할 수 있습니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>화면 자동화와 제품 설계에서 남는 결정</title>
+        <link>https://expiator8.github.io/p/product-interface-design-decisions/</link>
+        <pubDate>Thu, 09 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/product-interface-design-decisions/</guid>
+        <description>&lt;p&gt;대시보드에 버튼이 다섯 개 있다고 합시다. 두 개를 숨기면 화면은 단순해 보입니다. 그러나 사용자가 원하는 동작을 찾으려고 메뉴를 세 번 열어야 한다면 작업량은 늘었습니다. 인터페이스를 만드는 속도와 쓰는 속도를 각각 살펴봅니다.&lt;/p&gt;
+&lt;h2 id="화면-구성과-사용자의-의도"&gt;화면 구성과 사용자의 의도&lt;/h2&gt;
+&lt;p&gt;규격화된 컴포넌트와 양식을 코드로 조합하는 과정을 자동화하기 쉬워졌다는 디자이너의 관찰입니다. 실제 데이터와 연결했을 때 여전히 사람이 결정해야 하는 화면의 우선순위를 생각하게 합니다. &lt;a href="https://michalmalewicz.medium.com/the-end-of-dashboards-and-design-systems-5d98ec9de627"&gt;디자인 시스템과 자동 생성 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;여백을 늘리는 일보다 경쟁하는 동작과 중복 레이블을 줄이는 일이 사용자의 결정을 쉽게 만들 수 있습니다. 필요한 탐색까지 숨겼다면 실제 작업은 더 어려워질 수 있습니다. &lt;a href="https://medium.com/@mohitphogat/ui-trends-that-are-actually-happening-and-worth-paying-attention-to-4c632440ba8b"&gt;기능 중심의 미니멀리즘 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;메뉴를 차례로 여는 대신 사용자가 하려는 일을 말로 지정하는 화면에 대한 전망입니다. 인터페이스 디자인 관점의 주장으로 읽을 수 있습니다. &lt;a href="https://medium.com/the-tech-notes/apple-just-killed-the-app-store-and-ui-ux-designers-are-panicking-d39c1f0cd1c6"&gt;의도를 입력하는 인터페이스 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;긴 결과를 탐색하거나 접고 펼쳐야 한다면 HTML의 상호작용 요소가 유용하다는 사례입니다. 짧은 변경 기록처럼 순서대로 읽는 문서는 단순한 텍스트만으로도 충분합니다. &lt;a href="https://generativeai.pub/anthropics-engineer-said-kill-markdown-here-s-what-he-actually-meant-36bee00c0ca2"&gt;결과물 형식으로서의 HTML · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;유행하는 시각적 효과에 새 이름을 붙이는 일과 인터페이스 전체의 방향을 구분하는 디자이너의 의견입니다. 사용자가 새 효과로 얻는 정보가 무엇인지 살펴봅니다. &lt;a href="https://michalmalewicz.medium.com/ui-design-direction-2026-2027-2b4b6eb88336"&gt;UI 디자인의 시각적 방향 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="기능을-제품으로-내놓기까지"&gt;기능을 제품으로 내놓기까지&lt;/h2&gt;
+&lt;p&gt;현장 검사 보고서 작성이나 교대 근무 신청처럼 주 사용자와 반복 행동이 분명한 사례를 다룹니다. 누구의 어떤 수작업을 줄이는지 정하면 첫 버전의 입력과 산출물도 좁혀집니다. &lt;a href="https://blog.startupstash.com/7-boring-micro-saas-ideas-making-2k-month-the-developers-blueprint-8beec91d4cd0"&gt;작은 업무용 소프트웨어의 범위&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;알람 동작과 결제를 기기에서 구현한 뒤 플랫폼 심사에서 막힌 개발자의 회고입니다. 핵심 기능이 플랫폼 권한이나 정책에 걸리면 구현 가능성과 배포 가능성을 따로 검토해야 합니다. &lt;a href="https://medium.com/design-bootcamp/i-built-an-alarm-app-that-charges-you-for-snoozing-apple-killed-it-in-one-email-682a6516becb"&gt;알람 앱의 배포 제약&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;웹 제작을 쉽게 만드는 도구가 널리 쓰이는 것과 그 도구의 유지 비용을 회수하는 것은 별개의 문제라는 의견입니다. &lt;a href="https://levelup.gitconnected.com/tailwinds-struggles-are-signs-of-a-collapsing-house-of-cards-df52c1b89c46"&gt;오픈소스 웹 도구의 유지 비용 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>서비스를 오래 운영하려면 누가 무엇을 확인해야 할까</title>
+        <link>https://expiator8.github.io/p/open-source-maintenance-and-checks/</link>
+        <pubDate>Thu, 09 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/open-source-maintenance-and-checks/</guid>
+        <description>&lt;p&gt;의존성 하나를 추가하면 배포물에는 코드만 들어오는 것이 아닙니다. 다음 버전을 만들 사람, 결함을 접수할 곳, 유지보수가 멈췄을 때의 선택지도 같이 생깁니다. 도구의 인기와 이 책임을 맡을 수 있는지는 서로 다른 질문입니다.&lt;/p&gt;
+&lt;h2 id="소프트웨어를-계속-유지하는-사람들"&gt;소프트웨어를 계속 유지하는 사람들&lt;/h2&gt;
+&lt;p&gt;여러 제품이 같은 네트워크 도구에 의존하는 구조를 한 유지보수자의 일로 풀어냅니다. 널리 사용되는 소프트웨어에도 결함 신고를 검토할 사람의 시간은 한정돼 있습니다. &lt;a href="https://canartuc.medium.com/10-billion-devices-run-his-code-he-maintains-it-alone-now-ai-is-attacking-him-45fff2d62cf4"&gt;curl 유지보수자의 사례 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;제조사와 개인 개발자 사이의 라이선스 갈등을 다룬 사례입니다. 다른 프로젝트의 코드를 가져올 때는 어떤 조건으로 재배포할 수 있는지 확인해야 합니다. &lt;a href="https://canartuc.medium.com/a-4-billion-empire-broke-open-source-they-threatened-one-developer-it-backfired-da390a20bc1f"&gt;3D 프린팅과 오픈소스 라이선스 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;코드 유지보수와 자원봉사자의 피드백을 연결하던 조직의 변화를 다루는 시각입니다. 공개 저장소 외에도 오류 보고가 실제 결정에 도달하는 경로가 있습니다. &lt;a href="https://medium.com/regarding-wikipedia/wikipedia-is-doing-the-capitalist-thing-56a393232943"&gt;MediaWiki와 기여자 조직&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="권한과-자료의-신뢰성"&gt;권한과 자료의 신뢰성&lt;/h2&gt;
+&lt;p&gt;저자는 배포한 서비스의 데이터 접근과 관리 기능을 외부 점검으로 다시 확인했습니다. 소유자가 다른 자료를 요청하거나 일반 계정으로 관리 작업을 했을 때 거절되는지처럼 기대하는 방어 결과를 검증할 수 있습니다. &lt;a href="https://medium.com/@rameshkannanyt0078/i-hired-a-penetration-tester-to-attack-my-fastapi-app-he-owned-everything-in-45-minutes-b66818704f6b"&gt;FastAPI 서비스의 권한 검토 회고 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;이름과 크기만 남은 오래된 아케이드 기판의 ROM을 AI와 함께 해석한 실험입니다. 도구가 추론한 파일 역할과 실제 바이트에서 확인할 수 있는 사실을 분리해 기록해야 후속 검토가 가능합니다. &lt;a href="https://kotrotsos.medium.com/we-pointed-an-ai-at-raw-binary-files-from-1986-662ba30120f3"&gt;설명서 없는 바이너리 해석 사례 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>기술 면접과 코드 리뷰에서 드러나는 판단 근거</title>
+        <link>https://expiator8.github.io/p/engineering-judgment-learning/</link>
+        <pubDate>Thu, 09 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/engineering-judgment-learning/</guid>
+        <description>&lt;p&gt;동료에게 “이 API를 캐시하면 빨라집니다”라고 제안할 때는 무엇이 느린지, 데이터가 얼마나 오래돼도 되는지, 어떤 측정으로 성공을 판정할지 설명해야 합니다. 면접이나 리뷰에서 드러나는 역량도 이런 결정 과정에 가깝습니다.&lt;/p&gt;
+&lt;h2 id="시장-전망과-실제-업무-구분하기"&gt;시장 전망과 실제 업무 구분하기&lt;/h2&gt;
+&lt;p&gt;감원 통계를 바탕으로 사람들이 보유한 기술과 실제 수요의 연결을 질문합니다. 업계 전체의 숫자로 개별 개발자의 미래를 단정하기는 어렵습니다. &lt;a href="https://medium.com/write-a-catalyst/over-126-000-tech-jobs-gone-in-2025-heres-exactly-which-skills-are-now-untouchable-1ecfce1b80dc"&gt;기술 직무와 역량 수요에 대한 칼럼 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;프레임워크 사용 경험을 나열하는 이력서가 어떻게 읽히는지 채용 관련 대화를 통해 살펴본 의견입니다. 직접 해결한 문제와 판단 근거를 제시하는 것과 구분할 수 있습니다. &lt;a href="https://medium.com/write-a-catalyst/an-honest-recruiter-told-me-why-average-developers-are-slowly-disappearing-85a015d65d56"&gt;채용 담당자와 나눈 개발 역량 이야기 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;AI가 개발자를 대체한다는 콘텐츠를 본 개발자가 장기 전망에 이의를 제기합니다. 도구의 투자 규모와 현장에서 맡는 일의 변화를 따로 묻는 관점입니다. &lt;a href="https://javascript.plainenglish.io/software-developers-will-be-thriving-in-5-years-despite-what-your-youtube-feed-says-4898d4af4663"&gt;개발자의 역할에 대한 전망 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;모델이 대부분의 코드를 작성하게 된 응용과학자가 무엇을 배울지 다시 묻습니다. 결과를 검토하고 실패를 설명하려면 어떤 지식이 필요한지에서 학습 목표를 잡을 수 있습니다. &lt;a href="https://medium.com/data-science-collective/should-you-still-learn-to-code-in-2026-034685e17707"&gt;코딩을 배울 이유에 대한 현업자의 질문 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="실제-과제를-설명할-때"&gt;실제 과제를 설명할 때&lt;/h2&gt;
+&lt;p&gt;코딩 라운드를 통과해도 시스템 설계나 행동 면접에서 다른 결과가 나왔다는 경험담입니다. 같은 구현을 두고도 왜 그 방법을 골랐고 무엇을 포기했는지 설명하는 연습은 별도로 필요합니다. &lt;a href="https://blog.stackademic.com/i-got-laid-off-and-did-11-technical-interviews-in-60-days-here-is-the-pattern-nobody-tells-you-1bc2d2ca6097"&gt;여러 기술 면접에서 발견한 차이&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;확장 가능한 시스템을 설계했지만 질문이 요구한 문제를 풀지 못한 사례에서 출발합니다. 성능 목표를 정하기 전에 누구에게 어떤 결과를 제공해야 하는지 확인합니다. &lt;a href="https://medium.com/@kakamber07/senior-developers-are-becoming-the-new-juniors-and-no-ones-ready-7aad68260584"&gt;시스템 설계 면접에서 놓친 요구 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;강의와 북마크를 오가다 큐나 인증처럼 처음 만나는 요소를 정작 구현하지 못했던 경험을 다룹니다. 끝낼 수 있는 작은 과제를 정하고 부족한 자료를 그때 찾아보는 방법을 떠올릴 수 있습니다. &lt;a href="https://medium.com/womenintechnology/how-i-learn-new-technical-skills-fast-81f8275efe48"&gt;기술을 실제 작업에 옮기는 학습법&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="팀의-시간"&gt;팀의 시간&lt;/h2&gt;
+&lt;p&gt;기술 배경이 다른 관리자가 결정권을 가질 때 팀이 겪는 어려움을 다룬 경험담입니다. 일정 협상 때 시스템의 제약과 변경 비용을 구체적인 말로 설명할 필요가 있습니다. &lt;a href="https://medium.com/@jankammerath/fake-it-until-you-break-it-the-end-of-non-technical-managers-in-software-engineering-dawns-271f42b66f39"&gt;소프트웨어 팀의 기술적 의사결정&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;자동화 도구의 능력을 강조하는 논의에서 기존 개발자의 경험이 어떤 취급을 받았는지 돌아보는 칼럼입니다. &lt;a href="https://medium.com/realworld-ai-use-cases/senior-developers-the-world-owes-you-an-apology-514f6ee92101"&gt;숙련 개발자가 맡아 온 일 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;새 기능 구현보다 생성 코드 리뷰에 시간이 집중된 팀원의 퇴사 사례입니다. 생성량만 측정하면 검토 대기와 담당자의 부담을 놓칠 수 있습니다. &lt;a href="https://blog.stackademic.com/my-best-senior-engineer-quit-last-month-her-exit-interview-was-scheduled-for-forty-minutes-5f2e1d29180d"&gt;코드 검토에 쏠린 시니어 업무&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>AI와 개발할 때 명세를 어디에 둘까</title>
+        <link>https://expiator8.github.io/p/agent-specification-and-review/</link>
+        <pubDate>Thu, 09 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/agent-specification-and-review/</guid>
+        <description>&lt;p&gt;비밀번호 재설정 기능을 맡길 때 “작동하게 만들어 줘”보다 “만료된 링크를 두 번째로 열면 어떤 화면을 보는가”가 구현과 검토에 도움이 됩니다. 명세를 얼마나 길게 쓸지보다 그 문장으로 어떤 결과를 판정할 수 있는지가 중요합니다.&lt;/p&gt;
+&lt;h2 id="구현을-시작하는-조건"&gt;구현을 시작하는 조건&lt;/h2&gt;
+&lt;p&gt;결과가 그럴듯해도 기대한 동작과 어긋난 경험에서 사전 명세가 출발했다고 설명합니다. 요구사항을 일찍 고정할 때 뒤늦게 발견한 제약을 어떻게 반영할지도 질문하게 됩니다. &lt;a href="https://medium.com/activated-thinker/the-method-that-replaces-spec-driven-development-idsd-66e921f6cdf7"&gt;명세 주도 개발의 한계 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;설치 직후 프롬프트에서 진행을 멈추는 방식과 요구사항·추적표·구조도까지 남기는 방식을 비교합니다. 변경 영향과 필요한 증거의 수준에 맞춰 산출물의 양을 정할 수 있습니다. &lt;a href="https://medium.com/@wasowski.jarek/comparing-15-spec-driven-development-frameworks-sdd-c052df529274"&gt;명세 프레임워크 비교 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;프로젝트에 들어온 에이전트가 알아야 할 제약과 코드베이스의 공통 정보를 한 문서에 둡니다. 특정 작업 한 번에만 쓰는 요구와 상시 적용할 내용을 구분합니다. &lt;a href="https://uxplanet.org/claude-md-best-practices-1ef4f861ce7c"&gt;CLAUDE.md의 프로젝트 지침 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;스크럼과 칸반에서 어떤 계약이 갖춰져야 구현을 시작할 수 있을지 논합니다. 진행 중 발견한 제약도 같은 명세에서 갱신할 수 있어야 합니다. &lt;a href="https://levelup.gitconnected.com/spec-driven-development-in-scrum-and-kanban-where-the-spec-actually-lives-b4cc7025d971"&gt;스크럼·칸반에서 명세를 두는 위치 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;이미 요구사항 문서가 있어도 모델이 따를 작업 명세와 검증 기준으로 이어지는지 확인한 경험을 다룹니다. 문서와 완료 조건을 함께 읽을 수 있는 경로가 필요합니다. &lt;a href="https://heeki.medium.com/using-spec-driven-development-with-claude-code-4a1ebe5d9f29"&gt;Claude Code와 명세 기반 작업&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="생성된-변경을-검토하기"&gt;생성된 변경을 검토하기&lt;/h2&gt;
+&lt;p&gt;테스트가 통과한 리팩터링에서 기존 널 검사가 사라진 것을 뒤늦게 발견한 회고입니다. 결과가 비슷해 보여도 삭제된 조건마다 어떤 입력을 다뤘는지 확인하는 편이 좋습니다. &lt;a href="https://levelup.gitconnected.com/ai-isnt-replacing-developers-it-s-doing-something-worse-2d18fb595362"&gt;검토에서 빠진 널 검사 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;프로토타입을 손질할 수 있었던 배경으로 저자의 프런트엔드 경험이 등장합니다. 아이디어를 뽑는 속도와 생성된 결과를 평가하거나 수정하는 능력을 따로 생각할 수 있습니다. &lt;a href="https://michalmalewicz.medium.com/you-only-have-weeks-left-to-vibe-code-09a89c3d3f9b"&gt;빠른 프로토타입과 제품 코드 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;에이전트가 복잡한 부분은 풀면서 단순한 곳에서 놓칠 수 있다는 관찰입니다. 생성된 변경은 팀의 기존 테스트와 인터페이스 계약에 다시 대조합니다. &lt;a href="https://ai.gopubby.com/code-is-not-cheap-how-to-multiply-your-ais-output-with-software-fundamentals-40fff5a00f9f"&gt;AI 출력과 소프트웨어 기본기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;새 프레임워크를 모두 따라가기보다 여러 제품에서 되풀이되는 기본 개념을 먼저 익히자는 글입니다. 실행 결과를 관찰하고 잘못된 행동을 되돌릴 수 있는지 각 도구에 같은 질문을 던질 수 있습니다. &lt;a href="https://medium.com/lets-code-future/30-core-agentic-engineering-concepts-every-developer-should-know-5066b3117f69"&gt;도구를 넘어서는 에이전트 개념 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>LLM 위키에 원문과 해석을 함께 남기는 방법</title>
+        <link>https://expiator8.github.io/p/llm-wiki-authoring-sources/</link>
+        <pubDate>Thu, 02 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/llm-wiki-authoring-sources/</guid>
+        <description>&lt;p&gt;논문 두 편에서 서로 다른 수치를 발견했을 때 요약 숫자 하나만 남겨 두면 나중에 어느 쪽의 조건이 달랐는지 알기 어렵습니다. 원문은 보존하고, 비교 결과는 고칠 수 있는 별도 페이지에 적고, 각 주장에 원문의 위치를 연결하면 다음 질문을 그 자리에서 시작할 수 있습니다.&lt;/p&gt;
+&lt;h2 id="자료를-넣고-다시-읽는-경로"&gt;자료를 넣고 다시 읽는 경로&lt;/h2&gt;
+&lt;p&gt;자료를 추가하고 연결하고 질의하는 동작을 명령으로 구분한 예입니다. 메모가 어떤 근거에서 나왔는지 질문하는 절차도 별도 작업으로 둡니다. &lt;a href="https://medium.com/@tahirbalarabe2/build-an-ai-second-brain-llm-wiki-pattern-with-claude-code-and-obsidian-fc41cc213d50"&gt;개인 위키 수집 명령&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;PDF를 대화마다 다시 올리는 경험을 출발점으로, 사람이 보는 편집기와 자료를 정리하는 도구의 역할을 나눕니다. &lt;a href="https://pub.towardsai.net/llm-wiki-obsidian-claude-tutorial-87b0dc0872c4"&gt;Obsidian과 Claude로 만든 위키 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;회의 메모와 문서를 함께 저장할 때 개체와 관계의 유형을 기입하면 에이전트가 같은 자료를 다른 세션에서 다시 해석할 수 있습니다. &lt;a href="https://medium.com/@senol.isci/build-an-llm-wiki-for-your-ai-agents-b993af38d7c4"&gt;형식이 있는 지식 그래프&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;개발 문서, 설계 결정, 회고를 개인 위키의 다른 자료와 함께 관리한 예입니다. 결론을 남길 때 선택 이유와 적용 범위도 적어 두면 이후 변경을 해석하기 쉽습니다. &lt;a href="https://medium.com/@roanmonteiro/building-a-complete-personal-harness-llm-wiki-developers-second-brain-in-obsidian-d7b61c7398ff"&gt;개발자의 결정 기록과 위키 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;프로젝트 전체를 한 번에 읽히기 어려운 문제에서 출발해 문서와 코드의 관계를 별도 표현으로 보관하는 도구를 소개합니다. &lt;a href="https://medium.com/agentic-builders/how-to-use-lat-md-turn-any-folder-into-a-validated-knowledge-graph-8cffac54ceaa"&gt;폴더를 검증 가능한 지식 그래프로 만들기 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="얼마나-코드로-고정할까"&gt;얼마나 코드로 고정할까&lt;/h2&gt;
+&lt;p&gt;같은 작업을 파이썬 패키지와 하나의 마크다운 지침으로 구현한 비교입니다. 재현되어야 하는 처리와 에이전트가 자료마다 판단해도 되는 부분을 나눠 볼 수 있습니다. &lt;a href="https://pub.towardsai.net/i-built-karpathys-llm-wiki-twice-once-as-code-once-as-a-md-heres-what-each-one-gives-up-08b31170999a"&gt;패키지와 지침 파일로 만든 같은 위키&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;원자료를 넣고 질문을 받는 동작 외에, 오래되거나 연결이 깨진 페이지를 확인하는 점검을 별도로 둔 구현입니다. 문서의 유지비를 수집 단계에서부터 고려합니다. &lt;a href="https://medium.com/@k.balu124/i-used-karpathys-llm-wiki-to-build-a-knowledge-base-that-maintains-itself-with-ai-df968e4f5ea0"&gt;수집·질의·점검 명령&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;코드 저장소를 입력으로 받아 사용자 문서와 내부 문서를 작성한 실험입니다. 같은 구현에서도 읽는 사람에 따라 설명해야 할 책임과 사용법이 달라집니다. &lt;a href="https://medium.com/@k.balu124/how-i-turned-andrej-karpathys-llm-wiki-into-a-tool-that-writes-wiki-s-from-code-cfb7f73afa52"&gt;저장소에서 위키 생성&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;문서를 매번 다시 조합하는 대신 미리 연결된 페이지를 만드는 구조를 분석합니다. 무엇을 개별 문서로 취급하고 어떤 연결을 허용하는지가 후속 질문의 경로를 결정합니다. &lt;a href="https://medium.com/data-science-collective/the-schema-is-the-product-an-architectural-reading-of-karpathys-llm-wiki-abf2fbb838c8"&gt;지식 페이지의 스키마&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>코드가 동작한 다음에 남는 문제들</title>
+        <link>https://expiator8.github.io/p/engineering-workflows-field-notes/</link>
+        <pubDate>Thu, 02 Jul 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/engineering-workflows-field-notes/</guid>
+        <description>&lt;p&gt;동네 체육관의 예약 화면에서 빈 시간이 사라지지 않는다고 가정해 봅시다. 화면을 새로 그릴지, 조회 응답을 줄일지, 예약 상태를 갱신할지는 원인을 찾은 뒤에 정할 일입니다. 비슷해 보이는 버그도 고칠 위치가 다릅니다.&lt;/p&gt;
+&lt;h2 id="화면에서-보인-증상을-입력까지-추적하기"&gt;화면에서 보인 증상을 입력까지 추적하기&lt;/h2&gt;
+&lt;p&gt;느린 대시보드의 원인이 브라우저에 과도한 데이터를 보내는 API일 수 있다는 사례입니다. 응답 크기와 화면 처리 시간을 따로 재면 어느 쪽을 바꿔야 할지 판단할 수 있습니다. &lt;a href="https://medium.com/skillstuff/most-developers-are-solving-the-wrong-problem-a436641f9148"&gt;보이는 문제와 원인 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;화면에서 버튼을 숨기는 것과 서버가 요청자의 접근을 검증하는 것은 별개의 일입니다. 예약 변경처럼 보호해야 하는 동작의 권한은 실제 처리 지점에서 확인합니다. &lt;a href="https://medium.com/skillstuff/the-authentication-mistake-that-created-a-security-hole-9ec525d88545"&gt;인증 검사의 위치 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;각 메서드가 예외를 잡고 정상처럼 반환하면 어느 호출자가 실패를 수습할지 알 수 없습니다. 실패를 처리할 수 있는 계층과 진단 정보를 남길 지점을 정합니다. &lt;a href="https://blog.stackademic.com/junior-devs-use-try-catch-everywhere-senior-devs-use-these-4-exception-handling-patterns-dcd869ed6551"&gt;자바 예외 처리 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="다음-사람이-변경할-수-있는-코드"&gt;다음 사람이 변경할 수 있는 코드&lt;/h2&gt;
+&lt;p&gt;운영 중 고장난 코드를 고친 경험이 코드의 평가 기준을 바꿨다는 글입니다. 다음 수정자가 전제 조건을 읽고 실패 범위를 예상할 수 있는지 살펴봅니다. &lt;a href="https://medium.com/skillstuff/7-coding-patterns-i-stole-from-senior-engineers-c95f757e52a6"&gt;유지보수에서 드러나는 코드 패턴 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;저자가 동료에게 배운 습관에는 코드를 쓰기 전에 질문하고 기존 기능을 먼저 덜어 내는 일이 있습니다. 이름만으로 무엇을 읽거나 바꾸는지 알 수 있는지도 검토합니다. &lt;a href="https://medium.com/skillstuff/9-coding-habits-i-learned-from-senior-engineers-eaff0937e100"&gt;구현 전에 남겨 두는 질문 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;동작을 설명하는 코드가 과도한 추상화보다 수정하기 쉬웠던 경험을 다룹니다. 이름과 흐름을 따라 실제 업무 규칙까지 바로 읽을 수 있는지 확인합니다. &lt;a href="https://medium.com/skillstuff/simple-code-is-what-senior-engineers-fight-for-562867675c48"&gt;단순한 코드의 유지보수 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;한 업무 규칙이 웹 요청, 배치, 모바일 등 여러 곳에서 조금씩 달라지는 문제입니다. 같은 정책이어야 하는 판단부터 모아 어느 곳이 기준인지 정합니다. &lt;a href="https://medium.com/skillstuff/the-dirty-code-pattern-developers-keep-rebuilding-462fd69024af"&gt;반복해서 생기는 코드 구조 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;안전 요구가 높은 소프트웨어의 규칙을 도구로 검사할 수 있을 만큼 작게 만드는 접근을 소개합니다. 팀 규칙도 실제로 판정할 입력과 허용 범위가 있어야 검토에 쓸 수 있습니다. &lt;a href="https://medium.com/@lordmoma/the-rules-nasa-uses-to-write-code-that-cant-fail-your-ai-tools-break-all-of-them-8d0377998efb"&gt;오류에 강한 코딩 규칙과 AI · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>코딩 에이전트에서 모델 밖에 두는 것들</title>
+        <link>https://expiator8.github.io/p/agent-tools-and-control/</link>
+        <pubDate>Tue, 23 Jun 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/agent-tools-and-control/</guid>
+        <description>&lt;p&gt;모델이 파일을 바꿨다는 메시지와 파일이 올바르게 바뀌었다는 증거는 서로 다릅니다. 한 번의 수정 작업을 입력 준비, 실행 권한, 도구의 결과, 변경 검증으로 나누면 실패한 단계를 다시 실행할 수 있습니다.&lt;/p&gt;
+&lt;h2 id="어떤-작업을-도구에-맡길까"&gt;어떤 작업을 도구에 맡길까&lt;/h2&gt;
+&lt;p&gt;외부 도구를 일정한 형태로 연결하는 편의와 연결 계층이 추가하는 복잡성을 비교하는 의견입니다. 하나의 고정된 명령만 필요할 때와 여러 서비스가 공통 인터페이스를 써야 할 때를 구분합니다. &lt;a href="https://uxplanet.org/mcp-is-dead-cf16b667ba6d"&gt;MCP 계층의 비용 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;저장소를 격리된 컨테이너에 마운트해 도구를 실행한 사례입니다. 호스트와 공유한 디렉터리나 외부 연결은 여전히 실제 작업 범위에 들어갑니다. &lt;a href="https://levelup.gitconnected.com/stop-babysitting-claude-code-get-work-done-10x-faster-with-code-container-fcd515381751"&gt;컨테이너 안에서 코드 수정&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;세션마다 금지 경로와 런타임 버전을 되풀이한 저자는 재사용 가능한 프로젝트 설정으로 이를 옮겼습니다. 모든 작업에 공통인 제한과 이번 요청에만 필요한 맥락을 구분합니다. &lt;a href="https://levelup.gitconnected.com/claude-code-best-practices-12-patterns-agentic-engineers-use-65264e3eb919"&gt;코딩 세션에 남길 공통 설정 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;모델의 도구 선택을 실제 핸들러에 연결하고 그 결과를 다시 모델에 전달하는 흐름을 구현합니다. 등록된 도구의 입력 형태와 실행 권한을 확인하는 지점이 생깁니다. &lt;a href="https://levelup.gitconnected.com/building-claude-code-with-harness-engineering-d2e8c0da85f0"&gt;도구 실행 루프를 만드는 과정 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="모델기반-도구가-달라질-때"&gt;모델·기반 도구가 달라질 때&lt;/h2&gt;
+&lt;p&gt;모델 교체로 기존 실행 환경의 일부 책임까지 제공자 쪽으로 이동할 수 있다는 분석입니다. 작업 품질뿐 아니라 오류 기록과 재시도가 어디서 이루어지는지도 비교할 수 있습니다. &lt;a href="https://medium.com/data-science-collective/what-anthropic-didnt-say-about-opus-4-8-it-s-anthropic-absorbing-your-harness-6d4ea10bf66d"&gt;모델 변경과 실행 환경의 책임 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;에이전트가 일할 환경에서 제약 조건, 피드백, 문서 구조를 사람이 설계하는 접근을 비교합니다. 어떤 규칙을 도구가 검사할 수 있는지가 중요한 설계 대상입니다. &lt;a href="https://ai.gopubby.com/harness-engineering-what-every-ai-engineer-needs-to-know-in-2026-0ab649e5686a"&gt;에이전트 실행 환경 설계 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;메모리와 응답 지연 탓에 벤치마크 점수가 높은 모델도 실제 기기에서는 사용할 수 없었던 출발점이 나옵니다. 자신의 코드와 기기에서 한 번의 수정이 끝나는 시간을 재는 편이 구체적입니다. &lt;a href="https://medium.com/data-science-collective/what-is-the-best-local-llm-for-coding-in-2026-8dab3619ff89"&gt;로컬 코딩 모델을 고르는 조건 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;익숙한 실행기의 설치 편의와 성능·설정 자유도를 분리해 보자는 사용자의 의견입니다. 모델 선택과 추론 서버 선택을 독립된 실험으로 구성할 수 있습니다. &lt;a href="https://blog.gopenai.com/why-you-should-completely-avoid-ollama-in-2026-6135d9e8591e"&gt;로컬 모델 실행기 비교 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;생성 결과를 제품에 넣는 단계에서는 원하는 동작을 검사하는 절차가 필요하다는 글입니다. 작업을 위임할 때 변경 가능한 파일과 합격 조건을 함께 정해 둡니다. &lt;a href="https://ai.plainenglish.io/vibe-coding-is-dead-heres-what-replaced-it-aa7d2889b05a"&gt;에이전트 기반 코드 개발의 검증&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;개발 도구를 팀에 도입할 때 깨지기 쉬운 설정, 로컬 환경 재현, 의존성 관리처럼 지금 시간이 드는 문제를 먼저 찾으라는 관점입니다. &lt;a href="https://medium.com/lets-code-future/top-5-emerging-dev-tools-to-watch-in-2026-2f2607e8f6b9"&gt;새로운 개발 도구 목록 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>예약한 ECS 작업이 실제로 끝났는지 확인하기</title>
+        <link>https://expiator8.github.io/p/scheduled-task-results/</link>
+        <pubDate>Mon, 22 Jun 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/scheduled-task-results/</guid>
+        <description>&lt;p&gt;매일 아침 전날의 관측값을 모아 일별 통계 파일을 만든다고 합시다. 스케줄러는 시간에 맞춰 실행 요청을 보냈고 오류 수도 0입니다. 그런데 파일은 아직 없습니다. 예약 작업에는 시계가 울리는 시점, 프로그램이 끝나는 시점, 결과를 사용하는 시점이 있습니다.&lt;/p&gt;
+&lt;h2 id="어디까지-성공했는지-읽기"&gt;어디까지 성공했는지 읽기&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;남은 기록&lt;/th&gt;
+&lt;th&gt;알 수 있는 것&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;EventBridge Scheduler가 대상 호출에 성공&lt;/td&gt;
+&lt;td&gt;호출 요청을 전달함&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ECS 태스크 상태 변경 이벤트에 &lt;code&gt;STOPPED&lt;/code&gt; 기록&lt;/td&gt;
+&lt;td&gt;태스크가 종료됨. 중지 사유와 해당 컨테이너의 종료 코드를 확인할 수 있음&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;해당 날짜의 산출물과 완료 기록 존재&lt;/td&gt;
+&lt;td&gt;소비자가 사용할 결과가 저장됨&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;스케줄러의 재시도 정책과 실패 메시지 큐(DLQ)는 대상 호출 실패를 다룹니다. ECS가 요청을 받아들인 뒤 컨테이너에서 파일 쓰기가 실패하면 태스크 종료 이벤트와 앱 로그에서 원인을 찾아야 합니다. 시작 전에 태스크가 멈췄다면 컨테이너 종료 코드가 없을 수도 있으므로 중지 사유도 같이 봅니다. &lt;a href="https://docs.aws.amazon.com/scheduler/latest/UserGuide/configuring-schedule-dlq.html"&gt;Scheduler의 실패 메시지 큐&lt;/a&gt; · &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_task_events.html"&gt;ECS 태스크 상태 변경 이벤트&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="같은-날짜가-두-번-실행되면"&gt;같은 날짜가 두 번 실행되면&lt;/h2&gt;
+&lt;p&gt;예약 시간이 지나도 앞선 실행은 여전히 작업 중일 수 있습니다. 통계 파일의 기준 날짜를 예약 시간과 명시적인 업무 시간대로 정해 두면, 자정 뒤에 재시도하더라도 같은 날을 다시 처리할 수 있습니다. 일광 절약 시간을 쓰는 지역이라면 현지 시각에 맞춰 매일 실행하는 것과 고정 간격으로 실행하는 것의 차이도 고려합니다.&lt;/p&gt;
+&lt;p&gt;동일 날짜를 처리하는 실행 둘이 결과 행을 각각 추가하면 통계가 두 배가 됩니다. 날짜별로 결과 한 건만 허용하고 같은 입력을 다시 집계했을 때 그 결과를 교체하게 만들 수 있습니다. 알림 발송처럼 되돌리기 어려운 후속 작업은 완료 기록과 발송 여부를 함께 추적합니다. 마지막 성공 날짜가 늦어졌을 때 알림을 걸어 두면 실행 자체가 빠진 날도 발견할 수 있습니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>서명이 맞는 JWT를 API가 거절해야 하는 경우</title>
+        <link>https://expiator8.github.io/p/jwt-issuer-audience-and-time/</link>
+        <pubDate>Fri, 19 Jun 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/jwt-issuer-audience-and-time/</guid>
+        <description>&lt;p&gt;천문대가 관측 일정 API와 기기 점검 API를 운영하고, 한 인증 서버가 양쪽의 토큰에 서명한다고 가정해 봅시다. 관측 일정용 토큰을 점검 API로 보내도 공개 키로 서명은 검증됩니다. 그렇다면 점검 API는 무엇을 근거로 이 요청을 거절할까요?&lt;/p&gt;
+&lt;h2 id="발급자와-수신자를-따로-확인합니다"&gt;발급자와 수신자를 따로 확인합니다&lt;/h2&gt;
+&lt;pre&gt;&lt;code class="language-json"&gt;{
+  &amp;quot;iss&amp;quot;: &amp;quot;https://issuer.example&amp;quot;,
+  &amp;quot;sub&amp;quot;: &amp;quot;observer-42&amp;quot;,
+  &amp;quot;aud&amp;quot;: &amp;quot;observation-calendar&amp;quot;,
+  &amp;quot;nbf&amp;quot;: 1800000000,
+  &amp;quot;exp&amp;quot;: 1800000600
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;iss&lt;/code&gt;는 누가 발급했는지, &lt;code&gt;sub&lt;/code&gt;는 그 발급자가 누구를 주체로 삼았는지, &lt;code&gt;aud&lt;/code&gt;는 어느 서비스에 제시할 수 있는지 나타냅니다. 점검 API가 기대하는 대상이 &lt;code&gt;equipment-check&lt;/code&gt;라면 예시 토큰은 거절됩니다. &lt;code&gt;aud&lt;/code&gt;는 문자열 또는 문자열 배열일 수 있으므로 배열이라면 기대한 값이 원소로 있는지 검사합니다. 여러 발급자를 받는 시스템에서 사용자를 찾을 때는 발급자 안에서만 고유한 &lt;code&gt;sub&lt;/code&gt;가 있을 수 있다는 점도 고려합니다. &lt;a href="https://www.rfc-editor.org/rfc/rfc7519#section-4.1"&gt;RFC 7519의 등록 클레임&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="검증-키와-시간에는-기준이-필요합니다"&gt;검증 키와 시간에는 기준이 필요합니다&lt;/h2&gt;
+&lt;p&gt;RS256에서는 발급자가 개인 키로 서명하고 API는 신뢰하는 발급자의 공개 키로 검증합니다. API가 허용할 알고리즘과 발급자를 미리 정해 둡니다. 서명 키를 선택하는 &lt;code&gt;kid&lt;/code&gt;가 있더라도 그 값은 미리 신뢰한 키 집합 안에서 후보를 찾는 용도입니다. 서명만 적용한 JWT의 본문은 누구나 읽을 수 있으므로 개인 키나 비밀 데이터를 담지 않습니다. &lt;a href="https://www.rfc-editor.org/rfc/rfc8725#section-3.1"&gt;JWT 보안 권고&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;위 예시의 사용 가능 구간은 초 단위로 &lt;code&gt;1800000000 ≤ 현재 시각 &amp;lt; 1800000600&lt;/code&gt;입니다. 시각 오차를 허용하지 않는다면 정확히 종료 시각에 도달한 요청도 만료입니다. 발급 시각인 &lt;code&gt;iat&lt;/code&gt;를 추가해도 &lt;code&gt;exp&lt;/code&gt;를 대신하지 않습니다. 어떤 클레임을 필수로 받을지는 해당 API의 토큰 규약에 명시해 두어야 합니다. &lt;a href="https://www.rfc-editor.org/rfc/rfc7519#section-4.1.4"&gt;RFC 7519의 유효 시간&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;마지막으로 토큰이 유효해도 요청한 동작의 권한은 따로 검사합니다. 일정 조회가 허용된 관측자가 일정을 수정할 수 있는지는 서명이나 만료 시각만으로 판단할 수 없습니다. 검증 사례도 ‘서명이 깨진 토큰’, ‘다른 API용 토큰’, ‘정확히 만료된 토큰’, ‘유효하지만 수정 권한이 없는 사용자’로 나누면 어느 경계에서 거절했는지 확인할 수 있습니다.&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>ORM의 기본값은 언제 채워질까?</title>
+        <link>https://expiator8.github.io/p/orm-defaults-and-write-paths/</link>
+        <pubDate>Mon, 01 Jun 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/orm-defaults-and-write-paths/</guid>
+        <description>&lt;p&gt;실험 노트를 저장하는 프로그램에서 모든 기록에 똑같은 생성 시각이 찍혔습니다. 컬럼에 현재 시각을 기본값으로 지정했는데도 일어난 일입니다. 이런 코드를 읽을 때는 먼저 ‘누가, 언제 시계를 읽었을까?’를 따져 봅니다.&lt;/p&gt;
+&lt;h2 id="호출-결과와-함수는-수명이-다릅니다"&gt;호출 결과와 함수는 수명이 다릅니다&lt;/h2&gt;
+&lt;p&gt;일반 SQLAlchemy 선언형 모델에서 다음 두 줄은 서로 다른 기본값을 만듭니다. 예시의 &lt;code&gt;utc_now&lt;/code&gt;는 호출할 때마다 UTC 현재 시각을 반환하는 함수입니다.&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-python"&gt;created_at = mapped_column(DateTime(timezone=True), default=utc_now())
+created_at = mapped_column(DateTime(timezone=True), default=utc_now)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;첫 줄은 파이썬이 클래스 본문을 실행할 때 시계를 한 번 읽습니다. 두 번째 줄은 함수를 보관했다가 INSERT에 값이 빠졌을 때 호출합니다. 그러므로 두 번째 방식에서도 객체를 만든 직후와 &lt;code&gt;flush()&lt;/code&gt;를 마친 뒤에 읽는 값이 다를 수 있습니다. SQLAlchemy의 데이터클래스 매핑에서 객체 생성 시점에 새 값이 필요하다면 &lt;code&gt;default_factory&lt;/code&gt;가 그 역할을 맡습니다. &lt;a href="https://docs.sqlalchemy.org/en/20/core/defaults.html"&gt;SQLAlchemy 기본값&lt;/a&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;값이 필요한 시점&lt;/th&gt;
+&lt;th&gt;값을 만드는 곳&lt;/th&gt;
+&lt;th&gt;확인할 것&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;객체를 생성하는 즉시&lt;/td&gt;
+&lt;td&gt;생성자 또는 기본값 팩터리&lt;/td&gt;
+&lt;td&gt;객체 두 개를 따로 만들어 값을 확인합니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ORM이 INSERT를 실행할 때&lt;/td&gt;
+&lt;td&gt;클라이언트 측 컬럼 기본값&lt;/td&gt;
+&lt;td&gt;해당 필드를 생략하고 저장한 뒤 읽습니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SQL을 직접 보내는 경우까지&lt;/td&gt;
+&lt;td&gt;DB 컬럼의 DEFAULT&lt;/td&gt;
+&lt;td&gt;직접 INSERT하며 해당 컬럼을 생략해 봅니다. 명시적으로 보낸 NULL은 별도 입력입니다.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="저장-경로를-바꾸면-훅도-달라집니다"&gt;저장 경로를 바꾸면 훅도 달라집니다&lt;/h2&gt;
+&lt;p&gt;Django에서 &lt;code&gt;save()&lt;/code&gt;를 재정의해 제목에서 검색용 문자열을 계산했다면 &lt;code&gt;QuerySet.update()&lt;/code&gt;로 제목을 일괄 수정할 때는 그 계산이 실행되지 않습니다. &lt;code&gt;update()&lt;/code&gt;는 바로 SQL을 실행하며 모델의 &lt;code&gt;save()&lt;/code&gt;와 &lt;code&gt;pre_save&lt;/code&gt;, &lt;code&gt;post_save&lt;/code&gt; 시그널을 거치지 않습니다. 두 경로의 결과를 같게 유지해야 한다면 일괄 갱신에도 계산값을 함께 전달하거나, 모든 쓰기 경로에 적용될 DB 제약이나 생성 컬럼을 검토합니다. &lt;a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#update"&gt;Django QuerySet.update&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;TypeORM의 구독자에서도 같은 질문이 통합니다. &lt;code&gt;repository.update()&lt;/code&gt;의 수정 이벤트에는 전달한 일부 필드만 있을 수 있습니다. 구독자가 수정 전 행이나 기본 키를 항상 받는다고 전제하면 호출자가 저장 방식을 바꾸는 순간 잘못된 값을 사용하게 됩니다. &lt;a href="https://typeorm.io/docs/listeners-and-subscribers"&gt;TypeORM 구독자&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="모델-선언과-실제-테이블을-함께-확인합니다"&gt;모델 선언과 실제 테이블을 함께 확인합니다&lt;/h2&gt;
+&lt;p&gt;DB에 기본값을 두기로 했다면 운영 테이블에도 그 정의가 있어야 합니다. Alembic의 &lt;code&gt;revision --autogenerate&lt;/code&gt;는 비교 결과를 초안으로 만듭니다. 예를 들어 컬럼 이름 변경을 삭제와 추가로 제시할 수 있고, 서버 기본값 비교는 설정과 DB에 따라 달라집니다. 생성된 SQL이 기존 행을 보존하는지 읽고, 적용 뒤 직접 INSERT하는 경로까지 확인하면 기본값이 어느 계층에 있는지 분명해집니다. &lt;a href="https://alembic.sqlalchemy.org/en/latest/autogenerate.html"&gt;Alembic 자동 생성 범위&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>ECS에서 새 이미지가 트래픽을 받기까지</title>
+        <link>https://expiator8.github.io/p/ecs-deployment-health/</link>
+        <pubDate>Fri, 29 May 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/ecs-deployment-health/</guid>
+        <description>&lt;p&gt;컨테이너 이미지를 ECR에 올리는 데 성공했는데 웹 요청에는 이전 버전이 응답합니다. 어디까지 배포된 걸까요? 이미지 저장, 태스크 실행, 요청 전달은 각각 다른 기록을 남깁니다.&lt;/p&gt;
+&lt;h2 id="실행할-버전-특정하기"&gt;실행할 버전 특정하기&lt;/h2&gt;
+&lt;p&gt;ECR은 이미지를 보관합니다. ECS의 태스크 정의에는 이미지, 실행 명령, CPU와 메모리, 역할, 로그 설정이 들어갑니다. 같은 패밀리에 정의를 다시 등록하면 새 리비전이 생깁니다. 이미지의 다이제스트를 기록하면 태그가 나중에 옮겨져도 어느 이미지를 배포했는지 대조할 수 있습니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"&gt;ECS 태스크 정의의 항목&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;상시 웹 서버는 ECS 서비스가 지정한 수의 태스크를 유지합니다. 새 정의를 등록했다면 서비스의 배포가 그 리비전을 실제로 참조하는지 봅니다. 일회성 변환 작업에는 별도의 서비스 없이 태스크를 한 번 실행하고 종료 결과를 받을 수도 있습니다. 종료가 정상인 프로그램을 상시 서비스에 넣으면 ECS가 종료된 자리를 계속 채웁니다.&lt;/p&gt;
+&lt;h2 id="실행-중인-태스크와-요청을-받을-준비가-된-태스크"&gt;실행 중인 태스크와 요청을 받을 준비가 된 태스크&lt;/h2&gt;
+&lt;p&gt;예를 들어 전시 일정 API가 시작하면서 검색 색인을 읽는다고 합시다. 프로세스가 떴어도 색인을 열기 전에는 조회를 처리할 수 없습니다. 준비 상태를 나타내는 HTTP 경로를 정하고, 로드 밸런서 대상 그룹이 그 경로와 실제 리스닝 포트로 요청하도록 합니다. 대상이 비정상이면 상태 사유에서 응답 코드 불일치와 응답 시간 초과를 구별할 수 있습니다. &lt;a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"&gt;Application Load Balancer 상태 확인&lt;/a&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;보이는 현상&lt;/th&gt;
+&lt;th&gt;다음에 확인할 기록&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;새 이미지가 있지만 새 태스크가 없음&lt;/td&gt;
+&lt;td&gt;서비스가 선택한 태스크 정의와 배포 이벤트&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;태스크가 앱 로그를 남기기 전에 종료됨&lt;/td&gt;
+&lt;td&gt;태스크의 중지 사유, 이미지 가져오기와 설정 주입 결과&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;새 태스크가 실행 중인데 요청에 실패함&lt;/td&gt;
+&lt;td&gt;대상 그룹의 상태 사유, 앱의 준비 상태 응답, 리스너의 대상 그룹&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;구버전이 계속 응답함&lt;/td&gt;
+&lt;td&gt;새 배포의 진행·실패·롤백 상태와 요청이 도착한 서비스 버전&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;롤링 배포에서 회로 차단기와 자동 롤백을 켜면 새 배포가 안정 상태에 이르지 못할 때 직전의 완료된 배포로 돌아갈 수 있습니다. 첫 배포처럼 돌아갈 완료 이력이 없는 경우에는 실패 원인을 해결한 리비전을 배포해야 합니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"&gt;ECS 배포 회로 차단기&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>VPC에서 패킷이 멈춘 구간 찾기</title>
+        <link>https://expiator8.github.io/p/vpc-traffic-paths/</link>
+        <pubDate>Mon, 11 May 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/vpc-traffic-paths/</guid>
+        <description>&lt;p&gt;사설 서브넷의 컨테이너가 이미지를 받지 못했습니다. 같은 서브넷에 있는 데이터베이스에는 연결됩니다. 두 요청이 첫 번째 네트워크 인터페이스를 공유하더라도 목적지와 경로는 다릅니다. 이럴 때는 실패한 요청 한 건의 출발지, 목적지 이름, 포트를 적어 놓고 따라가면 됩니다.&lt;/p&gt;
+&lt;h2 id="주소와-경로를-따로-계산하기"&gt;주소와 경로를 따로 계산하기&lt;/h2&gt;
+&lt;p&gt;IPv4에서 &lt;code&gt;/27&lt;/code&gt;은 앞의 27비트가 고정된 주소 범위입니다. 남은 5비트로 32개 주소를 표현합니다. 일반적인 AWS IPv4 서브넷은 이 가운데 앞 네 개와 마지막 한 개를 예약하므로 리소스에 할당할 수 있는 주소는 27개입니다. Fargate 태스크가 하나씩 네트워크 인터페이스를 받는다면 새 버전과 구버전이 함께 뜨는 배포 시점의 주소 수도 계산해야 합니다. &lt;a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"&gt;AWS의 서브넷 주소 계산&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;서브넷이 목적지까지 어떻게 나가는지는 연결된 라우팅 테이블에서 확인합니다. 예를 들어 공인 IPv4 주소가 없는 태스크는 퍼블릭 NAT 게이트웨이를 거쳐 인터넷의 서버로 접속할 수 있습니다. 반면 같은 VPC 안의 인터페이스 엔드포인트로 가는 요청은 사설 IP로 도착합니다. 엔드포인트의 보안 그룹이 태스크에서 오는 HTTPS 연결을 허용하는지도 확인해야 합니다.&lt;/p&gt;
+&lt;h2 id="이미지-한-장에-목적지가-여럿인-이유"&gt;이미지 한 장에 목적지가 여럿인 이유&lt;/h2&gt;
+&lt;p&gt;ECR에 저장한 사설 이미지를 Linux Fargate 1.4.0 이상에서 인터넷 경로 없이 받는 경우를 생각해 봅니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;요청&lt;/th&gt;
+&lt;th&gt;확인할 곳&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;레지스트리 인증과 API 호출&lt;/td&gt;
+&lt;td&gt;ECR API 인터페이스 엔드포인트와 사설 DNS 해석&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;이미지 매니페스트 조회&lt;/td&gt;
+&lt;td&gt;ECR Docker 레지스트리 인터페이스 엔드포인트의 HTTPS 접근&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;이미지 레이어 다운로드&lt;/td&gt;
+&lt;td&gt;S3 게이트웨이 엔드포인트와 태스크 서브넷의 라우팅 테이블 연결&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;시작 로그 전송&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;awslogs&lt;/code&gt;를 쓸 때 CloudWatch Logs 엔드포인트로 가는 경로와 로그 쓰기 권한&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;매니페스트를 읽은 뒤 레이어 다운로드에서 멈춘다면 첫 두 경로는 이미 일을 한 셈입니다. 그때는 S3 경로와 엔드포인트 정책부터 봅니다. DNS 응답도 연결도 정상인데 접근 거부 응답을 받았다면 태스크 실행 역할까지 확인합니다. &lt;a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html"&gt;ECR의 VPC 엔드포인트 구성&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>코딩 도우미에 반복 작업을 맡기는 세 가지 위치</title>
+        <link>https://expiator8.github.io/p/claude-code-skills-and-hooks/</link>
+        <pubDate>Thu, 16 Apr 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/claude-code-skills-and-hooks/</guid>
+        <description>&lt;p&gt;매번 같은 설명을 입력한다면 무엇을 언제 다시 쓰려는지 먼저 살펴봅니다. 작업을 시작할 때만 읽을 설명, 파일을 저장할 때마다 실행할 검사, 다음날에도 유지할 결정은 다른 곳에 두는 편이 낫습니다.&lt;/p&gt;
+&lt;h2 id="지침-실행-시점-기억"&gt;지침, 실행 시점, 기억&lt;/h2&gt;
+&lt;p&gt;정해진 작업을 반복할 때 필요한 절차를 스킬로 만들고 호출 범위와 위치를 정할 수 있습니다. 글쓰기와 코드 점검처럼 준비물이 다른 작업은 각각의 절차에서 필요한 자료만 읽습니다. &lt;a href="https://code.claude.com/docs/ko/skills"&gt;Claude Code의 스킬 문서&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;정해진 시점마다 실행해야 하는 포맷 검사나 알림은 라이프사이클 이벤트에 연결할 수 있습니다. 훅의 성공 여부와 모델이 작업을 판단한 결과를 따로 확인합니다. &lt;a href="https://code.claude.com/docs/ko/hooks-guide"&gt;Claude Code의 훅 문서&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;공개 사용기는 이전에 논의한 호스팅 조건을 다음 대화에서 다시 설명하는 문제를 외부 메모리 도구로 풀었습니다. 남길 결정과 다시 읽을 필요가 없는 대화 기록을 나누는 출발점입니다. &lt;a href="https://www.reddit.com/r/ClaudeAI/comments/1mdfxtb/how_i_solved_the_biggest_problem_with_claude_lack/"&gt;세션을 넘기는 메모리 사례&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;반복적인 도입 문구까지 출력 비용에 들어간다는 관찰입니다. 한 작업을 같은 입력으로 반복하고 수정의 정확도와 답변 길이를 함께 비교해야 자신의 환경에서 효과를 알 수 있습니다. &lt;a href="https://medium.com/vibe-coding/i-cut-claude-codes-output-tokens-by-75-why-did-nobody-tell-me-3275138852e2"&gt;출력 토큰을 줄인 실험 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="안내서와-실행-환경"&gt;안내서와 실행 환경&lt;/h2&gt;
+&lt;p&gt;모델을 로컬 GPU에서 구동하고 익숙한 코딩 인터페이스와 연결한 사용기입니다. 같은 화면을 쓰더라도 추론을 담당하는 모델과 필요한 하드웨어는 달라질 수 있습니다. &lt;a href="https://medium.com/@joe.njenga/i-tried-gemma-4-on-claude-code-and-found-new-free-google-coding-beast-6d0995ba8645"&gt;Gemma를 코딩 도우미에 연결한 실험 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;모델군을 살펴보는 글로, 특정 연결 도구의 사용기와 구분해서 읽을 수 있습니다. 목적에 맞는 변형과 실행 조건을 확인하는 출발점입니다. &lt;a href="https://medium.com/ai-software-engineer/gemma-4-google-just-released-an-open-source-ai-model-for-developers-9358c440b084"&gt;Gemma 모델 구성 소개 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;개인 서버에 에이전트를 올려 컴퓨터 작업을 맡긴 사용기입니다. 대화를 생성하는 기능과 외부 도구가 실제로 변경을 수행하는 기능을 구분해 읽을 수 있습니다. &lt;a href="https://medium.com/write-a-catalyst/what-apple-and-google-couldnt-build-one-developer-made-with-clawdbot-b94125633790"&gt;VPS의 개인 작업 에이전트 · 공개 부분&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;한 저자의 Claude Code 실험 글을 주제별로 찾아볼 수 있는 모음입니다. 개별 실험의 조건과 결과는 각 글에서 확인합니다. &lt;a href="https://medium.com/@joe.njenga/list/claude-code-bd02c285e37f"&gt;Claude Code 글 모음&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;기능별 튜토리얼과 실행 절차를 모은 연재입니다. 공식 문서로 기능의 동작을 확인하고 특정 작업을 다룬 회차에서 구성 예를 찾아볼 수 있습니다. &lt;a href="https://newsletter.claudecodemasterclass.com/"&gt;Claude Code 뉴스레터&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;개발자가 실제로 구독하는 도구를 다룬 글은 원문 본문을 확인할 수 없어 읽을거리로만 남깁니다. &lt;a href="https://jacob.blog/the-5-paid-subscriptions-i-actually-use-in-2026-as-a-staff-software-engineer-b4261c2e1012"&gt;개발자의 구독 도구 사용기&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>컨테이너는 어느 단계에서 배포된 버전이 될까?</title>
+        <link>https://expiator8.github.io/p/container-from-build-to-service/</link>
+        <pubDate>Tue, 24 Feb 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/container-from-build-to-service/</guid>
+        <description>&lt;p&gt;이미지 저장소에 오늘 날짜의 태그가 생겼는데 접속하면 어제 화면이 보입니다. 빌드가 성공하고 컨테이너가 교체되고 사용자 요청이 그 컨테이너로 향하는 과정은 서로 다른 단계입니다.&lt;/p&gt;
+&lt;h2 id="같은-이미지를-다시-만들-수-있는가"&gt;같은 이미지를 다시 만들 수 있는가&lt;/h2&gt;
+&lt;p&gt;NestJS 컨테이너화 글은 서버에 직접 Node와 의존성을 설치하면서 생기는 환경 차이에서 출발합니다. 빌드에 꼭 필요한 파일과 실행에 필요한 파일을 나눠 놓으면 어느 단계가 실패했는지도 좁힐 수 있습니다. 운영용 Docker 체크리스트에서는 로컬에서 한 번 뜬 컨테이너가 반복적으로 재시작하는 상황을 출발점으로 삼습니다. &lt;a href="https://medium.com/@silverskytechnology/from-local-to-production-dockerizing-a-nestjs-api-e7d35ea2542d"&gt;NestJS의 로컬·운영 실행 환경&lt;/a&gt; · &lt;a href="https://levelup.gitconnected.com/12-docker-best-practices-every-developer-should-follow-in-production-fdadd3976f4a"&gt;운영 컨테이너 체크리스트 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Next.js 배포 연재의 첫 글은 Terraform으로 이미지 저장소를 만들고 이미지를 푸시합니다. 마지막 글은 동일한 앱의 Dockerfile을 다시 살펴 배포용 이미지를 다듬습니다. 이미지가 존재하는지, 예상한 명령으로 부팅하는지, 배포된 다이제스트가 맞는지를 각각 확인할 수 있습니다. &lt;a href="https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-1-4-6216e58dcb89"&gt;Next.js 1편 · ECR과 이미지&lt;/a&gt; · &lt;a href="https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-4-4-94713de71df1"&gt;Next.js 4편 · 운영 Dockerfile&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="누가-실행-환경을-바꾸는가"&gt;누가 실행 환경을 바꾸는가&lt;/h2&gt;
+&lt;p&gt;연재의 두 번째 글은 GitHub Actions와 AWS 사이의 OIDC 인증을, 세 번째 글은 Fargate 실행 환경을 Terraform으로 준비하는 과정을 다룹니다. CI가 인증됐더라도 해당 역할에 없는 작업은 실패합니다. 서비스가 이미지를 가져오지 못하는 경우에는 CI가 이미지를 올릴 때 사용한 권한과 태스크를 시작할 때의 권한을 따로 봐야 합니다. &lt;a href="https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-2-4-36caa082676a"&gt;Next.js 2편 · 워크플로 인증&lt;/a&gt; · &lt;a href="https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-3-4-1b200b961502"&gt;Next.js 3편 · Fargate 구성&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;NestJS 배포 연재도 이미지를 ECR에 올리는 일에서 시작해 ECS의 실행 환경과 배포 파이프라인으로 옮겨 갑니다. 따라서 문제를 재현할 때에는 저장소의 이미지, 실행된 태스크, 서비스가 실제로 연결한 태스크의 순서로 버전 표식을 비교하면 됩니다. 오류가 처음 발생한 단계와 가장 최근에 성공한 단계를 분리할 수 있습니다. &lt;a href="https://towardsaws.com/deploying-nestjs-app-a-step-by-step-guide-from-dockerization-to-aws-ecs-with-ecr-fargate-07fbe7c3f8c3"&gt;NestJS 1편 · 이미지 업로드 · 미리보기&lt;/a&gt; · &lt;a href="https://towardsaws.com/mastering-nestjs-deployment-on-aws-ecs-docker-ecr-and-ci-cd-explained-part-2-4d40865428ab"&gt;NestJS 2편 · ECS 실행 · 미리보기&lt;/a&gt; · &lt;a href="https://towardsaws.com/mastering-nestjs-deployment-on-aws-ecs-docker-ecr-and-ci-cd-explained-part-3-e82aa5340e62"&gt;NestJS 3편 · 배포 파이프라인 · 미리보기&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>NestJS 요청 한 건에서 인증·업무 처리·이벤트를 어디에 둘까?</title>
+        <link>https://expiator8.github.io/p/nest-request-boundaries/</link>
+        <pubDate>Mon, 23 Feb 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/nest-request-boundaries/</guid>
+        <description>&lt;p&gt;예약 등록이 간헐적으로 느리다고 합시다. 요청에 식별자를 붙이는 일, 사용자가 예약해도 되는지 판단하는 일, 등록 결과를 다른 서비스에 전달하는 일을 한 함수에 모으면 어느 단계가 시간을 쓰는지 분리하기 어렵습니다.&lt;/p&gt;
+&lt;h2 id="요청을-통과시킬지-결정하는-곳"&gt;요청을 통과시킬지 결정하는 곳&lt;/h2&gt;
+&lt;p&gt;미들웨어는 요청의 시작을 기록할 수 있습니다. 가드는 어느 라우트로 들어왔는지 알고 그 요청을 허용할지 결정합니다. 인터셉터는 이후 호출을 감싸 응답 시간이나 결과를 관찰할 수 있습니다. NestJS 요청 수명주기와 가드 패턴을 다룬 글을 함께 읽으면 인증 결과를 매번 다시 조회하는 비용과, 오래된 권한을 캐시하는 위험을 함께 비교할 수 있습니다. &lt;a href="https://medium.com/@parasbhatiwal/middleware-guards-and-interceptors-in-nestjs-do-we-really-need-all-three-f06e981cb9cc"&gt;미들웨어·가드·인터셉터의 차이&lt;/a&gt; · &lt;a href="https://medium.com/@connect.hashblock/10-nestjs-guard-patterns-that-boost-performance-07982ec0739d"&gt;가드의 판단 순서와 비용&lt;/a&gt; · &lt;a href="https://medium.com/@priyansu011/10-nestjs-decorators-youll-use-every-day-and-why-they-re-awesome-663b1536a7e8"&gt;라우트와 입력에 붙이는 데코레이터 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;외부 연동은 제공자를 교체할 때 유효한 경계입니다. NestJS 운영 사례는 메모리 캐시와 외부 캐시를 주입 가능한 구성으로 바꾸는 예를 듭니다. Redis 연동 글은 클라이언트와 상태 확인이 여러 위치에 흩어지는 문제를, 모듈 소개 글은 설정과 요청량 제한 같은 공통 기능을 다룹니다. 어떤 모듈을 설치했는지보다 실패·재접속·종료를 누가 맡는지 설명할 수 있어야 합니다. &lt;a href="https://medium.com/@bhagyarana80/nestjs-architecture-that-survived-real-production-traffic-d690fc6afefd"&gt;의존성 주입과 운영 환경&lt;/a&gt; · &lt;a href="https://medium.com/javascript-in-plain-english/the-missing-redis-toolkit-for-nestjs-5e80b5d1d775"&gt;Redis 클라이언트 통합&lt;/a&gt; · &lt;a href="https://medium.com/@Modexa/7-nestjs-modules-that-make-your-backend-feel-faster-2ce3c46b6a24"&gt;설정과 요청 제한 모듈&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="같은-프로세스-밖에서-지켜야-할-약속"&gt;같은 프로세스 밖에서 지켜야 할 약속&lt;/h2&gt;
+&lt;p&gt;멀티테넌트 예제는 요청에서 확인한 테넌트를 데이터 접근 시의 스키마 선택까지 연결합니다. 요청 표식만 바꾸고 조회와 캐시가 이전 테넌트의 데이터를 돌려주면 격리에 실패합니다. 스키마 이력과 초기 데이터의 관리 방법을 다룬 글에서는 서비스가 시작할 때마다 초기화하는 방식과 버전을 명시해 적용하는 방식의 차이를 돌아볼 수 있습니다. &lt;a href="https://medium.com/@anurag.ydv36/the-multi-tenant-system-design-question-that-changed-how-i-build-backends-forever-312ebd6399ca"&gt;테넌트 문맥과 스키마 선택&lt;/a&gt; · &lt;a href="https://ismatbabir.medium.com/unlocking-database-mastery-how-typeorm-migrations-and-seeders-transformed-my-nestjs-workflow-6d2ebcab4250"&gt;TypeORM 마이그레이션과 초기 데이터 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;다른 서비스의 응답을 받아야 현재 요청의 결과를 결정할 수 있다면 호출의 제한 시간과 오류 대응을 정합니다. gRPC 사례는 오류 매핑과 요청 식별자를 함께 다룹니다. 반면 예약이 이미 확정된 뒤에 여러 소비자가 각자 후속 작업을 시작한다면, ‘예약이 확정됐다’는 사건을 발행하는 방식으로 결합을 줄일 수 있습니다. 이때는 전달 지연이나 재시도 때 사용자가 어떤 결과를 보게 되는지까지 계약의 일부입니다. &lt;a href="https://medium.com/@Nexumo_/nestjs-grpc-in-2026-without-a-framework-war-833a46f98905"&gt;gRPC의 오류와 요청 추적&lt;/a&gt; · &lt;a href="https://blog.attara.dev/event-driven-everything-how-to-think-and-build-in-events-instead-of-requests-617f63ca6164"&gt;요청과 이벤트가 만드는 의존 관계&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>패키지 하나를 고쳤을 때 모노레포는 무엇을 다시 빌드할까?</title>
+        <link>https://expiator8.github.io/p/monorepo-task-inputs/</link>
+        <pubDate>Wed, 11 Feb 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/monorepo-task-inputs/</guid>
+        <description>&lt;p&gt;공용 날짜 포맷터와 달력 앱, 두 패키지가 있다고 합시다. 달력만 수정한 커밋과 포맷터의 반환 형식을 바꾼 커밋에서 같은 명령을 실행해 봅니다. 원하는 결과는 달력의 검사가 매번 통과하면서도 변경과 무관한 작업을 매번 반복하지 않는 것입니다.&lt;/p&gt;
+&lt;h2 id="설치-순서와-실행-순서"&gt;설치 순서와 실행 순서&lt;/h2&gt;
+&lt;p&gt;패키지 그래프에는 달력이 포맷터를 사용한다는 관계가 있습니다. 작업 그래프에는 달력을 검사하기 전에 포맷터의 빌드 산출물이 필요한지까지 표현합니다. 소스 코드를 직접 읽어 검사하는 구조라면 두 작업을 동시에 실행할 수도 있습니다. ekino의 비교 연재 첫 글도 빌드 도구의 역할과 저장소 안 작업을 조정하는 역할을 나누고, 이 관계를 그래프로 설명합니다. &lt;a href="https://medium.com/ekino-france/monorepo-insights-nx-pnpm-and-turborepo-1-4-cf7e792a87da"&gt;연재 1편 · 의존성과 작업 그래프&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;pnpm workspace를 쓰면 로컬 패키지를 서로 연결하고 묶어서 실행할 수 있습니다. 네 번째 글은 이 토대에 Vite, Vitest, ESLint를 조합하는 경우를 살핍니다. 한 앱과 공용 패키지 정도라면 먼저 이 방식으로 실제 빌드와 검사를 재현해 볼 수 있습니다. &lt;a href="https://medium.com/ekino-france/monorepo-insights-nx-turborepo-and-pnpm-4-4-96a3fb363cf4"&gt;연재 4편 · pnpm workspace 조합&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="무엇이-캐시를-무효화하는가"&gt;무엇이 캐시를 무효화하는가&lt;/h2&gt;
+&lt;p&gt;Nx 편은 프로젝트 관계에서 실행할 작업을 도출하는 과정, 로컬 데몬, 다른 환경에서 이전 작업 결과를 재사용하는 원격 캐시를 다룹니다. 같은 결과를 다시 쓰는 것과 서로 다른 작업을 여러 실행기에 나누는 것은 효과를 측정하는 방법도 다릅니다. &lt;a href="https://medium.com/ekino-france/monorepo-insights-nx-pnpm-and-turborepo-2-4-e6d5837570ad"&gt;연재 2편 · Nx와 분산 실행&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Turborepo 편은 패키지·작업 그래프에 로컬과 원격 캐시를 연결합니다. 예를 들어 빌드 결과에 영향을 주는 공개 환경값을 바꿨다면 소스가 같아도 결과가 달라야 합니다. 입력을 하나씩 바꾸고 재실행 여부와 실제 출력물을 함께 대조하면, 단순히 두 번째 실행이 빨랐다는 관찰보다 캐시의 안전성을 잘 설명할 수 있습니다. &lt;a href="https://medium.com/ekino-france/monorepo-insights-nx-turborepo-and-pnpm-3-4-751384b5a6db"&gt;연재 3편 · Turborepo 캐시&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>화면의 상태를 누가 소유할까?</title>
+        <link>https://expiator8.github.io/p/frontend-state-and-requests/</link>
+        <pubDate>Thu, 05 Feb 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/frontend-state-and-requests/</guid>
+        <description>&lt;p&gt;일정표를 만드는 화면에는 성격이 다른 값들이 모입니다. 방금 입력한 제목은 아직 내 브라우저에만 있고, 저장된 제목은 다른 사용자에게도 보여야 합니다. 이 둘을 같은 값으로 취급하면 저장 실패 한 번에 입력값까지 사라집니다.&lt;/p&gt;
+&lt;h2 id="브라우저가-이미-아는-상태"&gt;브라우저가 이미 아는 상태&lt;/h2&gt;
+&lt;p&gt;밝은 모드와 어두운 모드에 다른 색을 적용하는 일은 CSS의 색상 체계로 표현할 수 있습니다. TypeScript에서 유사한 토큰을 만드는 글은 같은 토큰을 여러 환경에서 쓸 때 시스템 설정 변경을 언제 감지하고 구독을 어떻게 끝낼지까지 문제가 넓어진다는 점을 보여 줍니다. 라이브러리를 추가할 때에도 현재 플랫폼이 제공하는 동작과 직접 유지할 부분을 따져볼 만합니다. &lt;a href="https://www.designsystemscollective.com/how-i-built-csss-light-dark-in-typescript-a0acea6aac66"&gt;CSS 색상 모드를 TypeScript 토큰으로 옮기기&lt;/a&gt; · &lt;a href="https://javascript.plainenglish.io/5-vanilla-js-patterns-that-replace-entire-libraries-3d22445bfbc0"&gt;기본 JavaScript로 표현하는 패턴 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;지역 상태를 컴포넌트 내부에 두면 사용처 가까이에서 바꿀 수 있습니다. 반면 공유 편집 데이터는 어느 화면이 원본을 들고 있는지 정해야 합니다. 프런트엔드 설계 글은 상태를 배치하는 기준, React 아키텍처 글은 화면 모양대로 나눈 컴포넌트가 커질 때 생기는 문제를 소개합니다. 프레임워크를 비교할 때도 자신이 구현할 화면과 상호작용이 측정 사례와 비슷한지 먼저 봅니다. &lt;a href="https://medium.com/@hritvikom/senior-frontend-developer-best-practices-df7f4a5fcb94"&gt;상태를 어디에 둘지 결정하기 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@hritvikom/how-senior-frontend-developers-think-about-react-architecture-d6ef1db7f852"&gt;React 컴포넌트와 기능 경계 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@arnoldgunter/why-im-ditching-react-ff9eb90734eb"&gt;Marko와 React를 비교한 계기 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="요청을-시작하거나-중단하는-주체"&gt;요청을 시작하거나 중단하는 주체&lt;/h2&gt;
+&lt;p&gt;검색어를 입력할 때 매 키 입력이 서버 요청이 되면 먼저 보낸 느린 응답이 최신 화면을 덮을 수 있습니다. 요청 시간을 줄이는 문제와 응답 순서를 지키는 문제는 따로 재현해야 합니다. 다른 출처로 보낸 요청은 브라우저의 CORS 검사도 거칩니다. 네트워크 패널에서 사전 요청과 실제 요청 중 어디까지 나갔는지를 보면 애플리케이션 처리 오류와 구분할 수 있습니다. &lt;a href="https://javascript.plainenglish.io/how-frontend-developers-can-handle-millions-of-api-requests-without-crashing-everything-dc464a82c46d"&gt;프런트엔드 요청 부하 · 미리보기&lt;/a&gt; · &lt;a href="https://levelup.gitconnected.com/cors-explained-stop-struggling-with-cross-origin-errors-48ebeafcb5df"&gt;브라우저의 CORS 오류 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;서버가 WebSocket으로 다른 사용자의 변경을 알려 준다면 화면은 최초 조회와 이후 알림을 모두 받습니다. 실시간 공동 편집 사례처럼 두 경로가 같은 항목을 가리킬 때에는 어느 시점의 값을 반영할지 정해야 합니다. TypeScript 예시에서는 둘 다 문자열이던 서로 다른 종류의 ID를 브랜드 타입으로 구분합니다. 타입은 내부 혼동을 찾는 데 도움이 되고, 수신한 메시지 값의 검증은 별도로 필요합니다. &lt;a href="https://medium.com/sisalhubs/real-time-communication-with-websockets-in-react-js-and-nestjs-842337fbade3"&gt;React와 NestJS의 실시간 변경 알림&lt;/a&gt; · &lt;a href="https://nagibaba.medium.com/typescript-patterns-that-made-my-code-self-documenting-3c0fe8bcd002"&gt;같은 문자열인 ID를 구분하는 타입 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;저장 당시 삭제 표시가 남은 글은 내용 확인이 어려워 참고 주소만 남깁니다. &lt;a href="https://medium.com/@Krishnajlathi/10-typescript-mistakes-that-make-you-look-like-a-beginner-9cdc49d396f1"&gt;TypeScript 실수에 관한 원래 주소 · 삭제 표시&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
+        <title>Node.js 요청이 느릴 때 어느 대기열을 볼까?</title>
+        <link>https://expiator8.github.io/p/node-requests-and-queues/</link>
+        <pubDate>Mon, 02 Feb 2026 12:00:00 +0900</pubDate>
+        <guid>https://expiator8.github.io/p/node-requests-and-queues/</guid>
+        <description>&lt;p&gt;사진 목록을 요청했는데 브라우저가 오래 기다립니다. 서버에서 CPU가 바빴을 수도 있고, 애플리케이션에 도착하기 전에 기다렸을 수도 있습니다. HTTP 요청 경로를 다룬 글과 OpenTelemetry 글을 연결하면, 브라우저에서 본 시간과 서버 내부의 한 구간을 같은 값으로 착각하지 않을 수 있습니다. 요청 식별자를 남기고 같은 시각의 트레이스·로그를 대조합니다. &lt;a href="https://codebyumar.medium.com/only-1-of-developers-truly-understand-what-happens-behind-every-http-request-e7270549b83b"&gt;HTTP 요청이 지나는 경로 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@connect.hashblock/nestjs-opentelemetry-observability-from-day-one-5d307f4d46f2"&gt;NestJS 트레이스와 로그 연결&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="이벤트-루프의-지연과-메모리-증가"&gt;이벤트 루프의 지연과 메모리 증가&lt;/h2&gt;
+&lt;p&gt;외부 응답을 기다리는 요청이 많다고 이벤트 루프가 반드시 막히는 것은 아닙니다. 이벤트 루프 튜닝 글은 사용률과 지연을 측정한 뒤 CPU 작업을 분리하고, 스트림에서 생산 속도를 조절하는 순서로 접근합니다. 느린 소비자에게 데이터를 계속 쌓아 주면 처리량이 조금 올라가는 동안 메모리는 더 빠르게 불어날 수 있습니다. &lt;a href="https://medium.com/@Nexumo_/7-node-js-event-loop-tuning-secrets-for-web-scale-backends-f64cf04c9599"&gt;이벤트 루프 지연과 역압&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;노드가 며칠 후에만 느려진다면 요청이 끝나도 남아 있는 객체를 살펴봅니다. 메모리 누수 글의 타이머처럼 콜백이 참조를 붙들면 수명이 끝난 작업도 수집되지 않을 수 있습니다. 요청마다 상세 로그를 동기적으로 만드는 비용도 따로 측정합니다. 본문 전체를 복사하는 대신 진단에 쓸 경로, 응답 코드, 시간, 요청 식별자 정도로 시작하면 비용과 노출 범위를 줄일 수 있습니다. &lt;a href="https://medium.com/@connect.hashblock/10-common-mistakes-that-cause-memory-leaks-in-node-js-51e5b917c2ce"&gt;타이머와 남은 참조&lt;/a&gt; · &lt;a href="https://article.arunangshudas.com/how-to-log-every-api-call-without-slowing-down-your-server-8d3437bf7a33"&gt;API 호출 로깅의 비용&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="http-응답-이후의-지연"&gt;HTTP 응답 이후의 지연&lt;/h2&gt;
+&lt;p&gt;요청을 큐에 넣고 접수 번호를 돌려준다면 애플리케이션의 응답 시간과 실제 작업 완료까지의 시간이 갈라집니다. 브로커를 비교할 때에는 소비가 느려졌을 때 쌓이는 양, 이전 메시지를 다시 읽어야 하는지, 실패 후 중복 처리 비용을 먼저 적습니다. 한 서비스의 청구 금액이 다른 트래픽 패턴에서도 그대로 반복된다고 가정하면 판단을 그르칠 수 있습니다. &lt;a href="https://medium.com/@speedcraft21/kafka-vs-rabbitmq-vs-aws-sqs-i-lost-30k-choosing-wrong-3c5d9980efc9"&gt;Kafka·RabbitMQ·SQS 선택 경험 · 미리보기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Node.js 최적화에 관한 아래 저장 주소에는 저자 삭제 표시가 남아 있습니다. 해당 글의 성능 수치는 비교에서 제외했습니다. &lt;a href="https://medium.com/@diyasanjaysatpute147/10-node-js-tricks-that-made-my-apps-30x-faster-3a69b3318867"&gt;저장된 Node.js 최적화 글 주소 · 삭제 표시&lt;/a&gt;&lt;/p&gt;
+</description>
+        </item>
+        <item>
         <title>Docker with FastAPI 개발 환경 전략(작성중)</title>
         <link>https://expiator8.github.io/p/docker-with-fastapi-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD-%EC%A0%84%EB%9E%B5%EC%9E%91%EC%84%B1%EC%A4%91/</link>
         <pubDate>Thu, 06 Feb 2025 00:00:00 +0000</pubDate>
