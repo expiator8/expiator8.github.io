@@ -7,16 +7,34 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
-에이전트에게 ‘검색을 빠르게 해 줘’라고 하면 색인을 추가할 수도, 화면 캐시를 늘릴 수도 있습니다. ‘같은 검색어를 연속해서 입력할 때 서버 요청이 중복된다. 동일 입력에서는 한 번만 요청하고, 검색어를 바꾸면 새 결과가 나와야 한다’고 적으면 방향도 완료 조건도 훨씬 선명합니다.
+“검색을 빠르게 해 줘”라는 요청을 두 세션에 나눠 맡겼다고 가정해 봅시다. 첫 세션은 서버에 캐시를 붙였고, 두 번째 세션은 화면에서 요청을 생략했습니다. 둘을 합치자 같은 검색어를 다시 입력했을 때 바뀐 결과까지 보이지 않았습니다. 병렬로 일한 시간은 짧았지만 두 변경이 어떤 문제를 고쳤는지 설명하기 어려워졌습니다.
 
-## 세션을 나누는 경계
+## 작업 설명을 인수 시험으로 바꾸기
 
-긴 대화에서 이미 찾았던 파일을 다시 찾는 시간이 늘어난다면 작업을 쪼갤 수 있습니다. 한 세션에 재현 절차를, 다른 세션에 요청 경로 조사를 맡길 수 있습니다. 둘이 같은 파일을 동시에 쓰면 합칠 비용이 커지므로 조사와 수정의 경계도 지정합니다. Claude Code 사용법을 다룬 글은 컨텍스트 전환 비용을, 여러 세션을 운영한 글은 각각의 결과를 누가 최종 검토하는지를 묻습니다. [Claude Code 명령과 반복 작업 · 미리보기](https://alirezarezvani.medium.com/10-claude-code-commands-that-cut-my-dev-time-60-a-practical-guide-60036faed17f) · [여러 코딩 세션을 함께 운영하기 · 미리보기](https://medium.com/codetodeploy/how-to-run-claude-like-a-tech-lead-not-a-senior-engineer-fba295ade37d)
+예시에서 고치려는 문제는 **같은 검색 버튼을 처리 중에 두 번 누르면 같은 요청이 둘 나간다**는 것입니다. 완료 조건을 다음처럼 적어 전달합니다.
 
-에이전트가 작업하는 동안 무작정 다음 일을 더 넣기보다 문제를 재현하는 입력과 올바른 결과를 준비할 수 있습니다. 병렬 작업 수가 늘어도 최종 검토자는 하나인 경우가 많습니다. 구현 시간이 줄었다면 리뷰 대기 시간과 수정 왕복 횟수도 함께 재야 전체 속도를 알 수 있습니다. [AI가 코딩하는 동안 개발자가 할 일 · 미리보기](https://scottbatson.dev/what-should-programmers-do-while-the-ai-writes-code-a2ce2e6de88e) · [프롬프트와 개발 생산성 · 미리보기](https://aiadvances.org/the-top-1-of-ai-coders-barely-prompt-they-do-this-instead-0015703c6064)
+| 준비 및 입력 | 관찰할 결과 |
+| --- | --- |
+| ‘달’을 검색한 뒤 응답 전에 ‘달’로 다시 누름 | 진행 중인 동일 요청은 한 건 |
+| ‘달’ 응답 전에 ‘달빛’으로 바꿔 검색 | 새 검색 요청은 전송되고 ‘달빛’ 결과가 표시됨 |
+| 첫 요청이 실패한 뒤 ‘달’로 다시 누름 | 실패 표시가 남아 있어도 새 요청을 보낼 수 있음 |
+| ‘달’ 검색이 성공한 뒤 서버 결과를 바꾸고 다시 검색 | 새 요청을 보내 바뀐 결과를 표시 |
 
-## 도구와 명세는 언제 도움이 되는가
+첫 줄만 주면 요청 수를 줄이려고 아예 검색 결과를 계속 캐시하는 구현도 통과합니다. 세 번째 줄은 실패 뒤 재시도를, 네 번째 줄은 첫 성공 결과가 영구 캐시에 고정되는 실수를 구분합니다. 팀원이 구현하든 코딩 에이전트가 구현하든 같은 표로 인수할 수 있습니다.
 
-모델에 도구와 작업 상태를 제공하는 실행 환경을 흔히 하네스라고 부릅니다. 검색, 파일 편집, 검사 명령은 결과가 다르고 권한도 다릅니다. 계약을 반복적으로 확인하는 일은 재사용할 지침으로 남기되, 특정 라이브러리 버전에만 맞는 예시는 변경 시 같이 갱신해야 합니다. [에이전트 하네스의 구성 · 미리보기](https://levelup.gitconnected.com/agent-harness-a-no-bs-guide-8f69e3c0a3da) · [재사용할 Claude Skill 지침 · 미리보기](https://uxplanet.org/anthropic-just-revealed-3-new-rules-for-claude-skills-bf6d5ff66930)
+## 병렬로 나눌 부분과 합칠 부분
 
-하나의 오타를 고칠 때와 여러 서비스의 응답 형식을 바꿀 때 필요한 명세의 길이는 다릅니다. 명세 주도 개발 도구 비교 글은 버그 수정, 기존 기능 변경, 구성 요소를 가로지르는 작업을 구분합니다. 인수할 때에는 문서 분량보다 ‘다음 개발자가 같은 입력으로 결과를 확인할 수 있는가’를 먼저 봅니다. [변경 유형별 명세 주도 개발 방식 · 미리보기](https://levelup.gitconnected.com/spec-driven-development-frameworks-a-year-later-pattern-families-measurements-and-a-choice-matrix-125bcddf1e64)
+조사 세션에는 현재 버튼에서 API 호출까지의 경로와 중복이 생기는 재현 입력만 찾게 합니다. 구현 세션에는 조사 결과와 네 가지 입력을 전달합니다. 두 세션이 같은 핸들러를 동시에 고칠 필요가 없습니다. 독립된 구현을 비교할 목적이라면 같은 기준 커밋에서 두 worktree를 만들어 서로의 변경이 관찰 결과에 섞이지 않게 할 수 있습니다. [Git worktree](https://git-scm.com/docs/git-worktree) · [Claude Code의 작업 흐름 예시](https://code.claude.com/docs/en/common-workflows)
+
+인계 메모에는 ‘문제 해결 완료’ 대신 **어느 커밋에서 시작했는지, 수정한 경로, 직접 확인한 입력과 결과, 실행하지 못한 검사**를 적습니다. 예를 들어 “가짜 서버 응답을 보류한 상태에서 연속 클릭 두 번을 보냈고, 요청 카운터가 1이었다”는 기록은 새 세션에서도 재현할 수 있습니다. 스크린샷 하나에는 첫 요청이 끝나기 전에 두 번째 클릭이 들어갔는지가 남지 않습니다.
+
+## 사람이 최종적으로 확인할 부분
+
+인수하는 사람은 작업자 설명을 읽기 전에 변경된 입력 경로를 따라가고, 응답 순서 변경, 실패 뒤 재시도, 성공 뒤 재검색을 실행해 봅니다. 어떤 검사가 변경 전에는 실패하고 변경 뒤에 통과하는지 확인하면 수정의 원인을 좁힐 수 있습니다. 테스트가 가짜 네트워크만 사용했다면 실제 브라우저 동작은 별도 확인 범위로 남깁니다.
+
+자주 되풀이하는 검사 명령은 스킬이나 저장소 지침으로 남길 수 있지만, 이번 버그의 임시 작업 상태까지 공통 지침에 넣으면 다음 일이 시작할 때부터 틀린 전제가 생깁니다. 오타 하나와 여러 컴포넌트의 동작 변경에 같은 크기의 명세를 요구할 이유도 없습니다. 인계 비용은 다른 사람이 그 결과를 독립적으로 확인하는 데 필요한 만큼이면 충분합니다.
+
+## 함께 읽은 글
+
+- **여러 세션에서의 협업**  [Claude Code 명령과 반복 작업 · 미리보기](https://alirezarezvani.medium.com/10-claude-code-commands-that-cut-my-dev-time-60-a-practical-guide-60036faed17f) · [여러 코딩 세션을 함께 운영하기 · 미리보기](https://medium.com/codetodeploy/how-to-run-claude-like-a-tech-lead-not-a-senior-engineer-fba295ade37d) · [AI가 코딩하는 동안 개발자가 할 일 · 미리보기](https://scottbatson.dev/what-should-programmers-do-while-the-ai-writes-code-a2ce2e6de88e) · [프롬프트와 개발 생산성 · 미리보기](https://aiadvances.org/the-top-1-of-ai-coders-barely-prompt-they-do-this-instead-0015703c6064)
+- **실행 환경과 명세**  [에이전트 하네스의 구성 · 미리보기](https://levelup.gitconnected.com/agent-harness-a-no-bs-guide-8f69e3c0a3da) · [재사용할 Claude Skill 지침 · 미리보기](https://uxplanet.org/anthropic-just-revealed-3-new-rules-for-claude-skills-bf6d5ff66930) · [변경 유형별 명세 주도 개발 방식 · 미리보기](https://levelup.gitconnected.com/spec-driven-development-frameworks-a-year-later-pattern-families-measurements-and-a-choice-matrix-125bcddf1e64)

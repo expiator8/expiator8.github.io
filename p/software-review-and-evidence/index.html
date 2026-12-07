@@ -10,11 +10,12 @@
 <meta property='og:description' content="AI가 만든 변경과 사람이 만든 변경 모두에 적용할 수 있는 리뷰 질문을 재현성, 책임, 이력으로 정리합니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/software-review-and-evidence/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-12-04T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-04T12:00:00+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-12-04T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T10:13:53+09:00'/>
 <meta name="twitter:title" content="코드 리뷰에서 어떤 증거를 요구할까">
 <meta name="twitter:description" content="AI가 만든 변경과 사람이 만든 변경 모두에 적용할 수 있는 리뷰 질문을 재현성, 책임, 이력으로 정리합니다.">
     <link rel="shortcut icon" href="/favicon.png" />
 
+    <link rel="stylesheet" href="/scss/reading-notes.css">
     </head>
     <body class="
     article-page
@@ -186,9 +187,10 @@
 
         <div class="widget--toc">
             <nav id="TableOfContents"><ol>
-<li><a href="#%ED%86%B5%EA%B3%BC%ED%95%9C-%ED%85%8C%EC%8A%A4%ED%8A%B8%EA%B0%80-%EB%86%93%EC%B9%9C-%EC%9E%85%EB%A0%A5">통과한 테스트가 놓친 입력</a></li>
-<li><a href="#%EC%9D%BD%EA%B8%B0-%EC%A2%8B%EC%9D%80-%EC%BD%94%EB%93%9C%EC%99%80-%EB%A6%AC%EB%B7%B0-%EC%B1%85%EC%9E%84">읽기 좋은 코드와 리뷰 책임</a></li>
-<li><a href="#%EC%98%A4%EB%9E%98-%EA%B1%B8%EB%A6%AC%EB%8A%94-%EC%9D%BC%EC%9D%B4-%EB%AC%B4%EC%97%87%EC%9D%B8%EC%A7%80-%EB%A8%BC%EC%A0%80-%EB%B4%85%EB%8B%88%EB%8B%A4">오래 걸리는 일이 무엇인지 먼저 봅니다</a></li>
+<li><a href="#%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%95%98%EB%82%98%EA%B0%80-%EB%91%90-%EB%B2%88-%EB%8F%84%EC%B0%A9%ED%95%98%EB%8A%94-%EC%88%9C%EC%84%9C">메시지 하나가 두 번 도착하는 순서</a></li>
+<li><a href="#%EA%B2%80%EC%A6%9D%ED%95%A0-%EC%A1%B0%EA%B1%B4%EC%9D%84-%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90-%ED%91%9C%ED%98%84%ED%95%A9%EB%8B%88%EB%8B%A4">검증할 조건을 저장소에 표현합니다</a></li>
+<li><a href="#%EB%A6%AC%EB%B7%B0%EC%97%90-%EB%82%A8%EA%B8%B8-%EC%A6%9D%EA%B1%B0">리뷰에 남길 증거</a></li>
+<li><a href="#%ED%95%A8%EA%BB%98-%EC%9D%BD%EC%9D%80-%EA%B8%80">함께 읽은 글</a></li>
 </ol></nav>
         </div>
     </section>
@@ -249,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 3분</span>
+                <span class="article-time--reading">읽는 시간 4분</span>
             </div>
 
     </footer>
@@ -260,38 +262,58 @@
 
 </header>
 
-    <section class="article-content">
-<p>메시지를 처리하는 함수를 고쳤더니 표본 하나에서 처리량이 크게 늘었습니다. 그 표본에는 중복 메시지도, 처리 중 연결이 끊기는 경우도 없습니다. ‘빠르게 끝났다’에서 ‘안전하게 합칠 수 있다’로 넘어가려면 변경이 보존해야 하는 동작을 먼저 표현해야 합니다.</p>
-<h2 id="통과한-테스트가-놓친-입력">통과한 테스트가 놓친 입력</h2>
-<p>처리량과 함께 보낸 개수, 받은 개수, 중복과 누락을 셉니다. 또 작은 정적 데이터로 확인한 결과는 실제 업데이트가 겹치는 경우와 구분합니다. 같은 구현도 어떤 입력 집합과 기대값을 주느냐에 따라 전혀 다른 성적표를 받습니다.</p>
+    <section class="article-content reading-notes">
+<p>센서 메시지를 일괄 저장해 처리량을 높였다는 변경을 리뷰한다고 해봅시다. 입력 1,000개가 1,000행이 되는 정상 테스트는 통과합니다. 여기서 리뷰어가 한 번 더 물어볼 만한 질문이 있습니다. <strong>DB 저장은 성공했는데 수신 확인이 브로커까지 도달하지 않으면 어떻게 될까요?</strong></p>
+<h2 id="메시지-하나가-두-번-도착하는-순서">메시지 하나가 두 번 도착하는 순서</h2>
+<p>센서가 측정할 때마다 고유한 <code>reading_id</code>를 발급하고, 네트워크 오류로 같은 측정이 재전송될 때는 그 ID를 유지한다고 가정합니다. 워커가 수동으로 수신 확인(ack)을 보내는 큐에서는 다음 순서가 가능합니다. <a href="https://www.rabbitmq.com/docs/reliability">RabbitMQ의 메시지 재전달</a></p>
+<div class="reading-table"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>워커가 한 일</th>
+<th>브로커와 DB의 상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>측정 A를 받아 DB에 커밋</td>
+<td>DB에 A가 있고 브로커는 확인 대기</td>
+</tr>
+<tr>
+<td>2</td>
+<td>수신 확인 전 연결 종료</td>
+<td>브로커가 A를 재전달할 수 있음</td>
+</tr>
+<tr>
+<td>3</td>
+<td>새 워커가 A를 다시 받음</td>
+<td>재처리 방식을 결정해야 함</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인을 먼저 보내면 반대 상황이 생깁니다. 브로커는 전달이 끝났다고 보는데 DB 쓰기가 실패해 측정이 사라질 수 있습니다. 이 서비스에서 원하는 결과는 ‘전달 시도 횟수’와 무관하게 물리적 측정 하나가 한 행으로 남는 것입니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/missing-ack.webp" aria-label="측정 저장 후 수신 확인이 유실되고 같은 메시지가 다시 전달되는 순서 · 원본 크기로 보기"><img src="/img/development-notes/missing-ack.webp" alt="측정 저장 후 수신 확인이 유실되고 같은 메시지가 다시 전달되는 순서" width="1240" height="730" loading="lazy" decoding="async"></a><figcaption>브로커는 첫 저장의 성공을 알 수 없습니다. 재전달 후 데이터베이스에 측정 한 행만 남는지 확인합니다.</figcaption></figure>
+<h2 id="검증할-조건을-저장소에-표현합니다">검증할 조건을 저장소에 표현합니다</h2>
+<p><code>reading_id</code>를 기본 키로 가진 SQLite 테이블이라면 중복된 키를 무시하는 INSERT를 쓸 수 있습니다. 아래는 SQL 바인딩에 <code>(&quot;A&quot;, 214)</code>를 두 번, <code>(&quot;B&quot;, 214)</code>를 한 번 건넨다는 예입니다. 214는 섭씨 온도를 0.1도 단위 정수로 표현한 값입니다.</p>
+<pre><code class="language-sql">INSERT INTO readings (reading_id, temperature_tenths)
+VALUES (?, ?)
+ON CONFLICT (reading_id) DO NOTHING;
+</code></pre>
+<p>기대 결과는 <code>A=214, B=214</code> 두 행입니다. 서로 다른 측정이 같은 온도일 수 있으므로 값으로 중복을 가려서는 안 됩니다. 같은 A를 서로 다른 워커가 동시에 받더라도 기본 키가 둘째 INSERT를 가려 줍니다. 수신 확인은 커밋이 성공한 다음에 보냅니다. 배치 단위 확인이라면 확인 대상 메시지 전체가 커밋된 범위에 속하는지도 확인합니다. <a href="https://www.sqlite.org/lang_upsert.html">SQLite UPSERT</a> · <a href="https://www.rabbitmq.com/docs/confirms">RabbitMQ 수신 확인</a></p>
+<p>전제도 리뷰 대상입니다. 발신 장비가 재전송할 때마다 새 ID를 만들면 위 제약은 두 요청을 구별하지 못합니다. 반대로 같은 ID에 다른 온도가 실릴 수 있다면 <code>DO NOTHING</code>은 충돌을 정상 중복으로 숨깁니다. 그 차이를 찾아야 하는 시스템이라면 최초 저장값과 재전달값을 대조하고 불일치를 기록해야 합니다.</p>
+<h2 id="리뷰에-남길-증거">리뷰에 남길 증거</h2>
+<p>재현에서는 A의 커밋 직후, 수신 확인 직전에 워커를 중단합니다. 재시작 뒤 A와 B의 키 집합, 각 값, 큐에 남은 미확인 건수를 봅니다. 또 커밋 전의 쓰기 실패가 확인으로 처리되지 않는지도 봅니다. 최종 행 수만 세면 A 하나가 빠지고 B 하나가 중복된 오류를 놓칠 수 있습니다. 배치 크기를 바꿔 처리량을 비교할 때에도 이 조건들을 먼저 동일하게 적용해야 합니다.</p>
+<p>이 사례의 리뷰 코멘트는 짧아질 수 있습니다. “커밋 뒤 연결을 끊고 재전달한 A와 새 측정 B가 각각 한 번 남는지 보여 주세요.” 실패 순서와 기대 상태를 함께 적으면 작성자는 무엇을 보완할지 알고, 다음 리뷰어는 이미 무엇을 확인했는지 알 수 있습니다.</p>
+<h2 id="함께-읽은-글">함께 읽은 글</h2>
+<details class="reading-references"><summary>참고 링크 18개 보기</summary>
+
 <ul>
-<li>서로 다른 검사에서 속도 향상과 메시지 유실이 각각 발견된 사례를 들어 어느 성질을 측정했는지 되묻습니다. <a href="https://levelup.gitconnected.com/i-barely-read-my-ais-code-anymore-here-s-what-i-check-instead-d0ca8e4573af">빠르지만 메시지를 잃은 재작성 · 공개 미리보기</a></li>
-<li>정해진 입력의 호환성 검사와 새 입력을 만들어 보는 검사가 서로 다른 결함을 찾는다는 사례입니다. <a href="https://canartuc.medium.com/40-years-built-this-database-ai-copied-it-46-000-tests-passed-one-query-broke-it-7c8e308f5d84">데이터베이스 호환성 테스트의 빈틈 · 공개 미리보기</a></li>
-<li>주말 동안 만든 서비스가 정식 공개 때 데이터베이스 문제를 겪은 경험을 소개합니다. 데모에서 쓰지 않은 동시 요청을 직접 모델링해 볼 계기가 됩니다. <a href="https://levelup.gitconnected.com/the-vibe-coding-trap-why-ai-generated-mvps-are-quietly-bankrupting-early-stage-startups-f6d06065348e">빠르게 만든 MVP의 데이터 처리 · 공개 미리보기</a></li>
-<li>작동하는 시제품을 만드는 일에서 운영 가능한 소프트웨어를 전달하는 일로 넘어가는 기준으로 검증을 제시합니다. <a href="https://medium.com/data-science-collective/googles-new-sdlc-guide-draws-a-hard-line-between-vibe-coding-and-agentic-engineering-29ee5514c48c">개발 수명 주기에 검증을 넣는 방법 · 공개 미리보기</a></li>
-<li>코드를 만드는 속도가 사람이 읽는 속도보다 빠를 때 리뷰를 어떻게 설계할지 묻는 의견 글입니다. <a href="https://medium.com/@lordmoma/stop-reading-the-code-94ec2d9c7bfa">생성 속도와 검토 속도의 차이 · 공개 미리보기</a></li>
-<li>언어 수준의 타입이나 계약을 검사하는 컴파일러와 코드를 생성하는 도구가 맡는 일을 비교합니다. <a href="https://aiadvances.org/this-changes-everything-you-thought-about-ai-coding-03f9f295eef3">컴파일러가 확인할 수 있는 성질 · 공개 미리보기</a></li>
-<li>대규모 오픈소스의 유지보수 경험을 다룬 칼럼입니다. 변경을 읽는 사람과 해당 하위 시스템을 책임질 사람의 역할을 생각해 볼 수 있습니다. <a href="https://levelup.gitconnected.com/linus-torvalds-said-the-quiet-part-out-loud-about-ai-and-code-quality-934b2d4be398">유지보수자가 코드 품질을 판단하는 맥락 · 공개 미리보기</a></li>
+<li><strong>검사의 범위</strong>  <a href="https://levelup.gitconnected.com/i-barely-read-my-ais-code-anymore-here-s-what-i-check-instead-d0ca8e4573af">빠르지만 메시지를 잃은 재작성 · 공개 미리보기</a> · <a href="https://canartuc.medium.com/40-years-built-this-database-ai-copied-it-46-000-tests-passed-one-query-broke-it-7c8e308f5d84">데이터베이스 호환성 테스트의 빈틈 · 공개 미리보기</a> · <a href="https://levelup.gitconnected.com/the-vibe-coding-trap-why-ai-generated-mvps-are-quietly-bankrupting-early-stage-startups-f6d06065348e">빠르게 만든 MVP의 데이터 처리 · 공개 미리보기</a> · <a href="https://medium.com/data-science-collective/googles-new-sdlc-guide-draws-a-hard-line-between-vibe-coding-and-agentic-engineering-29ee5514c48c">개발 수명 주기에 검증을 넣는 방법 · 공개 미리보기</a> · <a href="https://medium.com/@lordmoma/stop-reading-the-code-94ec2d9c7bfa">생성 속도와 검토 속도의 차이 · 공개 미리보기</a> · <a href="https://aiadvances.org/this-changes-everything-you-thought-about-ai-coding-03f9f295eef3">컴파일러가 확인할 수 있는 성질 · 공개 미리보기</a> · <a href="https://levelup.gitconnected.com/linus-torvalds-said-the-quiet-part-out-loud-about-ai-and-code-quality-934b2d4be398">유지보수자가 코드 품질을 판단하는 맥락 · 공개 미리보기</a></li>
+<li><strong>코드와 리뷰 책임</strong>  <a href="https://medium.com/codeelevation/7-clean-code-truths-that-look-wrong-until-you-gain-experience-c0b3734c6ded">클린 코드 원칙이 맞지 않는 순간 · 공개 미리보기</a> · <a href="https://medium.com/skillstuff/10-clean-code-rules-i-never-break-d71351868a6e">클린 코드의 가독성 원칙 · 공개 미리보기</a> · <a href="https://medium.com/javarevisited/10-popular-code-review-practices-that-are-actually-toxic-fc5ad8f0f8c6">승인자가 둘인데 버그가 통과한 이유 · 공개 미리보기</a> · <a href="https://medium.com/javarevisited/10-proven-clean-code-truths-i-know-that-are-best-as-a-senior-developer-14e753309f15">변수 이름에 남겨야 할 정보 · 공개 미리보기</a> · <a href="https://medium.com/futura-creative/5-coding-patterns-i-quietly-stole-from-senior-developers-757c9586c17d">리뷰 코멘트에서 배운 구현 패턴 · 공개 미리보기</a> · <a href="https://medium.com/@rupalsinghal/i-used-git-wrong-for-years-634cb758ac9e">Git 이력을 나중의 조사에 쓰기</a></li>
+<li><strong>팀의 전달 과정</strong>  <a href="https://levelup.gitconnected.com/the-collapse-of-software-engineer-9796a96b8022">소프트웨어 엔지니어의 역할에 관한 전망 · 공개 미리보기</a> · <a href="https://medium.com/@patrickkoss/ai-cant-do-95-of-my-job-and-i-m-a-software-engineer-1c4976d6055b">엔지니어의 하루에서 코드가 차지하는 부분 · 공개 미리보기</a> · <a href="https://medium.com/@jekaterina.jegoscenko/your-developers-arent-slow-your-organization-is-7a4b225af271">개발 속도와 조직 내 대기</a> · <a href="https://levelup.gitconnected.com/atlassian-laid-him-off-after-8-years-he-responded-by-giving-away-everything-he-knew-46ff04017019">운영 지식은 어디에 남는가 · 공개 미리보기</a> · <a href="https://medium.com/@balajibal/the-death-of-agile-jira-and-confluence-re-architecting-software-delivery-370044e5976a">티켓과 실행 맥락을 연결하기</a></li>
 </ul>
-<h2 id="읽기-좋은-코드와-리뷰-책임">읽기 좋은 코드와 리뷰 책임</h2>
-<p>리뷰 의견을 남길 때는 다음 개발자가 어느 입력이나 상태를 잘못 이해할지 적어 봅니다. 승인자 수를 늘리는 것만으로는 어떤 사람이 데이터 손실 가능성을 검토했는지 알 수 없습니다.</p>
-<ul>
-<li>표면적으로 깔끔해진 변경이 실제 코드의 이해에도 도움이 되는지 묻습니다. <a href="https://medium.com/codeelevation/7-clean-code-truths-that-look-wrong-until-you-gain-experience-c0b3734c6ded">클린 코드 원칙이 맞지 않는 순간 · 공개 미리보기</a></li>
-<li>시간이 지난 뒤 읽어도 대상을 알아볼 수 있게 변수와 함수의 축약 이름을 역할 이름으로 바꾸는 예를 보여줍니다. <a href="https://medium.com/skillstuff/10-clean-code-rules-i-never-break-d71351868a6e">클린 코드의 가독성 원칙 · 공개 미리보기</a></li>
-<li>두 리뷰어가 상대방이 살폈으리라 믿었던 사례를 통해 확인할 범위를 드러내는 방식을 생각하게 합니다. <a href="https://medium.com/javarevisited/10-popular-code-review-practices-that-are-actually-toxic-fc5ad8f0f8c6">승인자가 둘인데 버그가 통과한 이유 · 공개 미리보기</a></li>
-<li>타입으로 이미 알 수 있는 내용보다 현재 단계에서 이 목록이 왜 필요한지를 이름으로 표현하는 사례입니다. <a href="https://medium.com/javarevisited/10-proven-clean-code-truths-i-know-that-are-best-as-a-senior-developer-14e753309f15">변수 이름에 남겨야 할 정보 · 공개 미리보기</a></li>
-<li>시니어가 어떤 변경을 요청했는지와 그 배경을 따라가며, 문법상 올바른 코드가 운영에서 보이는 행동을 살펴봅니다. <a href="https://medium.com/futura-creative/5-coding-patterns-i-quietly-stole-from-senior-developers-757c9586c17d">리뷰 코멘트에서 배운 구현 패턴 · 공개 미리보기</a></li>
-<li>PR에 변경을 담는 방식, 과거 변경을 추적하는 방법, 기본 브랜치 보호를 한 흐름으로 연결합니다. <a href="https://medium.com/@rupalsinghal/i-used-git-wrong-for-years-634cb758ac9e">Git 이력을 나중의 조사에 쓰기</a></li>
-</ul>
-<h2 id="오래-걸리는-일이-무엇인지-먼저-봅니다">오래 걸리는 일이 무엇인지 먼저 봅니다</h2>
-<p>요청이 들어온 날부터 배포까지의 시간을 코드 작성, 의사결정 대기, 리뷰, 검증으로 나눠 기록합니다. 그래야 작성 시간을 줄였을 때 전체 전달 시간이 어느 정도 달라졌는지 알 수 있습니다.</p>
-<ul>
-<li>동작하는 앱을 만드는 시간이 짧아졌을 때 엔지니어의 역할이 어떻게 바뀌는지를 실무자의 관점에서 묻습니다. <a href="https://levelup.gitconnected.com/the-collapse-of-software-engineer-9796a96b8022">소프트웨어 엔지니어의 역할에 관한 전망 · 공개 미리보기</a></li>
-<li>작성자가 자신의 리뷰 대기열을 예로 들어 코드 작성 외의 판단과 조정에 쓰는 시간을 설명합니다. <a href="https://medium.com/@patrickkoss/ai-cant-do-95-of-my-job-and-i-m-a-software-engineer-1c4976d6055b">엔지니어의 하루에서 코드가 차지하는 부분 · 공개 미리보기</a></li>
-<li>바쁘게 일하는 팀에서 성과가 늦어질 때 개인에게 속도를 요구하기 전에 작업 여건을 살피는 경험담입니다. <a href="https://medium.com/@jekaterina.jegoscenko/your-developers-arent-slow-your-organization-is-7a4b225af271">개발 속도와 조직 내 대기</a></li>
-<li>인프라 담당자가 기술 설명을 남긴 사례로 문서, 개인 경험, 조직이 보유한 운영 지식 사이의 차이를 묻습니다. <a href="https://levelup.gitconnected.com/atlassian-laid-him-off-after-8-years-he-responded-by-giving-away-everything-he-knew-46ff04017019">운영 지식은 어디에 남는가 · 공개 미리보기</a></li>
-<li>제품 정의, 테스트, 배포에 참여하는 사람이 다른 도구로 정보를 옮기는 과정에서 맥락이 흩어지는 문제를 다룹니다. <a href="https://medium.com/@balajibal/the-death-of-agile-jira-and-confluence-re-architecting-software-delivery-370044e5976a">티켓과 실행 맥락을 연결하기</a></li>
-</ul>
+</details>
 </section>
 
 

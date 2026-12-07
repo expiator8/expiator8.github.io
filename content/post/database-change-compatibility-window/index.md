@@ -7,18 +7,43 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
-대여 기간을 ‘일’에서 ‘시간’으로 바꾼다고 합시다. 컬럼 이름만 바꾸면 구버전은 조회에 실패합니다. 같은 숫자 컬럼을 재사용하면서 단위만 바꾸면 더 알아채기 어렵습니다. 쿼리는 성공해도 이틀이라는 기간이 두 시간으로 읽힐 수 있습니다.
+대여 기간을 일 단위에서 시간 단위로 바꿉니다. 새 UI에서는 36시간도 허용하고 싶습니다. DB에 `duration_hours` 컬럼을 추가하는 일보다 어려운 질문은 “언제 처음으로 36을 써도 되는가?”입니다. 하루나 이틀만 아는 프로그램으로 36시간을 정확히 읽거나 되돌릴 수 없기 때문입니다.
 
-## 두 표현이 함께 사는 기간
+## 옛 서버가 남아 있는 동안 생기는 불일치
 
-새 컬럼을 추가하고 신버전이 두 값을 일관되게 기록하도록 배포합니다. 이전 쓰기 경로가 남아 있는 동안에는 새 값이 최신이라는 보장이 없습니다. 옛 버전과 배치가 모두 교체된 뒤 누락 행을 채우고, 기존 일수가 새 시간 수와 일치하는지 확인한 다음 읽기를 전환합니다. 시간 단위의 새 값이 온전한 일수로 표현되지 않는다면, 옛 버전으로 되돌릴 수 있는 마지막 지점이 어디인지도 미리 정해야 합니다. [Laravel의 확장·수축 마이그레이션 · 미리보기](https://medium.com/codex/zero-downtime-database-migration-in-laravel-changing-your-schema-on-a-live-production-database-6f82aa8b6343) · [Spring Boot와 구버전 호환 · 미리보기](https://medium.com/@theturtlecode/zero-downtime-database-migrations-how-to-change-a-production-schema-without-breaking-your-spring-457146b12fe2) · [호환 기간과 분할 백필 · 미리보기](https://medium.com/codex/zero-downtime-database-migrations-change-a-production-schema-without-breaking-your-app-24512fc27232)
+기존 행이 `duration_days=2`라고 합시다. 새 컬럼에 48을 채운 직후 옛 서버가 대여 기간을 3일로 바꾸면 한 행에 3일과 48시간이 공존하게 됩니다. 새 컬럼이 비어 있지 않은지만 검사하면 이 오류를 찾지 못합니다.
 
-## 실제 부하에서 무엇이 기다리는가
+| 시점 | 쓰기 | 읽기 | 통과 조건 |
+| --- | --- | --- | --- |
+| 컬럼 추가 | 옛 서버는 일, 새 서버는 두 컬럼을 한 트랜잭션에서 갱신 | 모든 버전이 일 사용 | 새 컬럼이 비어도 기존 동작 |
+| 옛 쓰기 경로 교체 | 새 서버·배치가 두 값을 함께 기록 | 계속 일 사용 | 옛 버전과 예약 작업의 쓰기 종료 |
+| 과거 데이터 보완 | 누락과 불일치를 현재 일수 기준으로 갱신 | 검증 후 시간으로 전환 | 시간 = 일 × 24 |
+| 호환 기간 종료 | 모든 호출자가 시간 단위를 이해 | 시간 사용 | 36시간 같은 새 값 허용 가능 |
 
-과거 데이터를 한 트랜잭션으로 모두 고치면 잠금을 오래 잡고 실패 시 같은 일을 다시 해야 할 수 있습니다. 작은 범위로 진행률을 기록하면서 실행하고, 최신 쓰기를 덮어쓰지 않는 조건을 둡니다. 열 추가 자체가 짧은 작업이어도 이미 긴 트랜잭션이 잠금을 잡고 있다면 대기열이 생길 수 있습니다. 여러 운영 사례에서 말하는 ‘중단 없음’은 사용자가 체감하는 지연과 오류까지 측정해야 확인할 수 있는 목표입니다. [큰 테이블의 잠금 대기와 백필 · 미리보기](https://levelup.gitconnected.com/zero-downtime-database-migrations-how-to-alter-50m-row-tables-without-locking-production-e179ce9dc23a) · [운영 중 변경 실패를 분석한 사례 · 미리보기](https://javascript.plainenglish.io/zero-downtime-database-migrations-the-strategy-that-stopped-waking-me-up-at-night-e9e1f4e101b9) · [서비스를 유지하면서 데이터 옮기기 · 미리보기](https://mdjamilkashemporosh.medium.com/zero-downtime-database-migration-how-to-change-the-engine-while-the-plane-is-flying-f4f4a86804c0)
+두 값을 쓴다는 약속만으로 이미 실행 중인 옛 배치가 사라지지는 않습니다. 배포 기록, 작업 실행 이력, 예전 클라이언트가 직접 쓰는 경로를 따로 확인해야 합니다. [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html)
 
-서로 다른 개발·운영 DB에 같은 이력을 적용하고 어느 시점에 실패했는지 남기는 배포 흐름도 중요합니다. 코드 환경만 되돌릴 수 있어도 변경한 데이터나 단위의 의미까지 저절로 복구되지는 않습니다. PostgreSQL 새 기능 소개는 글이 전제로 삼은 버전과 운영 버전, 실제 잠금 동작을 대조해 읽습니다. [Drizzle·Prisma Postgres 변경 이력 전달](https://medium.com/@usman_qb/ship-database-changes-safely-a-zero-downtime-dev-to-prod-migration-pipeline-with-next-js-3c1d7b244e3e) · [PostgreSQL 변경과 큰 테이블 유지보수 · 미리보기](https://githubdaily.medium.com/postgresql-19-coming-soon-maintain-200gb-tables-with-zero-downtime-new-features-at-a-glance-50f15a77cc49)
+## 빈 행과 틀린 행을 한꺼번에 찾기
 
-## 행 수가 같아도 실패일 수 있다
+다음은 PostgreSQL에서 호환 기간 동안 검사할 수 있는 읽기 전용 예시입니다. 기존 일수는 비어 있지 않고 시간 컬럼이 곱셈 결과를 담을 수 있다고 가정합니다.
 
-클러스터를 옮길 때는 노드 건강 상태와 복제 진행률을 별도로 관찰합니다. 데이터 플랫폼의 검증에는 읽기 권한, 증분 처리가 따라잡은 시각, 사용자가 보는 집계 결과도 포함됩니다. 예를 들어 대여 건수가 같아도 총 대여 시간이 틀렸다면 전환을 끝낼 수 없습니다. [Cassandra 클러스터의 운영체제 전환 · 미리보기](https://medium.com/hepsiburadatech/zero-downtime-cluster-migration-in-apache-cassandra-6276cc47e2a2) · [Databricks 전환 전 업무 지표 검증](https://pub.towardsai.net/the-7-step-databricks-migration-checklist-every-data-team-needs-before-cutover-95c6f72ade27) · [RDS PostgreSQL 블루·그린 업그레이드 · 미리보기](https://anandtripathi5.medium.com/upgrading-postgresql-with-zero-downtime-using-blue-green-deployment-in-rds-5b60363c3239)
+```sql
+SELECT id, duration_days, duration_hours
+FROM rental_plan
+WHERE duration_hours IS DISTINCT FROM duration_days::bigint * 24
+ORDER BY id
+LIMIT 100;
+```
+
+`IS DISTINCT FROM`은 새 값이 NULL인 행도 잡습니다. 3일·48시간처럼 두 값이 모두 있는 행도 잡습니다. 수선할 때는 과거에 읽어 둔 2일을 들고 나중에 48을 쓰는 방식이 아니라, 갱신 시점의 현재 값을 기준으로 계산하고 최신 쓰기를 덮어쓰지 않게 합니다. 작은 범위별로 처리해 재개 위치, 소요 시간, 잠금을 기다린 시간을 기록합니다. 검사에서 한 번 0건이 나온 뒤에도 옛 쓰기가 남았다면 다시 어긋날 수 있습니다. [PostgreSQL의 잠금과 대기](https://www.postgresql.org/docs/current/explicit-locking.html)
+
+## 롤백이 가능한 마지막 시점
+
+36시간을 받기 전에는 읽기를 예전 일수로 잠시 되돌릴 수 있습니다. 하지만 36시간을 저장한 뒤 이를 1일이나 2일로 반올림하면 원래 계약을 훼손합니다. 새 값을 처음 저장하는 시점부터는 시간 단위를 읽는 버전으로만 되돌리거나, 새 입력을 중단하고 발생한 데이터를 따로 처리해야 합니다. 옛 컬럼까지 제거하는 작업은 그보다 뒤입니다.
+
+클러스터 이전이나 DB 업그레이드에서도 행 수와 복제 지연은 필요한 지표지만 ‘같은 대여 기간을 계산하는가’까지 확인해 주지는 않습니다. 전환 승인의 마지막 표본에 24, 48뿐 아니라 36을 넣으면, 스키마 변경과 제품 의미 변경 사이의 경계를 드러낼 수 있습니다.
+
+## 함께 읽은 글
+
+- **이중 표현과 백필**  [Laravel의 확장·수축 마이그레이션 · 미리보기](https://medium.com/codex/zero-downtime-database-migration-in-laravel-changing-your-schema-on-a-live-production-database-6f82aa8b6343) · [Spring Boot와 구버전 호환 · 미리보기](https://medium.com/@theturtlecode/zero-downtime-database-migrations-how-to-change-a-production-schema-without-breaking-your-spring-457146b12fe2) · [호환 기간과 분할 백필 · 미리보기](https://medium.com/codex/zero-downtime-database-migrations-change-a-production-schema-without-breaking-your-app-24512fc27232) · [큰 테이블의 잠금 대기와 백필 · 미리보기](https://levelup.gitconnected.com/zero-downtime-database-migrations-how-to-alter-50m-row-tables-without-locking-production-e179ce9dc23a)
+- **운영 전환·변경 이력**  [Drizzle·Prisma Postgres 변경 이력 전달](https://medium.com/@usman_qb/ship-database-changes-safely-a-zero-downtime-dev-to-prod-migration-pipeline-with-next-js-3c1d7b244e3e) · [운영 중 변경 실패를 분석한 사례 · 미리보기](https://javascript.plainenglish.io/zero-downtime-database-migrations-the-strategy-that-stopped-waking-me-up-at-night-e9e1f4e101b9) · [서비스를 유지하면서 데이터 옮기기 · 미리보기](https://mdjamilkashemporosh.medium.com/zero-downtime-database-migration-how-to-change-the-engine-while-the-plane-is-flying-f4f4a86804c0) · [PostgreSQL 변경과 큰 테이블 유지보수 · 미리보기](https://githubdaily.medium.com/postgresql-19-coming-soon-maintain-200gb-tables-with-zero-downtime-new-features-at-a-glance-50f15a77cc49)
+- **클러스터·데이터 검증**  [Cassandra 클러스터의 운영체제 전환 · 미리보기](https://medium.com/hepsiburadatech/zero-downtime-cluster-migration-in-apache-cassandra-6276cc47e2a2) · [Databricks 전환 전 업무 지표 검증](https://pub.towardsai.net/the-7-step-databricks-migration-checklist-every-data-team-needs-before-cutover-95c6f72ade27) · [RDS PostgreSQL 블루·그린 업그레이드 · 미리보기](https://anandtripathi5.medium.com/upgrading-postgresql-with-zero-downtime-using-blue-green-deployment-in-rds-5b60363c3239)

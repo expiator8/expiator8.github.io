@@ -7,16 +7,31 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
-이미지 저장소에 오늘 날짜의 태그가 생겼는데 접속하면 어제 화면이 보입니다. 빌드가 성공하고 컨테이너가 교체되고 사용자 요청이 그 컨테이너로 향하는 과정은 서로 다른 단계입니다.
+`GET /version`이 `r18`을 돌려줘야 하는데 운영에서는 계속 `r17`이 나옵니다. ECR에는 새 이미지가 있고 CI 작업도 성공했습니다. 다시 푸시하기 전에 남겨 둔 이미지 다이제스트, 태스크 정의 리비전, 실행 중인 태스크를 한 줄로 연결해 봅니다. 아래의 짧은 표기는 진단을 위한 가상 값입니다.
 
-## 같은 이미지를 다시 만들 수 있는가
+## 다이제스트에서 요청까지 따라가기
 
-NestJS 컨테이너화 글은 서버에 직접 Node와 의존성을 설치하면서 생기는 환경 차이에서 출발합니다. 빌드에 꼭 필요한 파일과 실행에 필요한 파일을 나눠 놓으면 어느 단계가 실패했는지도 좁힐 수 있습니다. 운영용 Docker 체크리스트에서는 로컬에서 한 번 뜬 컨테이너가 반복적으로 재시작하는 상황을 출발점으로 삼습니다. [NestJS의 로컬·운영 실행 환경](https://medium.com/@silverskytechnology/from-local-to-production-dockerizing-a-nestjs-api-e7d35ea2542d) · [운영 컨테이너 체크리스트 · 미리보기](https://levelup.gitconnected.com/12-docker-best-practices-every-developer-should-follow-in-production-fdadd3976f4a)
+| 확인 지점 | 이번 배포의 기대값 | 예시 관측값 |
+| --- | --- | --- |
+| CI가 ECR에 올린 이미지 | 다이제스트 B | B |
+| 서비스 배포가 선택한 태스크 정의 | 리비전 18, 이미지 B | 리비전 17, 이미지 A |
+| 정상 상태인 태스크의 이미지 | B | A |
+| 사용자 요청의 응답 | r18 | r17 |
 
-Next.js 배포 연재의 첫 글은 Terraform으로 이미지 저장소를 만들고 이미지를 푸시합니다. 마지막 글은 동일한 앱의 Dockerfile을 다시 살펴 배포용 이미지를 다듬습니다. 이미지가 존재하는지, 예상한 명령으로 부팅하는지, 배포된 다이제스트가 맞는지를 각각 확인할 수 있습니다. [Next.js 1편 · ECR과 이미지](https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-1-4-6216e58dcb89) · [Next.js 4편 · 운영 Dockerfile](https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-4-4-94713de71df1)
+처음 어긋나는 지점은 두 번째 행입니다. 이미지 업로드까지 성공했으므로 같은 이미지를 다시 만들어도 서비스가 참조하는 리비전은 바뀌지 않습니다. 배포 작업이 실제로 서비스를 갱신했는지, 올바른 서비스와 리비전을 선택했는지, 시작했던 배포가 실패해 돌아갔는지를 서비스 이벤트에서 확인합니다. 같은 태그를 덮어쓰는 팀이라면 태그만 비교해서는 두 빌드를 구분할 수 없습니다. [ECS 태스크 정의의 이미지 지정](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html)
 
-## 누가 실행 환경을 바꾸는가
+## 컨테이너 안에서 확인할 것
 
-연재의 두 번째 글은 GitHub Actions와 AWS 사이의 OIDC 인증을, 세 번째 글은 Fargate 실행 환경을 Terraform으로 준비하는 과정을 다룹니다. CI가 인증됐더라도 해당 역할에 없는 작업은 실패합니다. 서비스가 이미지를 가져오지 못하는 경우에는 CI가 이미지를 올릴 때 사용한 권한과 태스크를 시작할 때의 권한을 따로 봐야 합니다. [Next.js 2편 · 워크플로 인증](https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-2-4-36caa082676a) · [Next.js 3편 · Fargate 구성](https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-3-4-1b200b961502)
+예시 앱은 빌드할 때 받은 릴리스 번호를 번들에 넣고 `/version`에서 반환합니다. 레지스트리의 B 이미지를 동일한 실행 명령으로 띄워 그 경로를 호출했는데 이미 `r17`이 나온다면, 원인을 찾을 곳은 파이프라인 앞쪽입니다. 빌드 단계에 넘긴 값, 최종 단계로 복사한 산출물, 컨테이너의 시작 명령을 확인합니다. Next.js든 NestJS든 개발 모드가 아닌 배포할 이미지 자체로 확인해야 이 차이를 발견할 수 있습니다.
 
-NestJS 배포 연재도 이미지를 ECR에 올리는 일에서 시작해 ECS의 실행 환경과 배포 파이프라인으로 옮겨 갑니다. 따라서 문제를 재현할 때에는 저장소의 이미지, 실행된 태스크, 서비스가 실제로 연결한 태스크의 순서로 버전 표식을 비교하면 됩니다. 오류가 처음 발생한 단계와 가장 최근에 성공한 단계를 분리할 수 있습니다. [NestJS 1편 · 이미지 업로드 · 미리보기](https://towardsaws.com/deploying-nestjs-app-a-step-by-step-guide-from-dockerization-to-aws-ecs-with-ecr-fargate-07fbe7c3f8c3) · [NestJS 2편 · ECS 실행 · 미리보기](https://towardsaws.com/mastering-nestjs-deployment-on-aws-ecs-docker-ecr-and-ci-cd-explained-part-2-4d40865428ab) · [NestJS 3편 · 배포 파이프라인 · 미리보기](https://towardsaws.com/mastering-nestjs-deployment-on-aws-ecs-docker-ecr-and-ci-cd-explained-part-3-e82aa5340e62)
+반대로 B 이미지가 로컬에서는 `r18`이고 서비스도 리비전 18을 선택했다면 실행 중인 태스크를 봅니다. 새 태스크가 로그를 남기기 전에 멈췄다면 이미지 가져오기·비밀값 주입·실행 권한을 먼저 봅니다. 앱은 시작됐는데 대상 그룹이 비정상이라면 수신 포트와 준비 상태 경로에 직접 요청해 예상 코드가 나오는지 확인합니다. 이미지를 올리는 CI 역할과 컨테이너를 시작하는 태스크 실행 역할의 실패 지점은 다릅니다.
+
+## 어느 시점의 응답인가
+
+롤링 교체 중에는 정상 태스크에 구버전과 신버전이 함께 존재할 수 있습니다. 새 태스크 하나에서 `r18`을 확인한 시각과 서비스가 교체를 마친 시각을 구분합니다. 교체가 끝났는데도 외부에서만 `r17`이 보인다면 그때는 요청한 호스트의 리스너 규칙, 캐시, 실제 목적지를 따라갑니다. **릴리스 번호를 응답에서 읽은 위치와 시간**까지 기록해야 다음 배포에서도 같은 판정을 할 수 있습니다. [ECS 롤링 배포](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html)
+
+## 함께 읽은 글
+
+- **Next.js 이미지와 실행 환경**  [Next.js 1편 · ECR과 이미지](https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-1-4-6216e58dcb89) · [Next.js 3편 · Fargate 구성](https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-3-4-1b200b961502) · [Next.js 4편 · 운영 Dockerfile](https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-4-4-94713de71df1)
+- **CI 자격 증명**  [Next.js 2편 · 워크플로 인증](https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-2-4-36caa082676a)
+- **NestJS 이미지와 배포 운영**  [운영 컨테이너 체크리스트 · 미리보기](https://levelup.gitconnected.com/12-docker-best-practices-every-developer-should-follow-in-production-fdadd3976f4a) · [NestJS의 로컬·운영 실행 환경](https://medium.com/@silverskytechnology/from-local-to-production-dockerizing-a-nestjs-api-e7d35ea2542d) · [NestJS 1편 · 이미지 업로드 · 미리보기](https://towardsaws.com/deploying-nestjs-app-a-step-by-step-guide-from-dockerization-to-aws-ecs-with-ecr-fargate-07fbe7c3f8c3) · [NestJS 2편 · ECS 실행 · 미리보기](https://towardsaws.com/mastering-nestjs-deployment-on-aws-ecs-docker-ecr-and-ci-cd-explained-part-2-4d40865428ab) · [NestJS 3편 · 배포 파이프라인 · 미리보기](https://towardsaws.com/mastering-nestjs-deployment-on-aws-ecs-docker-ecr-and-ci-cd-explained-part-3-e82aa5340e62)

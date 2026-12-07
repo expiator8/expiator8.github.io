@@ -10,11 +10,12 @@
 <meta property='og:description' content="구버전 클라이언트가 응답을 읽고 요청을 쓰는 경로를 분리해 호환성을 검사합니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/rest-change-old-clients/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-10-22T12:00:00+09:00'/><meta property='article:modified_time' content='2026-10-22T12:00:00+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-10-22T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T10:13:53+09:00'/>
 <meta name="twitter:title" content="새 API가 통과한 테스트로 옛 앱도 보호할 수 있을까?">
 <meta name="twitter:description" content="구버전 클라이언트가 응답을 읽고 요청을 쓰는 경로를 분리해 호환성을 검사합니다.">
     <link rel="shortcut icon" href="/favicon.png" />
 
+    <link rel="stylesheet" href="/scss/reading-notes.css">
     </head>
     <body class="
     article-page
@@ -186,8 +187,10 @@
 
         <div class="widget--toc">
             <nav id="TableOfContents"><ol>
-<li><a href="#%EC%9A%94%EC%B2%AD%EA%B3%BC-%EC%9D%91%EB%8B%B5%EC%9D%84-%EB%B3%84%EB%8F%84%EB%A1%9C-%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0">요청과 응답을 별도로 확인하기</a></li>
-<li><a href="#%EB%AC%B4%EC%97%87%EC%9D%84-%EC%9C%A0%EC%A7%80%ED%95%98%EA%B3%A0-%EC%96%B8%EC%A0%9C-%EC%97%86%EC%95%A8%EA%B9%8C">무엇을 유지하고 언제 없앨까</a></li>
+<li><a href="#%EB%91%90-%EB%B2%84%EC%A0%84%EC%9D%98-%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8%EB%A1%9C-%EA%B0%99%EC%9D%80-%EC%9D%91%EB%8B%B5-%EC%9D%BD%EA%B8%B0">두 버전의 클라이언트로 같은 응답 읽기</a></li>
+<li><a href="#%EB%84%A4-%EC%A1%B0%ED%95%A9%EC%97%90%EC%84%9C-%EC%9D%BD%EA%B8%B0%EC%99%80-%EC%93%B0%EA%B8%B0%EB%A5%BC-%EB%B6%84%EB%A6%AC%ED%95%98%EA%B8%B0">네 조합에서 읽기와 쓰기를 분리하기</a></li>
+<li><a href="#%ED%98%B8%ED%99%98-%ED%95%84%EB%93%9C%EB%A5%BC-%EC%A0%9C%EA%B1%B0%ED%95%A0-%EA%B7%BC%EA%B1%B0">호환 필드를 제거할 근거</a></li>
+<li><a href="#%ED%95%A8%EA%BB%98-%EC%9D%BD%EC%9D%80-%EA%B8%80">함께 읽은 글</a></li>
 </ol></nav>
         </div>
     </section>
@@ -248,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 2분</span>
+                <span class="article-time--reading">읽는 시간 3분</span>
             </div>
 
     </footer>
@@ -259,13 +262,55 @@
 
 </header>
 
-    <section class="article-content">
-<p>응답에 있던 <code>state</code> 문자열을 더 자세한 객체로 바꾼다고 합시다. 새 서버와 새 앱을 함께 실행하면 잘 동작합니다. 그러나 업데이트를 미룬 앱이 다음 날 예전 문자열을 읽으려는 순간 오류가 발생할 수 있습니다. 서버 배포에 걸린 시간과 실제 사용자 기기가 바뀌는 시간은 다릅니다. <a href="https://medium.com/@mike.salari.dev/backward-compatible-is-five-properties-and-your-api-change-probably-checked-one-01df548faa6f">버전이 다른 모바일 클라이언트의 호환성</a> · <a href="https://medium.com/spring-boot-world/designing-backward-compatible-rest-apis-across-multiple-releases-cdb932c957e3">여러 릴리스에 걸친 REST 계약 · 미리보기</a></p>
-<h2 id="요청과-응답을-별도로-확인하기">요청과 응답을 별도로 확인하기</h2>
-<p>서버가 예전 요청을 읽을 수 있는지와 예전 앱이 새 응답을 읽을 수 있는지는 다른 질문입니다. 새 필드를 추가해도 알 수 없는 필드를 거부하는 클라이언트가 있으면 실패할 수 있습니다. 타입이 그대로여도 기존 상태 값의 뜻을 바꾸면 화면은 조용히 잘못된 동작을 합니다. Go API 변경 사례의 공개 부분은 필드를 추가하고 다른 필드의 이름을 고친 뒤에 호출자별로 다른 오류가 나타난 상황을 소개합니다. <a href="https://levelup.gitconnected.com/i-rebuilt-our-go-apis-to-stop-breaking-clients-heres-what-happened-78e15b00defa">Go API의 필드 변경과 기존 클라이언트 · 미리보기</a></p>
-<h2 id="무엇을-유지하고-언제-없앨까">무엇을 유지하고 언제 없앨까</h2>
-<p>기존 응답을 읽는 클라이언트 표본으로 새 응답을 재생해 봅니다. 이어서 구버전이 보내는 요청을 새 서버에 넣고, 실패 시 예전 오류 코드와 재시도 조건도 유지되는지 봅니다. 옛 필드를 제거하기 전에는 아직 읽는 클라이언트가 있는지 측정할 방법과 지원 종료 기준이 있어야 합니다. 측정할 수 없는 호출자를 임의로 ‘모두 전환됨’으로 처리하면 호환 기간이 사실상 추측이 됩니다.</p>
-<p>병행 변경과 점진적 API 배포에 관한 아래 두 주소는 본문 열람이 제한돼 관련 원문으로만 남깁니다. <a href="https://medium.com/@milwojarski/make-backward-incompatible-changes-backward-compatible-parallel-changes-deferred-changes-35b80881f2fa">병행 변경·지연 변경 패턴 · 본문 미확인</a> · <a href="https://medium.com/@yilialinn.api7/how-to-deal-with-uncertainties-in-api-deployment-2910169cef2f">API 배포의 불확실성 · 본문 미확인</a></p>
+    <section class="article-content reading-notes">
+<p>서버가 예약 상태를 더 자세히 알려 주려고 문자열 대신 객체를 반환하도록 바꿨습니다. 웹 화면은 새 응답에 맞춰 같은 날 배포했습니다. 그런데 한 달 전에 설치한 모바일 앱은 예약 목록을 열 때마다 빈 화면을 보여 줍니다. 서버 로그의 성공률이 100%라면 어디서 이 실패를 찾아야 할까요?</p>
+<h2 id="두-버전의-클라이언트로-같은-응답-읽기">두 버전의 클라이언트로 같은 응답 읽기</h2>
+<p>예전 앱은 다음 응답에서 <code>state</code>를 문자열로 읽고 화면을 고릅니다.</p>
+<pre><code class="language-json">{&quot;id&quot;:17,&quot;state&quot;:&quot;ready&quot;}
+</code></pre>
+<p>새 서버가 같은 이름의 값을 객체로 바꿔 <code>{&quot;state&quot;:{&quot;code&quot;:&quot;ready&quot;,&quot;label&quot;:&quot;준비 완료&quot;}}</code>로 보내면 HTTP 요청은 성공해도 예전 앱의 역직렬화가 실패할 수 있습니다. 새 표현을 다른 필드에 더하고 기존 문자열을 유지하면 다음과 같이 시험할 수 있습니다.</p>
+<pre><code class="language-json">{&quot;id&quot;:17,&quot;state&quot;:&quot;ready&quot;,&quot;status&quot;:{&quot;code&quot;:&quot;ready&quot;,&quot;label&quot;:&quot;준비 완료&quot;}}
+</code></pre>
+<p>이 방법도 모든 클라이언트에 통하지는 않습니다. 새 필드를 무시하는 클라이언트라면 기존 값을 계속 읽지만, 알려지지 않은 필드를 거부하는 클라이언트라면 추가만 해도 실패합니다. 문서상의 예전 스키마를 읽는 것과 실제 배포된 클라이언트의 디코더로 응답을 재생하는 일은 다른 검사입니다. <a href="https://google.aip.dev/180">Google AIP-180의 호환성 지침</a></p>
+<h2 id="네-조합에서-읽기와-쓰기를-분리하기">네 조합에서 읽기와 쓰기를 분리하기</h2>
+<div class="reading-table"><table>
+<thead>
+<tr>
+<th>조합</th>
+<th>확인할 부분</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>옛 앱 + 옛 서버</td>
+<td>보존해야 할 상태 이름과 오류 동작을 기록합니다.</td>
+</tr>
+<tr>
+<td>옛 앱 + 새 서버</td>
+<td>새 응답을 읽고 기존 화면을 열며 예전 요청 형식으로 저장할 수 있어야 합니다.</td>
+</tr>
+<tr>
+<td>새 앱 + 옛 서버</td>
+<td>앱을 먼저 배포하거나 서버를 되돌릴 수 있다면, 새 필드가 없는 응답도 처리해야 합니다.</td>
+</tr>
+<tr>
+<td>새 앱 + 새 서버</td>
+<td>새 상태를 표시하고 수정한 값을 다시 읽었을 때 의미가 보존돼야 합니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>여기에 적어도 한 가지 <strong>새 상태 값</strong>을 넣어 봅니다. 예를 들어 기존 앱이 <code>ready</code>와 <code>closed</code>만 아는데 새 서버가 <code>paused</code>를 내려주면 타입은 여전히 문자열이지만 화면 분기에서 실패할 수 있습니다. 무조건 <code>ready</code>로 치환하면 일시 중지한 예약을 접수 가능으로 잘못 보일 수도 있습니다. 구버전이 안전하게 표현할 수 있는 의미가 없으면 해당 클라이언트에 기능을 노출하는 시점이나 지원 범위를 따로 정합니다.</p>
+<p>테스트를 통과한 서버 옆에서 게이트웨이의 경로 규칙이나 접근 설정이 달라질 수도 있습니다. API7의 공개 설명처럼 시험 환경에서 확인한 설정을 버전으로 식별하면 어느 경로·권한 규칙을 운영으로 옮겼는지 추적할 수 있습니다. 이 확인은 구버전 앱이 응답을 읽는 검사와 별개입니다. <a href="https://api7.ai/blog/api7-for-successful-api-deployment">API7의 배포 환경 및 구성 버전 관리 설명</a></p>
+<h2 id="호환-필드를-제거할-근거">호환 필드를 제거할 근거</h2>
+<p>서버에서 어떤 앱 버전이 요청하는지 집계할 수 있어도 응답의 어느 필드를 읽었는지까지 자동으로 알 수는 없습니다. 오래 오프라인이었던 기기가 돌아올 수도 있습니다. 최소 지원 버전, 파트너의 전환 확인, 오류 응답과 재시도 조건을 포함한 계약 시험을 함께 사용합니다. 폐기 일정을 먼저 알리고 필요한 기간 동안 두 표현을 유지해야, 사용량이 줄어든 날과 실제로 호환을 종료할 수 있는 날을 혼동하지 않습니다. <a href="https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design">Azure의 웹 API 설계와 버전 관리</a></p>
+<h2 id="함께-읽은-글">함께 읽은 글</h2>
+<details class="reading-references"><summary>참고 링크 5개 보기</summary>
+
+<ul>
+<li><strong>구버전 클라이언트와 여러 릴리스</strong>  <a href="https://medium.com/@mike.salari.dev/backward-compatible-is-five-properties-and-your-api-change-probably-checked-one-01df548faa6f">버전이 다른 모바일 클라이언트의 호환성</a> · <a href="https://medium.com/spring-boot-world/designing-backward-compatible-rest-apis-across-multiple-releases-cdb932c957e3">여러 릴리스에 걸친 REST 계약 · 미리보기</a> · <a href="https://levelup.gitconnected.com/i-rebuilt-our-go-apis-to-stop-breaking-clients-heres-what-happened-78e15b00defa">Go API의 필드 변경과 기존 클라이언트 · 미리보기</a></li>
+<li><strong>병행 변경 및 배포에 관한 원문 주소</strong>  <a href="https://medium.com/@milwojarski/make-backward-incompatible-changes-backward-compatible-parallel-changes-deferred-changes-35b80881f2fa">병행 변경·지연 변경 패턴 · 본문 미확인</a> · <a href="https://medium.com/@yilialinn.api7/how-to-deal-with-uncertainties-in-api-deployment-2910169cef2f">API 배포의 불확실성 · 본문 미확인</a></li>
+</ul>
+</details>
 </section>
 
 

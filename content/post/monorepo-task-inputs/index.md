@@ -7,16 +7,35 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
-공용 날짜 포맷터와 달력 앱, 두 패키지가 있다고 합시다. 달력만 수정한 커밋과 포맷터의 반환 형식을 바꾼 커밋에서 같은 명령을 실행해 봅니다. 원하는 결과는 달력의 검사가 매번 통과하면서도 변경과 무관한 작업을 매번 반복하지 않는 것입니다.
+달력 앱의 언어를 영어에서 한국어로 바꿨는데, CI에서 만든 화면에는 여전히 `January`가 보입니다. 빌드 로그는 성공입니다. 로컬에서 캐시를 비우고 빌드하면 `1월`이 나옵니다. 이 경우 캐시 적중은 오히려 고장 신호입니다. 결과를 바꿔야 할 입력이 캐시 키에서 빠졌기 때문입니다.
 
-## 설치 순서와 실행 순서
+## 패키지와 작업을 따로 그려 보기
 
-패키지 그래프에는 달력이 포맷터를 사용한다는 관계가 있습니다. 작업 그래프에는 달력을 검사하기 전에 포맷터의 빌드 산출물이 필요한지까지 표현합니다. 소스 코드를 직접 읽어 검사하는 구조라면 두 작업을 동시에 실행할 수도 있습니다. ekino의 비교 연재 첫 글도 빌드 도구의 역할과 저장소 안 작업을 조정하는 역할을 나누고, 이 관계를 그래프로 설명합니다. [연재 1편 · 의존성과 작업 그래프](https://medium.com/ekino-france/monorepo-insights-nx-pnpm-and-turborepo-1-4-cf7e792a87da)
+예시 저장소에는 `calendar`, `date-format`, `docs` 세 패키지가 있습니다. 달력은 포맷터 패키지가 빌드한 파일을 읽고, 문서 사이트는 두 패키지를 전혀 사용하지 않는다고 가정합니다.
 
-pnpm workspace를 쓰면 로컬 패키지를 서로 연결하고 묶어서 실행할 수 있습니다. 네 번째 글은 이 토대에 Vite, Vitest, ESLint를 조합하는 경우를 살핍니다. 한 앱과 공용 패키지 정도라면 먼저 이 방식으로 실제 빌드와 검사를 재현해 볼 수 있습니다. [연재 4편 · pnpm workspace 조합](https://medium.com/ekino-france/monorepo-insights-nx-turborepo-and-pnpm-4-4-96a3fb363cf4)
+| 작업 | 실제로 읽는 것 | 남기는 것 |
+| --- | --- | --- |
+| 포맷터 빌드 | 포맷터 소스와 컴파일 설정 | 배포할 JS 파일 |
+| 달력 빌드 | 달력 소스, 빌드된 포맷터, 빌드 시점의 언어 설정 | 브라우저에 보낼 번들 |
+| 문서 빌드 | 문서 원고와 설정 | 정적 HTML |
 
-## 무엇이 캐시를 무효화하는가
+pnpm workspace는 달력에서 로컬 포맷터를 참조할 수 있게 합니다. 빌드 파일을 읽는다는 사실까지 반영하려면 달력 빌드의 선행 작업으로 포맷터 빌드를 두어야 합니다. 반대로 문서 빌드가 달력의 완료를 기다릴 이유는 없습니다. 패키지 간 의존 관계를 작업 순서로 옮길 때는 이처럼 각 작업이 실제로 읽는 파일부터 확인합니다.
 
-Nx 편은 프로젝트 관계에서 실행할 작업을 도출하는 과정, 로컬 데몬, 다른 환경에서 이전 작업 결과를 재사용하는 원격 캐시를 다룹니다. 같은 결과를 다시 쓰는 것과 서로 다른 작업을 여러 실행기에 나누는 것은 효과를 측정하는 방법도 다릅니다. [연재 2편 · Nx와 분산 실행](https://medium.com/ekino-france/monorepo-insights-nx-pnpm-and-turborepo-2-4-e6d5837570ad)
+![포맷터의 캐시된 산출물과 바뀐 표시 언어가 달력 빌드의 입력이 되는 그림](/img/development-notes/task-cache-inputs.webp)
 
-Turborepo 편은 패키지·작업 그래프에 로컬과 원격 캐시를 연결합니다. 예를 들어 빌드 결과에 영향을 주는 공개 환경값을 바꿨다면 소스가 같아도 결과가 달라야 합니다. 입력을 하나씩 바꾸고 재실행 여부와 실제 출력물을 함께 대조하면, 단순히 두 번째 실행이 빨랐다는 관찰보다 캐시의 안전성을 잘 설명할 수 있습니다. [연재 3편 · Turborepo 캐시](https://medium.com/ekino-france/monorepo-insights-nx-turborepo-and-pnpm-3-4-751384b5a6db)
+*언어 변경이 달력의 빌드 입력에 들어 있어야 포맷터를 재사용하면서 달력 산출물만 다시 만들 수 있습니다.*
+
+## 캐시가 틀린 경우를 재현하기
+
+이 예에서 달력은 `CALENDAR_LOCALE` 값을 읽어 월 이름을 번들에 넣습니다. Turborepo를 쓴다면 달력의 빌드 작업이 이 환경변수를 해시에 포함하도록 `env`에 선언하고, 생성된 번들 디렉터리를 `outputs`에 선언합니다. 선행 빌드는 `dependsOn`으로 지정합니다. 캐시에 기록할 입력, 복원할 파일, 먼저 실행할 작업은 서로 다른 설정입니다. [Turborepo 작업 설정](https://turborepo.dev/docs/crafting-your-repository/configuring-tasks) · [환경변수와 작업 해시](https://turborepo.dev/docs/crafting-your-repository/using-environment-variables)
+
+같은 커밋에서 영어로 한 번 빌드해 화면에 `January`가 표시되는지 확인합니다. 다음 실행에서는 언어만 한국어로 바꿉니다. 아직 한국어 결과를 만든 적이 없다면 달력 빌드는 다시 실행돼야 합니다. 포맷터가 언어를 입력으로 받지 않는 이 예에서 포맷터 결과는 재사용할 수 있습니다. 마지막으로 한국어 설정을 유지한 채 달력 출력 디렉터리만 비우고 다시 실행합니다. 캐시 적중 뒤에도 번들이 복원되고 같은 ‘1월’이 보이면 입력 판정과 출력 복원을 모두 확인한 셈입니다.
+
+## 실행 시간을 비교할 때 남길 기록
+
+Nx와 Turborepo를 비교한다면 **처음 빌드**, **입력이 같은 두 번째 빌드**, **공용 패키지 하나를 바꾼 빌드**를 따로 기록합니다. 원격 캐시가 이미 채워진 도구와 비어 있는 도구를 비교하면 도구의 차이와 이전 실행의 효과가 섞입니다. 설정값이 런타임에만 쓰이는 앱이라면 처음의 언어 변경 실험은 배포 설정 검사로 옮겨야 합니다. 캐시 키에는 실제로 빌드 결과를 바꾸는 값이 들어가야 합니다.
+
+## 함께 읽은 글
+
+- **그래프와 캐시**  [연재 1편 · 의존성과 작업 그래프](https://medium.com/ekino-france/monorepo-insights-nx-pnpm-and-turborepo-1-4-cf7e792a87da) · [연재 2편 · Nx와 분산 실행](https://medium.com/ekino-france/monorepo-insights-nx-pnpm-and-turborepo-2-4-e6d5837570ad) · [연재 3편 · Turborepo 캐시](https://medium.com/ekino-france/monorepo-insights-nx-turborepo-and-pnpm-3-4-751384b5a6db)
+- **워크스페이스의 역할**  [연재 4편 · pnpm workspace 조합](https://medium.com/ekino-france/monorepo-insights-nx-turborepo-and-pnpm-4-4-96a3fb363cf4)

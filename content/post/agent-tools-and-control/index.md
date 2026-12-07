@@ -7,29 +7,36 @@ categories: [Software]
 tags: [개발 노트]
 ---
 
+에이전트에게 “사진 파일 40개의 이름을 촬영 날짜 순으로 정리해 줘”라고 맡겼다고 합시다. 모델이 도구 호출을 선택한 뒤 응답이 끊겼습니다. 화면에는 실패라고 뜨지만 이미 17개의 파일명이 바뀌었을 수 있습니다. 같은 요청을 한 번 더 보내도 될까요? 이 질문의 답은 모델의 설명보다 파일 작업을 실행한 쪽에 있습니다.
 
-모델이 파일을 바꿨다는 메시지와 파일이 올바르게 바뀌었다는 증거는 서로 다릅니다. 한 번의 수정 작업을 입력 준비, 실행 권한, 도구의 결과, 변경 검증으로 나누면 실패한 단계를 다시 실행할 수 있습니다.
+## 제안과 실행 사이에 남길 기록
 
-## 어떤 작업을 도구에 맡길까
+먼저 읽기 도구로 파일 목록을 얻고, 모델에는 바꿀 이름의 대응표를 제안하게 합니다. 대응표에 원래 경로, 새 경로, 원본의 지문을 담아 한 번 확정합니다. 이 단계에서 같은 새 경로를 둘 이상이 요구하면 실제 파일에 손대기 전에 충돌을 알려 줍니다. 예시에서는 목적지 덮어쓰기를 허용하지 않고, 이름만 바꾸므로 파일 내용의 지문은 같아야 합니다.
 
-외부 도구를 일정한 형태로 연결하는 편의와 연결 계층이 추가하는 복잡성을 비교하는 의견입니다. 하나의 고정된 명령만 필요할 때와 여러 서비스가 공통 인터페이스를 써야 할 때를 구분합니다. [MCP 계층의 비용 · 공개 부분](https://uxplanet.org/mcp-is-dead-cf16b667ba6d)
+|다시 실행할 때 발견한 상태|실행기가 할 일|
+|---|---|
+|원본이 기대한 지문으로 남아 있고 목적지는 비어 있음|기존 파일을 덮어쓰지 않는 이름 변경을 시도하고 결과를 기록|
+|원본이 사라졌고 기대한 지문의 목적지가 있음|이 작업만 두 경로를 바꿀 수 있다는 전제 아래 완료로 복구|
+|두 경로가 모두 존재하거나 모두 사라짐, 또는 지문 불일치|그 항목에서 멈추고 충돌한 두 경로를 보고|
 
-저장소를 격리된 컨테이너에 마운트해 도구를 실행한 사례입니다. 호스트와 공유한 디렉터리나 외부 연결은 여전히 실제 작업 범위에 들어갑니다. [컨테이너 안에서 코드 수정](https://levelup.gitconnected.com/stop-babysitting-claude-code-get-work-done-10x-faster-with-code-container-fcd515381751)
+왜 지문까지 필요할까요? 첫 실행이 멈춘 사이 같은 이름의 사진을 다른 사람이 넣었을 수 있기 때문입니다. 확인 뒤에 파일을 바꾸는 짧은 틈에도 다른 프로세스가 쓸 수 있다면 단순한 사전 검사만으로는 부족합니다. 이 예에서는 전용 작업 폴더와 단일 실행기를 씁니다. 공동 폴더라면 다른 쓰기와 충돌하지 않도록 원자적인 변경 방식과 별도의 소유권 확인이 필요합니다.
 
-세션마다 금지 경로와 런타임 버전을 되풀이한 저자는 재사용 가능한 프로젝트 설정으로 이를 옮겼습니다. 모든 작업에 공통인 제한과 이번 요청에만 필요한 맥락을 구분합니다. [코딩 세션에 남길 공통 설정 · 공개 부분](https://levelup.gitconnected.com/claude-code-best-practices-12-patterns-agentic-engineers-use-65264e3eb919)
+## 컨테이너가 감춰 주지 않는 것
 
-모델의 도구 선택을 실제 핸들러에 연결하고 그 결과를 다시 모델에 전달하는 흐름을 구현합니다. 등록된 도구의 입력 형태와 실행 권한을 확인하는 지점이 생깁니다. [도구 실행 루프를 만드는 과정 · 공개 부분](https://levelup.gitconnected.com/building-claude-code-with-harness-engineering-d2e8c0da85f0)
+모델이 폴더를 열어 보는 동안에는 원본을 읽기 전용으로 마운트할 수 있습니다. 결과를 보여 주는 데는 이름 대응표를 쓸 작은 출력 폴더만 있으면 됩니다. 실제 변경 단계에서 필요한 쓰기 권한은 실행기에만 줍니다. 컨테이너에 원본 디렉터리를 쓰기 가능하게 마운트하면 컨테이너 안에서 한 변경은 호스트의 그 디렉터리에도 반영됩니다. [Docker의 바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/)
 
-## 모델·기반 도구가 달라질 때
+이 구조에서는 모델을 교체해도 충돌 정책은 그대로 시험할 수 있습니다. 새 모델이 좋은 파일명을 더 잘 제안하는지는 사람이 대응표를 보고 평가합니다. 같은 경로를 두 번 써도 되는지, 실패를 복구할 수 있는지는 실행기가 책임집니다.
 
-모델 교체로 기존 실행 환경의 일부 책임까지 제공자 쪽으로 이동할 수 있다는 분석입니다. 작업 품질뿐 아니라 오류 기록과 재시도가 어디서 이루어지는지도 비교할 수 있습니다. [모델 변경과 실행 환경의 책임 · 공개 부분](https://medium.com/data-science-collective/what-anthropic-didnt-say-about-opus-4-8-it-s-anthropic-absorbing-your-harness-6d4ea10bf66d)
+## 17번째 파일 다음에서 멈춰 보기
 
-에이전트가 일할 환경에서 제약 조건, 피드백, 문서 구조를 사람이 설계하는 접근을 비교합니다. 어떤 규칙을 도구가 검사할 수 있는지가 중요한 설계 대상입니다. [에이전트 실행 환경 설계 · 공개 부분](https://ai.gopubby.com/harness-engineering-what-every-ai-engineer-needs-to-know-in-2026-0ab649e5686a)
+사본으로 검증할 때는 17번째 이름 변경 직후, 완료 기록을 쓰기 전에 중단시킵니다. 다시 실행했을 때 앞의 17개는 기존 결과와 일치하고 나머지 23개만 이동해야 합니다. 마지막에 원본 지문 40개와 최종 파일 지문 40개를 대조합니다. 파일 개수만 세면 서로 다른 파일 하나를 같은 내용으로 덮어쓴 경우를 놓칠 수 있어 중복 횟수까지 비교합니다.
 
-메모리와 응답 지연 탓에 벤치마크 점수가 높은 모델도 실제 기기에서는 사용할 수 없었던 출발점이 나옵니다. 자신의 코드와 기기에서 한 번의 수정이 끝나는 시간을 재는 편이 구체적입니다. [로컬 코딩 모델을 고르는 조건 · 공개 부분](https://medium.com/data-science-collective/what-is-the-best-local-llm-for-coding-in-2026-8dab3619ff89)
+![17번까지 변경된 파일과 16번까지 남은 완료 기록의 차이](/img/development-notes/resume-rename.webp)
 
-익숙한 실행기의 설치 편의와 성능·설정 자유도를 분리해 보자는 사용자의 의견입니다. 모델 선택과 추론 서버 선택을 독립된 실험으로 구성할 수 있습니다. [로컬 모델 실행기 비교 · 공개 부분](https://blog.gopenai.com/why-you-should-completely-avoid-ollama-in-2026-6135d9e8591e)
+*17번을 다시 실행하기 전에 디스크와 기록이 어긋난 이유를 확인합니다. 이 예에서는 파일 지문이 이미 수행한 변경을 판별하는 단서입니다.*
 
-생성 결과를 제품에 넣는 단계에서는 원하는 동작을 검사하는 절차가 필요하다는 글입니다. 작업을 위임할 때 변경 가능한 파일과 합격 조건을 함께 정해 둡니다. [에이전트 기반 코드 개발의 검증](https://ai.plainenglish.io/vibe-coding-is-dead-heres-what-replaced-it-aa7d2889b05a)
+## 더 읽기
 
-개발 도구를 팀에 도입할 때 깨지기 쉬운 설정, 로컬 환경 재현, 의존성 관리처럼 지금 시간이 드는 문제를 먼저 찾으라는 관점입니다. [새로운 개발 도구 목록 · 공개 부분](https://medium.com/lets-code-future/top-5-emerging-dev-tools-to-watch-in-2026-2f2607e8f6b9)
+도구를 고르고 결과를 돌려받는 루프의 구성은 [도구 실행 루프를 만드는 과정 · 공개 부분](https://levelup.gitconnected.com/building-claude-code-with-harness-engineering-d2e8c0da85f0), 컨테이너에 맡길 파일 작업의 범위는 [컨테이너 안에서 코드 수정](https://levelup.gitconnected.com/stop-babysitting-claude-code-get-work-done-10x-faster-with-code-container-fcd515381751)와 [MCP 계층의 비용 · 공개 부분](https://uxplanet.org/mcp-is-dead-cf16b667ba6d)에서 살펴볼 수 있습니다. 반복되는 약속을 환경에 두는 논의는 [코딩 세션에 남길 공통 설정 · 공개 부분](https://levelup.gitconnected.com/claude-code-best-practices-12-patterns-agentic-engineers-use-65264e3eb919), [에이전트 실행 환경 설계 · 공개 부분](https://ai.gopubby.com/harness-engineering-what-every-ai-engineer-needs-to-know-in-2026-0ab649e5686a), [모델 변경과 실행 환경의 책임 · 공개 부분](https://medium.com/data-science-collective/what-anthropic-didnt-say-about-opus-4-8-it-s-anthropic-absorbing-your-harness-6d4ea10bf66d)로 이어집니다.
+
+모델과 실행기를 각각 평가할 때는 [로컬 코딩 모델을 고르는 조건 · 공개 부분](https://medium.com/data-science-collective/what-is-the-best-local-llm-for-coding-in-2026-8dab3619ff89), [로컬 모델 실행기 비교 · 공개 부분](https://blog.gopenai.com/why-you-should-completely-avoid-ollama-in-2026-6135d9e8591e), [에이전트 기반 코드 개발의 검증](https://ai.plainenglish.io/vibe-coding-is-dead-heres-what-replaced-it-aa7d2889b05a), [새로운 개발 도구 목록 · 공개 부분](https://medium.com/lets-code-future/top-5-emerging-dev-tools-to-watch-in-2026-2f2607e8f6b9)이 참고가 됩니다.
