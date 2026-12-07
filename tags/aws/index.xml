@@ -11,19 +11,21 @@
         <link>https://expiator8.github.io/p/route53-dns-delegation/</link>
         <pubDate>Thu, 03 Dec 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/p/route53-dns-delegation/</guid>
-        <description>&lt;p&gt;웹사이트 주소는 잘 열리는데 같은 도메인의 메일만 받지 못할 수 있습니다. 웹 주소를 찾는 레코드와 메일을 받을 서버를 알려 주는 MX 레코드는 따로 있기 때문입니다. DNS 제공자를 옮길 때는 브라우저로 한 페이지를 열어 본 것만으로 전환을 마치기 어렵습니다.&lt;/p&gt;
+        <description>&lt;p&gt;웹사이트 주소는 잘 열리는데 같은 도메인의 메일만 받지 못할 수 있습니다. 웹 주소를 찾는 레코드와, 메일을 받을 서버를 알려 주는 MX 레코드가 따로 있기 때문입니다. 그래서 DNS 제공자를 옮길 때는 브라우저로 페이지 하나를 열어 본 것만으로 전환을 마치기 어렵습니다. 새 네임서버가 필요한 레코드에 모두 제대로 답하는지 먼저 확인하고, 도메인의 네임서버는 마지막에 바꿉니다.&lt;/p&gt;
 &lt;h2 id="새-서버에-먼저-물어보기"&gt;새 서버에 먼저 물어보기&lt;/h2&gt;
-&lt;p&gt;Route 53에서 퍼블릭 호스팅 영역을 하나 만들면 그 영역을 담당하는 네임서버가 배정됩니다. 이 시점에도 인터넷의 질의는 기존 위임을 따라갑니다. 이 시간을 이용해 새 영역을 준비합니다.&lt;/p&gt;
+&lt;p&gt;네임서버를 바꾸기 전에 새 영역을 채우고, 새 서버에 직접 물어 답을 확인합니다. Route 53에서 퍼블릭 호스팅 영역(도메인의 레코드를 담는 단위)을 만들면 그 영역을 담당하는 네임서버가 배정됩니다. 하지만 이 시점에도 인터넷의 질의는 기존 위임(상위 영역이 알려 주는 담당 네임서버 정보)을 따라 기존 DNS 서버로 갑니다. 이 시간을 이용해 새 영역을 준비합니다.&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;기존 DNS의 레코드를 목록으로 만듭니다. 웹의 A·AAAA·CNAME, 메일의 MX와 발신 인증에 쓰는 TXT·CNAME, 인증서 검증용 레코드, 위임된 하위 도메인을 함께 살펴봅니다.&lt;/li&gt;
-&lt;li&gt;새 영역에 필요한 레코드를 만듭니다. 새 영역 자체의 NS와 SOA는 Route 53이 부여한 값을 유지합니다.&lt;/li&gt;
-&lt;li&gt;새 권한 서버를 지정해 필요한 이름과 레코드 유형을 직접 질의합니다. 예를 들어 &lt;code&gt;dig @&amp;lt;새-네임서버&amp;gt; example.org MX&lt;/code&gt;의 응답에 기대하는 메일 교환기와 우선순위가 있어야 합니다. 기존 서버에도 같은 종류로 물어보면 빠진 레코드를 발견하기 쉽습니다.&lt;/li&gt;
-&lt;li&gt;기존 TTL과 위임 캐시가 남는 시간을 반영해 전환 시점을 잡고, 등록기관에서 도메인의 네임서버를 바꿉니다. DNSSEC 서명 중이었다면 부모 영역의 DS 레코드와 새 서명 키를 별도 전환 절차에 맞춥니다. &lt;a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html"&gt;Route 53으로 기존 도메인 이전하기&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;기존 DNS의 레코드를 목록으로 만듭니다. 웹의 A·AAAA·CNAME뿐 아니라 메일의 MX, 발신 인증에 쓰는 TXT·CNAME, 인증서 검증용 레코드, 위임된 하위 도메인도 함께 살펴봅니다.&lt;/li&gt;
+&lt;li&gt;새 영역에 필요한 레코드를 만듭니다. 단, 새 영역 자체의 NS와 SOA는 Route 53이 부여한 값을 그대로 둡니다.&lt;/li&gt;
+&lt;li&gt;새 권한 서버(도메인의 레코드를 직접 가지고 답하는 서버)를 지정해, 필요한 이름과 레코드 유형을 직접 질의합니다. 예를 들어 &lt;code&gt;dig @&amp;lt;새-네임서버&amp;gt; example.org MX&lt;/code&gt;의 응답에는 기대하는 메일 교환기와 우선순위가 있어야 합니다. 기존 서버에도 같은 종류로 물어보면 빠진 레코드를 찾기 쉽습니다.&lt;/li&gt;
+&lt;li&gt;전환 시점을 잡습니다. 기존 레코드의 TTL(답을 캐시에 두는 시간)과 위임 정보가 캐시에 남는 시간을 고려합니다. 그다음 등록기관에서 도메인의 네임서버를 바꿉니다. 도메인에 DNSSEC 서명을 쓰고 있었다면, 부모 영역의 DS 레코드와 새 서명 키는 별도 전환 절차에 맞춰 바꿉니다. &lt;a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html"&gt;Route 53으로 기존 도메인 이전하기&lt;/a&gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h2 id="질의하는-위치가-결과를-바꿉니다"&gt;질의하는 위치가 결과를 바꿉니다&lt;/h2&gt;
-&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/isc-dns-resolution.png" aria-label="BIND 안내서의 DNS 질의 경로. 브라우저와 기기의 캐시를 지난 질의가 재귀 리졸버로 가고, 필요한 경우 루트·최상위 도메인·도메인의 권한 서버를 따라간다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/isc-dns-resolution.png" alt="BIND 안내서의 DNS 질의 경로. 브라우저와 기기의 캐시를 지난 질의가 재귀 리졸버로 가고, 필요한 경우 루트·최상위 도메인·도메인의 권한 서버를 따라간다." width="600" height="308" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;오른쪽의 1·2·3은 이전 답이 남을 수 있는 캐시입니다. 왼쪽 6은 해당 도메인의 권한 서버입니다. 새 서버를 지정한 질의와 평소 쓰는 리졸버에 보낸 질의의 답이 다르면, 각각 그림의 어느 곳에서 받은 값인지 먼저 구분합니다. &lt;a href="https://github.com/isc-projects/bind9/blob/9e36aa929eb00b752def6f15257c7d17b0d5d29d/doc/arm/name-resolution.dia"&gt;Internet Systems Consortium의 편집 원본&lt;/a&gt; · &lt;a href="https://expiator8.github.io/img/development-notes/isc-dns-resolution-MPL-2.0.txt"&gt;MPL 2.0&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;새 권한 서버의 응답은 &lt;strong&gt;새 영역에 어떤 데이터가 들어 있는지&lt;/strong&gt; 알려 줍니다. 일반 DNS 리졸버의 응답은 &lt;strong&gt;사용자가 지금 어느 값을 받을 수 있는지&lt;/strong&gt; 알려 줍니다. 위임을 바꾼 직후에는 기존 위임이나 레코드를 캐시한 리졸버가 남아 있을 수 있습니다. 이미 캐시된 값에는 나중에 낮춘 TTL이 소급 적용되지 않습니다. 이전 영역도 유지해 두어야 어느 쪽에 물어도 필요한 답을 받을 수 있습니다. &lt;a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-new-dns-settings-not-in-effect.html"&gt;DNS 설정 변경과 캐시&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;마지막으로 HTTPS와 메일 수신을 각각 확인합니다. 예를 들어 웹을 CloudFront에 연결했다면 공개 이름이 해석된 다음에도 배포의 대체 도메인 이름과 인증서가 일치해야 합니다. 메일은 수신 서버까지 도착하는지 따로 시험합니다. 두 확인은 같은 도메인에서 서로 다른 경로를 검사합니다. &lt;a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"&gt;CloudFront의 도메인과 TLS 인증서 요건&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;같은 이름을 물어도 새 권한 서버에 직접 묻느냐, 평소 쓰는 리졸버에 묻느냐에 따라 답이 다를 수 있습니다.&lt;/p&gt;
+&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/isc-dns-resolution.png" aria-label="BIND 안내서의 DNS 질의 경로. 브라우저와 기기의 캐시를 지난 질의가 재귀 리졸버로 가고, 필요한 경우 루트·최상위 도메인·도메인의 권한 서버를 따라간다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/isc-dns-resolution.png" alt="BIND 안내서의 DNS 질의 경로. 브라우저와 기기의 캐시를 지난 질의가 재귀 리졸버로 가고, 필요한 경우 루트·최상위 도메인·도메인의 권한 서버를 따라간다." width="600" height="308" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;오른쪽의 1·2·3은 이전 답이 남아 있을 수 있는 캐시입니다. 왼쪽 6은 해당 도메인의 권한 서버입니다. 새 서버를 지정한 질의와 평소 쓰는 리졸버에 보낸 질의의 답이 다르면, 각각 그림의 어느 곳에서 받은 값인지 먼저 구분합니다. &lt;a href="https://github.com/isc-projects/bind9/blob/9e36aa929eb00b752def6f15257c7d17b0d5d29d/doc/arm/name-resolution.dia"&gt;Internet Systems Consortium의 편집 원본&lt;/a&gt; · &lt;a href="https://expiator8.github.io/img/development-notes/isc-dns-resolution-MPL-2.0.txt"&gt;MPL 2.0&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;새 권한 서버의 응답은 &lt;strong&gt;새 영역에 어떤 데이터가 들어 있는지&lt;/strong&gt; 알려 줍니다. 리졸버(사용자 대신 답을 찾아 주고 캐시하는 DNS 서버)의 응답은 &lt;strong&gt;사용자가 지금 어느 값을 받을 수 있는지&lt;/strong&gt; 알려 줍니다. 네임서버를 바꾼 직후에도 기존 위임 정보나 레코드를 캐시해 둔 리졸버가 남아 있을 수 있습니다. 나중에 TTL을 낮춰도 이미 캐시된 값에는 소급 적용되지 않습니다. 그래서 이전 영역도 유지해 두어야, 사용자가 어느 쪽 서버에 물어도 필요한 답을 받을 수 있습니다. &lt;a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-new-dns-settings-not-in-effect.html"&gt;DNS 설정 변경과 캐시&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;마지막으로 HTTPS와 메일 수신을 각각 확인합니다. 두 확인은 같은 도메인에서 서로 다른 경로를 검사합니다. 예를 들어 웹을 CloudFront에 연결했다면, 공개 이름이 해석된 다음에도 CloudFront 배포에 등록한 대체 도메인 이름과 인증서가 그 이름과 일치해야 합니다. 메일은 수신 서버까지 도착하는지 따로 시험합니다. &lt;a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"&gt;CloudFront의 도메인과 TLS 인증서 요건&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;DNS 이전은 페이지 하나가 열렸을 때가 아니라, 웹과 메일이 각자의 경로에서 동작하는 것을 확인했을 때 끝납니다.&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -31,8 +33,9 @@
         <link>https://expiator8.github.io/p/rds-migration-rehearsal/</link>
         <pubDate>Thu, 12 Nov 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/p/rds-migration-rehearsal/</guid>
-        <description>&lt;p&gt;도서 목록에서 서가 위치를 관리하는 방식을 바꾼다고 합시다. 문자열로 저장하던 위치를 별도 서가 테이블의 참조로 바꾸면 새 코드와 새 DB는 서로 맞습니다. 하지만 배포 중에는 예전 코드가 책을 계속 등록하고, 이미 쌓인 책에는 새 참조가 없습니다. 개발용 DB에서 변경이 한 번 통과했다는 사실만으로는 이 두 경우를 알 수 없습니다.&lt;/p&gt;
+        <description>&lt;p&gt;도서 목록에서 책의 서가 위치를 관리하는 방식을 바꾼다고 합시다. 문자열로 저장하던 위치를 별도 서가 테이블을 가리키는 참조로 바꾸면, 새 코드와 새 DB는 서로 맞습니다. 하지만 배포 중에는 예전 코드가 계속 책을 등록하고, 이미 쌓인 책에는 새 참조가 비어 있습니다. 개발용 DB에서 변경이 한 번 통과했다는 사실만으로는 이 두 경우를 확인할 수 없습니다.&lt;/p&gt;
 &lt;h2 id="빈-db와-복원본에-각각-물어볼-것"&gt;빈 DB와 복원본에 각각 물어볼 것&lt;/h2&gt;
+&lt;p&gt;빈 DB와 스냅샷 복원본은 서로 다른 실패를 드러냅니다.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -43,11 +46,11 @@
 &lt;tbody&gt;
 &lt;tr&gt;
 &lt;td&gt;격리된 빈 DB&lt;/td&gt;
-&lt;td&gt;이력 전체를 순서대로 적용해 새 환경을 만들 수 있는가? 참조하는 기본 행은 먼저 생성되는가?&lt;/td&gt;
+&lt;td&gt;마이그레이션 이력 전체를 순서대로 적용해 새 환경을 만들 수 있는가? 참조 대상이 되는 기본 행이 먼저 생성되는가?&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;접근을 제한한 스냅샷 복원본&lt;/td&gt;
-&lt;td&gt;기존 행의 값이 변환 가능한가? 실제에 가까운 데이터량에서 소요 시간과 잠금은 어느 정도인가?&lt;/td&gt;
+&lt;td&gt;기존 행의 값을 변환할 수 있는가? 실제에 가까운 데이터량에서 소요 시간과 잠금은 어느 정도인가?&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;로컬 작업용 DB&lt;/td&gt;
@@ -55,16 +58,12 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;빈 환경은 빠진 초기 데이터를 드러냅니다. 복원본은 중복값이나 사라진 참조처럼 기존 데이터에서만 만날 수 있는 경우를 보여 줍니다. RDS 스냅샷을 복원하면 새 DB 인스턴스가 생깁니다. 검증용 앱과 마이그레이션의 접속 대상이 새 엔드포인트인지 먼저 확인합니다. &lt;a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html"&gt;Amazon RDS 스냅샷 복원&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;빈 DB는 빠진 초기 데이터를 드러냅니다. 복원본은 중복값이나 사라진 행을 가리키는 참조처럼, 기존 데이터에서만 만나는 경우를 보여 줍니다. RDS 스냅샷을 복원하면 원래 DB와 별개인 새 DB 인스턴스가 생깁니다. 검증용 앱과 마이그레이션이 이 새 인스턴스의 엔드포인트(접속 주소)에 접속하는지 먼저 확인합니다. &lt;a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html"&gt;Amazon RDS 스냅샷 복원&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="서가-위치를-옮기는-순서"&gt;서가 위치를 옮기는 순서&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;새 서가 참조를 비워 둘 수 있게 추가합니다. 읽기는 기존 위치를 쓰고, 새 버전은 책을 등록하거나 이동할 때 두 표현을 함께 갱신합니다.&lt;/li&gt;
-&lt;li&gt;기존 위치만 수정하는 서버와 예약 작업이 모두 교체된 뒤 과거 행을 나눠 채웁니다. 도중에 책이 이동할 수 있으므로 그 행의 현재 위치로 변환하고, 재실행해도 최신 참조를 덮어쓰지 않게 합니다.&lt;/li&gt;
-&lt;li&gt;새 참조가 비어 있거나 기존 위치와 불일치하는 행을 확인한 뒤 읽기를 전환합니다. 이전 버전으로 되돌릴 수 있어야 하는 동안에는 기존 위치도 계속 갱신합니다.&lt;/li&gt;
-&lt;li&gt;옛 컬럼의 읽기와 쓰기를 제거한 버전까지 모두 교체한 다음, 별도 변경으로 그 컬럼을 정리합니다. &lt;a href="https://martinfowler.com/bliki/ParallelChange.html"&gt;Parallel Change의 세 단계&lt;/a&gt;&lt;/li&gt;
-&lt;/ol&gt;
+&lt;p&gt;옛 코드와 새 코드가 함께 도는 동안에는 서가 위치를 한 번에 바꾸지 않습니다. 새 참조 컬럼 추가, 옛 쓰기 경로 교체, 과거 행 채우기(백필), 옛 컬럼 정리 순서로 나눠 옮기는 병행 변경(Parallel Change)을 따릅니다. 단계마다 누가 무엇을 읽고 쓰는지, 읽기를 전환하기 전에 무엇을 대조하는지는 &lt;a href="https://expiator8.github.io/p/database-change-compatibility-window/"&gt;DB 컬럼을 바꾸는 동안 옛 버전이 무엇을 읽고 쓰는지 다룬 글&lt;/a&gt;에 정리했습니다. 두 출발점 가운데 스냅샷 복원본에서는 이 백필을 먼저 실행해, 실제에 가까운 데이터량에서 걸리는 시간과 잠금을 확인합니다. &lt;a href="https://martinfowler.com/bliki/ParallelChange.html"&gt;Parallel Change의 세 단계&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="배포-기록에서-남겨야-할-증거"&gt;배포 기록에서 남겨야 할 증거&lt;/h2&gt;
-&lt;p&gt;마이그레이션을 ECS 일회성 태스크로 실행한다면 태스크 실행 요청, 실제 컨테이너의 종료 코드, DB에 기록된 적용 이력을 차례로 확인합니다. 어느 구간에서 실패했는지에 따라 다음 행동이 달라집니다. 일부 변경이 이미 반영됐다면 이력과 실제 스키마를 대조한 뒤 재시도합니다. 앱 이미지를 이전 버전으로 돌릴 수 있는지는 그 시점의 스키마와 예전 코드의 호환성으로 판단합니다.&lt;/p&gt;
+&lt;p&gt;마이그레이션이 어디까지 진행됐는지는 세 기록을 차례로 봐야 알 수 있습니다. ECS 일회성 태스크로 실행한다면 태스크 실행 요청, 실제 컨테이너의 종료 코드, DB에 기록된 적용 이력을 확인합니다. 어느 구간에서 실패했는지에 따라 다음 행동이 달라집니다. 일부 변경이 이미 반영됐다면 이력과 실제 스키마를 대조한 뒤 재시도합니다. 앱 이미지를 이전 버전으로 되돌릴 수 있는지는 그 시점의 스키마를 예전 코드가 다룰 수 있는지로 판단합니다.&lt;/p&gt;
+&lt;p&gt;정리하면, 개발용 DB에서 한 번 통과한 결과는 출발점일 뿐입니다. 빈 DB와 복원본에서 각각 실행해 보고, 단계마다 옛 코드와 새 코드가 함께 동작하는지 확인해야 운영 배포 중의 실패를 미리 볼 수 있습니다.&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -72,8 +71,9 @@
         <link>https://expiator8.github.io/p/ecs-iam-roles/</link>
         <pubDate>Thu, 15 Oct 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/p/ecs-iam-roles/</guid>
-        <description>&lt;p&gt;보고서를 만드는 프로그램에 S3 쓰기 권한을 줬는데 앱은 여전히 접근 거부를 받습니다. 정책의 동작과 객체 범위가 정확해도 그 정책을 어느 역할에 붙였는지에 따라 결과가 달라집니다. 실패한 AWS API를 누가 호출했는지부터 살펴봅니다.&lt;/p&gt;
+        <description>&lt;p&gt;보고서를 만드는 프로그램에 S3 쓰기 권한을 줬는데, 앱은 여전히 접근 거부를 받습니다. 정책에 적은 동작과 대상 객체 범위가 정확해도, 그 정책을 어느 역할에 붙였는지에 따라 결과가 달라집니다. 먼저 실패한 AWS API를 누가 호출했는지 확인합니다.&lt;/p&gt;
 &lt;h2 id="배포할-때-시작할-때-실행-중일-때"&gt;배포할 때, 시작할 때, 실행 중일 때&lt;/h2&gt;
+&lt;p&gt;ECS 배포에서는 시점마다 AWS를 호출하는 주체가 다르고, 주체마다 쓰는 역할도 다릅니다.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -100,12 +100,14 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;두 번째 행의 실행 역할에 객체 쓰기 권한을 추가해도 세 번째 행의 프로그램에는 그 자격 증명이 전달되지 않습니다. 반대로 컨테이너가 시작되기 전에 이미지 인증이 실패했다면 앱의 태스크 역할을 넓혀도 해결되지 않습니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html"&gt;ECS 태스크 실행 역할&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;예를 들어 두 번째 행의 태스크 실행 역할에 S3 쓰기 권한을 추가해도, 세 번째 행의 프로그램에는 그 자격 증명이 전달되지 않습니다. 컨테이너 안의 코드가 받는 것은 태스크 역할의 자격 증명입니다. 반대로 컨테이너가 시작되기 전에 이미지 인증이 실패했다면, 앱이 쓰는 태스크 역할을 넓혀도 해결되지 않습니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html"&gt;ECS 태스크 실행 역할&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="ci가-역할을-맡는-과정"&gt;CI가 역할을 맡는 과정&lt;/h2&gt;
-&lt;p&gt;GitHub Actions에서 OIDC를 쓰면 작업이 발급받은 토큰을 AWS STS의 임시 자격 증명으로 교환합니다. 역할의 &lt;strong&gt;신뢰 정책&lt;/strong&gt;에는 어느 발급자와 토큰을 받아들일지 적습니다. 예를 들어 대상 서비스(&lt;code&gt;aud&lt;/code&gt;)와 허용할 저장소·브랜치 또는 배포 환경(&lt;code&gt;sub&lt;/code&gt;)을 제한합니다. &lt;strong&gt;권한 정책&lt;/strong&gt;에는 그 역할을 맡은 뒤 호출할 동작과 대상을 적습니다. 워크플로의 &lt;code&gt;id-token: write&lt;/code&gt;는 토큰을 요청하는 데 쓰이며, 실제 배포 범위는 AWS 쪽 역할이 정합니다. &lt;a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"&gt;GitHub Actions와 AWS의 OIDC 연동&lt;/a&gt;&lt;/p&gt;
-&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/github-actions-role-exchange.png" aria-label="GitHub Actions의 OIDC 교환도. 워크플로가 발급받은 JWT와 맡을 역할을 클라우드에 제시하고 해당 역할의 단기 자격 증명을 받는다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/github-actions-role-exchange.png" alt="GitHub Actions의 OIDC 교환도. 워크플로가 발급받은 JWT와 맡을 역할을 클라우드에 제시하고 해당 역할의 단기 자격 증명을 받는다." width="1405" height="477" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;3번 화살표는 GitHub에서 클라우드로 향합니다. AWS에서는 STS가 토큰과 역할의 신뢰 조건을 확인합니다. 4번은 그 결과로 워크플로가 받는 단기 자격 증명입니다. 이 교환이 성공한 뒤 ECR 업로드에서 거부됐다면, 배포 역할의 권한과 대상 저장소를 확인할 차례입니다. &lt;a href="https://github.com/github/docs/blob/65078419f0c9041fbb2540a2d561b490af7d558c/assets/images/help/actions/oidc-architecture.png"&gt;GitHub Docs의 OIDC 원본 도식&lt;/a&gt; · &lt;a href="https://creativecommons.org/licenses/by/4.0/"&gt;CC BY 4.0&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;GitHub Actions는 OIDC(OpenID Connect, 토큰으로 신원을 증명하는 표준)로 받은 토큰을 AWS의 임시 자격 증명과 바꿔 배포 역할을 맡습니다. 토큰 교환은 AWS STS(임시 자격 증명을 발급하는 서비스)가 처리합니다. 이때 역할에 붙은 두 정책이 서로 다른 것을 정합니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;신뢰 정책&lt;/strong&gt;은 누가 이 역할을 맡을 수 있는지 정합니다. 어느 발급자가 만든 어떤 토큰을 받아들일지 적습니다. 예를 들어 토큰의 대상 서비스(&lt;code&gt;aud&lt;/code&gt;)와, 허용할 저장소·브랜치 또는 배포 환경(&lt;code&gt;sub&lt;/code&gt;)을 제한합니다. &lt;strong&gt;권한 정책&lt;/strong&gt;은 역할을 맡은 뒤 무엇을 할 수 있는지 정합니다. 호출할 동작과 대상을 적습니다. 워크플로에 적는 &lt;code&gt;id-token: write&lt;/code&gt;는 토큰을 요청할 수 있게 할 뿐이고, 실제 배포 범위는 AWS 쪽 역할이 정합니다. &lt;a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"&gt;GitHub Actions와 AWS의 OIDC 연동&lt;/a&gt;&lt;/p&gt;
+&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/github-actions-role-exchange.png" aria-label="GitHub Actions의 OIDC 교환도. 워크플로가 발급받은 JWT와 맡을 역할을 클라우드에 제시하고 해당 역할의 임시 자격 증명을 받는다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/github-actions-role-exchange.png" alt="GitHub Actions의 OIDC 교환도. 워크플로가 발급받은 JWT와 맡을 역할을 클라우드에 제시하고 해당 역할의 임시 자격 증명을 받는다." width="1405" height="477" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;3번 화살표는 GitHub에서 클라우드로 향합니다. AWS에서는 STS가 토큰과 역할의 신뢰 조건을 확인합니다. 4번은 그 결과로 워크플로가 받는 임시 자격 증명입니다. 이 교환까지 성공했는데 ECR 업로드에서 거부됐다면, 신뢰 정책이 아니라 배포 역할의 권한과 대상 저장소를 확인할 차례입니다. &lt;a href="https://github.com/github/docs/blob/65078419f0c9041fbb2540a2d561b490af7d558c/assets/images/help/actions/oidc-architecture.png"&gt;GitHub Docs의 OIDC 원본 도식&lt;/a&gt; · &lt;a href="https://creativecommons.org/licenses/by/4.0/"&gt;CC BY 4.0&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;h2 id="설정값의-수명도-확인하기"&gt;설정값의 수명도 확인하기&lt;/h2&gt;
-&lt;p&gt;Secrets Manager의 값을 ECS가 컨테이너 환경변수에 넣으면 그 값은 시작할 때 정해집니다. 저장된 비밀을 교체했다면 실행 중인 프로세스가 언제 새 값으로 바뀌는지도 확인합니다. 이 방식에서는 새 태스크를 시작해야 새 값이 들어갑니다. 설정을 검증하는 로그는 필요한 항목의 이름과 누락 여부만 기록하면 됩니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html"&gt;ECS 환경변수에 Secrets Manager 값 주입하기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;비밀값을 환경변수로 넣었다면 그 값이 언제 정해지는지도 확인합니다. ECS가 Secrets Manager의 값을 컨테이너 환경변수로 넣으면, 값은 컨테이너가 시작할 때 정해집니다. 따라서 저장된 비밀을 교체해도 실행 중인 프로세스는 이전 값을 그대로 씁니다. 이 방식에서는 새 태스크를 시작해야 새 값이 들어갑니다. 시작할 때 설정을 검증하는 로그에는 비밀값을 남기지 말고, 필요한 항목의 이름과 누락 여부만 기록하면 됩니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html"&gt;ECS 환경변수에 Secrets Manager 값 주입하기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;접근 거부든 설정값 문제든, 어느 시점에 어떤 주체가 관여하는지 먼저 구분하면 고칠 곳이 보입니다.&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -113,15 +115,17 @@
         <link>https://expiator8.github.io/p/s3-media-events/</link>
         <pubDate>Wed, 30 Sep 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/p/s3-media-events/</guid>
-        <description>&lt;p&gt;강의 영상을 올린 직후에는 원본이 저장돼 있어도 저해상도 재생 파일은 아직 없을 수 있습니다. 업로드 요청 하나로 시작하지만, 화면에 ‘재생 가능’이라고 표시할 근거는 그보다 뒤에 생깁니다.&lt;/p&gt;
+        <description>&lt;p&gt;강의 영상을 올린 직후에는 원본이 저장돼 있어도 저해상도 재생 파일은 아직 없을 수 있습니다. 업로드 요청 하나로 시작하지만, 화면에 ‘재생 가능’이라고 표시할 근거는 그보다 뒤에 생깁니다. 그래서 업로드, 변환 작업 접수, 재생 파일 생성을 각각 다른 신호로 확인합니다.&lt;/p&gt;
 &lt;h2 id="브라우저가-올릴-수-있는-조건"&gt;브라우저가 올릴 수 있는 조건&lt;/h2&gt;
-&lt;p&gt;서버가 특정 객체에 대해 유효 시간이 짧은 서명된 PUT URL을 발급하면 브라우저는 그 URL로 원본을 보낼 수 있습니다. 이때 서명한 역할에는 해당 객체에 대한 쓰기 권한이 필요합니다. 버킷에는 브라우저가 보내는 출처, 메서드, 요청 헤더에 맞는 CORS 규칙도 필요합니다. 서명과 CORS는 각각 확인합니다. 버킷을 공개로 바꿔도 허용되지 않은 출처의 사전 요청은 해결되지 않습니다. &lt;a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html"&gt;S3 CORS 구성 요소&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;브라우저가 S3에 원본을 직접 올리려면 서명된 URL과 CORS 규칙이 모두 맞아야 합니다. 서버가 특정 객체에 대해 유효 시간이 짧은 서명된 PUT URL(presigned URL)을 발급하면 브라우저는 그 URL로 원본을 보낼 수 있습니다. 이때 URL에 서명한 역할에는 해당 객체에 대한 쓰기 권한이 있어야 합니다. 버킷에는 다른 출처(origin)의 요청을 허용할지 정하는 CORS 규칙도 필요하고, 이 규칙이 브라우저가 보내는 출처, 메서드, 요청 헤더와 맞아야 합니다. 서명과 CORS는 서로를 대신하지 못하므로 각각 확인합니다. 예를 들어 버킷을 공개로 바꿔도, 허용되지 않은 출처에서 보낸 사전 요청(preflight)은 해결되지 않습니다. &lt;a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html"&gt;S3 CORS 구성 요소&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="같은-업로드를-두-번-통보받아도-한-번-처리하기"&gt;같은 업로드를 두 번 통보받아도 한 번 처리하기&lt;/h2&gt;
-&lt;p&gt;S3의 객체 생성 이벤트는 한 번 이상 전달될 수 있고 도착 순서도 보장되지 않습니다. 입력과 출력에 서로 다른 접두사를 쓰고, 입력 쪽에만 알림을 설정하면 변환 결과가 다시 변환을 일으키는 순환을 끊을 수 있습니다. S3 버전 관리를 쓴다면 객체 키와 버전 ID를 함께 기록해 같은 이름으로 다시 올린 원본도 구별합니다. &lt;a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html"&gt;S3 이벤트의 대상과 전달 순서&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;SQS의 가시성 제한 시간 동안에는 수신한 메시지가 보통 다른 소비자에게 보이지 않습니다. 표준 큐에서는 이 시간 안에도 드물게 중복 전달될 수 있습니다. 작업을 끝내기 전에 제한 시간이 지나거나 성공을 기록한 직후 프로세스가 종료돼도 같은 입력을 다시 볼 수 있습니다. 입력 버전별 작업을 하나만 등록하고 이미 등록된 요청은 기존 작업에 연결해야 합니다. 메시지를 삭제하는 시점은 적어도 다음 단계에서 작업을 이어 갈 수 있도록 접수 결과를 저장한 뒤입니다. &lt;a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"&gt;SQS 메시지 가시성 제한 시간&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;S3 이벤트와 SQS 메시지는 모두 중복으로 올 수 있으므로, 같은 원본에는 변환 작업이 하나만 등록되게 만듭니다. S3의 객체 생성 이벤트는 한 번 이상 전달될 수 있고, 도착 순서도 보장되지 않습니다. 입력과 출력에 서로 다른 접두사(prefix)를 쓰고 입력 쪽에만 알림을 설정하면, 변환 결과가 다시 변환을 일으키는 순환을 끊을 수 있습니다. S3 버전 관리를 쓴다면 객체 키와 버전 ID를 함께 기록해, 같은 이름으로 다시 올린 원본도 구별합니다. &lt;a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html"&gt;S3 이벤트의 대상과 전달 순서&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;SQS의 가시성 제한 시간(visibility timeout) 동안에는 수신한 메시지가 보통 다른 소비자에게 보이지 않습니다. 하지만 표준 큐에서는 이 시간 안에도 드물게 중복 전달될 수 있습니다. 작업을 끝내기 전에 제한 시간이 지나거나, 성공을 기록한 직후 프로세스가 종료돼도 같은 메시지를 다시 받을 수 있습니다. 그래서 원본 버전마다 작업을 하나만 등록하고, 같은 버전의 요청이 다시 오면 기존 작업에 연결합니다. 메시지는 접수 결과를 저장한 뒤에 삭제합니다. 그래야 다음 단계에서 작업을 이어 갈 수 있습니다. &lt;a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"&gt;SQS 메시지 가시성 제한 시간&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="재생-버튼을-켜는-기준"&gt;재생 버튼을 켜는 기준&lt;/h2&gt;
-&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/aws-vod-foundation-events.png" aria-label="AWS의 주문형 영상 변환 구성도. 입력 S3에서 변환 작업을 접수하고, MediaConvert가 결과를 대상 S3에 기록한다. 작업 상태 이벤트는 EventBridge를 거쳐 완료 처리 함수로 간다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/aws-vod-foundation-events.png" alt="AWS의 주문형 영상 변환 구성도. 입력 S3에서 변환 작업을 접수하고, MediaConvert가 결과를 대상 S3에 기록한다. 작업 상태 이벤트는 EventBridge를 거쳐 완료 처리 함수로 간다." width="1886" height="810" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;위쪽의 1→3→8은 원본을 읽어 결과 파일을 만드는 경로입니다. 아래쪽의 5→6은 작업 상태를 받아 후속 처리를 시작하는 경로입니다. 변환을 접수한 함수(2)가 성공했을 때는 출력 버킷(8)에 무엇이 생겼는지 아직 알 수 없습니다. &lt;a href="https://github.com/aws-solutions-library-samples/video-on-demand-on-aws-foundation/blob/8c3b59bb0a13310590c3e01a92307eb8af7ab94f/architecture.png"&gt;AWS의 원본 구성도&lt;/a&gt; · &lt;a href="https://expiator8.github.io/img/development-notes/aws-reference-architectures-Apache-2.0.txt"&gt;Apache 2.0과 저작권 고지&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;변환 요청을 MediaConvert에 보내며 받은 작업 ID를 저장합니다. 접수 직후에는 화면에 ‘처리 중’을 표시합니다. EventBridge로 받은 &lt;code&gt;COMPLETE&lt;/code&gt;가 현재 입력 버전의 작업과 일치하면 결과 경로를 저장하고 재생 버튼을 엽니다. &lt;code&gt;ERROR&lt;/code&gt;일 때는 실패한 작업 ID와 오류 코드를 남깁니다. 사용자가 영상을 교체한 뒤 예전 작업의 완료 알림이 늦게 도착하더라도 현재 버전의 결과를 덮어쓰지 않게 됩니다. &lt;a href="https://docs.aws.amazon.com/mediaconvert/latest/ug/mediaconvert_event_list.html"&gt;MediaConvert 작업 상태 이벤트&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;재생 버튼은 변환 접수가 아니라 현재 원본 버전의 변환 완료 이벤트를 받았을 때 엽니다.&lt;/p&gt;
+&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/aws-vod-foundation-events.png" aria-label="AWS의 주문형 영상 변환 구성도. 입력 S3에서 변환 작업을 접수하고, MediaConvert가 결과를 대상 S3에 기록한다. 작업 상태 이벤트는 EventBridge를 거쳐 완료 처리 함수로 간다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/aws-vod-foundation-events.png" alt="AWS의 주문형 영상 변환 구성도. 입력 S3에서 변환 작업을 접수하고, MediaConvert가 결과를 대상 S3에 기록한다. 작업 상태 이벤트는 EventBridge를 거쳐 완료 처리 함수로 간다." width="1886" height="810" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;위쪽의 1→3→8은 원본을 읽어 결과 파일을 만드는 경로입니다. 아래쪽의 5→6은 작업 상태를 받아 후속 처리를 시작하는 경로입니다. 변환을 접수한 함수(2)가 성공한 시점에는 출력 버킷(8)에 무엇이 생겼는지 아직 알 수 없습니다. &lt;a href="https://github.com/aws-solutions-library-samples/video-on-demand-on-aws-foundation/blob/8c3b59bb0a13310590c3e01a92307eb8af7ab94f/architecture.png"&gt;AWS의 원본 구성도&lt;/a&gt; · &lt;a href="https://expiator8.github.io/img/development-notes/aws-reference-architectures-Apache-2.0.txt"&gt;Apache 2.0과 저작권 고지&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;MediaConvert(AWS의 영상 변환 서비스)에 변환 요청을 보내면 작업 ID를 받습니다. 이 ID를 저장하고, 접수 직후에는 화면에 ‘처리 중’을 표시합니다. EventBridge로 &lt;code&gt;COMPLETE&lt;/code&gt; 이벤트를 받으면 그 작업이 현재 입력 버전의 작업인지 대조합니다. 일치하면 결과 경로를 저장하고 재생 버튼을 엽니다. &lt;code&gt;ERROR&lt;/code&gt;를 받으면 실패한 작업 ID와 오류 코드를 남깁니다. 그러면 사용자가 영상을 교체한 뒤 예전 작업의 완료 알림이 늦게 도착해도 현재 버전의 결과를 덮어쓰지 않습니다. &lt;a href="https://docs.aws.amazon.com/mediaconvert/latest/ug/mediaconvert_event_list.html"&gt;MediaConvert 작업 상태 이벤트&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;정리하면, 업로드 성공은 원본이 저장됐다는 뜻일 뿐입니다. 재생할 수 있는지는 현재 원본 버전의 변환 완료 이벤트로 판단합니다.&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -129,8 +133,9 @@
         <link>https://expiator8.github.io/p/scheduled-task-results/</link>
         <pubDate>Mon, 22 Jun 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/p/scheduled-task-results/</guid>
-        <description>&lt;p&gt;매일 아침 전날의 관측값을 모아 일별 통계 파일을 만든다고 합시다. 스케줄러는 시간에 맞춰 실행 요청을 보냈고 오류 수도 0입니다. 그런데 파일은 아직 없습니다. 예약 작업에는 시계가 울리는 시점, 프로그램이 끝나는 시점, 결과를 사용하는 시점이 있습니다.&lt;/p&gt;
+        <description>&lt;p&gt;매일 아침 전날의 관측값을 모아 일별 통계 파일을 만든다고 합시다. 스케줄러는 시간에 맞춰 실행 요청을 보냈고 오류 수도 0입니다. 그런데 파일은 아직 없습니다. 예약 작업에는 세 시점이 있습니다. 스케줄러가 실행을 요청하는 시점, 프로그램이 끝나는 시점, 결과를 쓸 수 있게 되는 시점입니다. 스케줄러의 오류 0건은 이 가운데 첫 번째 시점만 알려 줍니다.&lt;/p&gt;
 &lt;h2 id="어디까지-성공했는지-읽기"&gt;어디까지 성공했는지 읽기&lt;/h2&gt;
+&lt;p&gt;어느 기록까지 남았는지 보면 작업이 어디까지 진행됐는지 알 수 있습니다.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -141,7 +146,7 @@
 &lt;tbody&gt;
 &lt;tr&gt;
 &lt;td&gt;EventBridge Scheduler가 대상 호출에 성공&lt;/td&gt;
-&lt;td&gt;호출 요청을 전달함&lt;/td&gt;
+&lt;td&gt;실행 요청을 ECS에 전달함&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;ECS 태스크 상태 변경 이벤트에 &lt;code&gt;STOPPED&lt;/code&gt; 기록&lt;/td&gt;
@@ -153,10 +158,11 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;스케줄러의 재시도 정책과 실패 메시지 큐(DLQ)는 대상 호출 실패를 다룹니다. ECS가 요청을 받아들인 뒤 컨테이너에서 파일 쓰기가 실패하면 태스크 종료 이벤트와 앱 로그에서 원인을 찾아야 합니다. 시작 전에 태스크가 멈췄다면 컨테이너 종료 코드가 없을 수도 있으므로 중지 사유도 같이 봅니다. &lt;a href="https://docs.aws.amazon.com/scheduler/latest/UserGuide/configuring-schedule-dlq.html"&gt;Scheduler의 실패 메시지 큐&lt;/a&gt; · &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_task_events.html"&gt;ECS 태스크 상태 변경 이벤트&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;스케줄러의 재시도 정책과 실패 메시지 큐(dead-letter queue, DLQ)는 대상 호출이 실패한 경우를 다룹니다. ECS가 요청을 받아들인 다음 컨테이너가 파일을 쓰다 실패했다면 태스크 종료 이벤트와 앱 로그에서 원인을 찾아야 합니다. 시작 전에 태스크가 멈췄다면 컨테이너 종료 코드가 없을 수도 있으므로 중지 사유도 함께 봅니다. &lt;a href="https://docs.aws.amazon.com/scheduler/latest/UserGuide/configuring-schedule-dlq.html"&gt;Scheduler의 실패 메시지 큐&lt;/a&gt; · &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_task_events.html"&gt;ECS 태스크 상태 변경 이벤트&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="같은-날짜가-두-번-실행되면"&gt;같은 날짜가 두 번 실행되면&lt;/h2&gt;
-&lt;p&gt;예약 시간이 지나도 앞선 실행은 여전히 작업 중일 수 있습니다. 통계 파일의 기준 날짜를 예약 시간과 명시적인 업무 시간대로 정해 두면, 자정 뒤에 재시도하더라도 같은 날을 다시 처리할 수 있습니다. 일광 절약 시간을 쓰는 지역이라면 현지 시각에 맞춰 매일 실행하는 것과 고정 간격으로 실행하는 것의 차이도 고려합니다.&lt;/p&gt;
-&lt;p&gt;동일 날짜를 처리하는 실행 둘이 결과 행을 각각 추가하면 통계가 두 배가 됩니다. 날짜별로 결과 한 건만 허용하고 같은 입력을 다시 집계했을 때 그 결과를 교체하게 만들 수 있습니다. 알림 발송처럼 되돌리기 어려운 후속 작업은 완료 기록과 발송 여부를 함께 추적합니다. 마지막 성공 날짜가 늦어졌을 때 알림을 걸어 두면 실행 자체가 빠진 날도 발견할 수 있습니다.&lt;/p&gt;
+&lt;p&gt;예약 작업은 같은 날짜가 두 번 처리될 수 있다고 보고 만듭니다. 예약 시간이 지나도 앞선 실행이 아직 작업 중일 수 있기 때문입니다. 통계의 기준 날짜는 실행 시각이 아니라 예약 시간과 명시한 업무 시간대로 정합니다. 그러면 자정 뒤에 재시도해도 같은 날을 다시 처리합니다. 일광 절약 시간을 쓰는 지역이라면, 현지 시각에 맞춰 매일 실행하는 방식과 고정 간격으로 실행하는 방식의 차이도 고려합니다.&lt;/p&gt;
+&lt;p&gt;같은 날짜를 처리하는 실행 두 개가 각자 결과 행을 추가하면 통계가 두 배가 됩니다. 이를 막으려면 날짜마다 결과를 한 건만 허용하고, 같은 입력을 다시 집계하면 기존 결과를 교체하게 만듭니다. 이렇게 하면 여러 번 실행해도 결과가 같습니다(멱등성, idempotency). 알림 발송처럼 되돌리기 어려운 후속 작업은 완료 기록과 함께 발송 여부도 추적합니다. 마지막 성공 날짜가 늦어질 때 알림을 걸어 두면, 실행 자체가 빠진 날도 발견할 수 있습니다.&lt;/p&gt;
+&lt;p&gt;결국 예약 작업이 끝났는지는 스케줄러 기록이 아니라 그 날짜의 결과가 저장됐는지로 판단합니다.&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -164,12 +170,57 @@
         <link>https://expiator8.github.io/p/ecs-deployment-health/</link>
         <pubDate>Fri, 29 May 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/p/ecs-deployment-health/</guid>
-        <description>&lt;p&gt;컨테이너 이미지를 ECR에 올리는 데 성공했는데 웹 요청에는 이전 버전이 응답합니다. 어디까지 배포된 걸까요? 이미지 저장, 태스크 실행, 요청 전달은 각각 다른 기록을 남깁니다.&lt;/p&gt;
+        <description>&lt;p&gt;전시 일정 API를 ECS로 운영한다고 합시다. 운영 서버의 &lt;code&gt;GET /version&lt;/code&gt;이 &lt;code&gt;r18&lt;/code&gt;을 돌려줘야 하는데 계속 &lt;code&gt;r17&lt;/code&gt;이 나옵니다. 컨테이너 이미지는 ECR(AWS의 이미지 저장소)에 올라가 있고 CI 작업도 성공했습니다. 배포는 어디까지 진행된 걸까요? 이미지 저장, 태스크 실행, 요청 전달은 각각 다른 곳에 기록을 남깁니다. 그래서 이미지를 다시 푸시하기 전에 그 기록을 이미지에서 요청 쪽으로 차례로 이어 봅니다. 이미지 다이제스트, 태스크 정의 리비전, 서비스 배포, 실행 중인 태스크, 대상 그룹, 실제 요청 순서입니다.&lt;/p&gt;
 &lt;h2 id="실행할-버전-특정하기"&gt;실행할 버전 특정하기&lt;/h2&gt;
-&lt;p&gt;ECR은 이미지를 보관합니다. ECS의 태스크 정의에는 이미지, 실행 명령, CPU와 메모리, 역할, 로그 설정이 들어갑니다. 같은 패밀리에 정의를 다시 등록하면 새 리비전이 생깁니다. 이미지의 다이제스트를 기록하면 태그가 나중에 옮겨져도 어느 이미지를 배포했는지 대조할 수 있습니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"&gt;ECS 태스크 정의의 항목&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;상시 웹 서버는 ECS 서비스가 지정한 수의 태스크를 유지합니다. 새 정의를 등록했다면 서비스의 배포가 그 리비전을 실제로 참조하는지 봅니다. 일회성 변환 작업에는 별도의 서비스 없이 태스크를 한 번 실행하고 종료 결과를 받을 수도 있습니다. 종료가 정상인 프로그램을 상시 서비스에 넣으면 ECS가 종료된 자리를 계속 채웁니다.&lt;/p&gt;
+&lt;p&gt;먼저 ECS가 실행하려는 것이 정확히 어느 이미지인지 특정합니다. ECR은 이미지를 보관할 뿐입니다. 실행 방법은 ECS의 태스크 정의(task definition)에 적습니다. 여기에는 이미지, 실행 명령, CPU와 메모리, 역할, 로그 설정이 들어갑니다. 같은 이름(패밀리)으로 다시 등록할 때마다 번호가 하나 올라간 새 리비전이 생깁니다.&lt;/p&gt;
+&lt;p&gt;이미지는 다이제스트(digest)로 기록해 둡니다. 다이제스트는 이미지 내용으로 계산한 고유 식별자라서, 나중에 태그가 다른 이미지로 옮겨져도 어느 이미지를 배포했는지 대조할 수 있습니다. 같은 태그를 계속 덮어쓰는 팀이라면 태그만 비교해서는 두 빌드를 구분할 수 없으므로 다이제스트로 비교합니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html"&gt;ECS 태스크 정의의 항목&lt;/a&gt;&lt;/p&gt;
+&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/docker-build-outputs.png" aria-label="Docker 빌드 액션의 출력 표. imageid는 이미지 ID, digest는 이미지 다이제스트, metadata는 빌드 결과 메타데이터다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/docker-build-outputs.png" alt="Docker 빌드 액션의 출력 표. imageid는 이미지 ID, digest는 이미지 다이제스트, metadata는 빌드 결과 메타데이터다." width="712" height="300" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;Docker의 build-push-action 설명서에서 출력 표를 직접 캡처했습니다. 레지스트리에 푸시한 배포 후보는 두 번째 행의 digest로 기록합니다. 그다음 서비스가 같은 레지스트리 참조를 골랐는지 대조합니다. 멀티플랫폼 이미지라면 여러 플랫폼을 묶은 목록의 다이제스트와 각 플랫폼 이미지의 다이제스트도 구분합니다. &lt;a href="https://github.com/docker/build-push-action/blob/10e90e3645eae34f1e60eeb005ba3a3d33f178e8/README.md#outputs"&gt;Docker의 원본 표&lt;/a&gt; · &lt;a href="https://expiator8.github.io/img/development-notes/docker-build-outputs-Apache-2.0.txt"&gt;Apache 2.0과 저작권 고지&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;상시 웹 서버는 ECS 서비스가 맡습니다. 서비스는 지정한 수만큼 태스크가 실행되도록 유지합니다. 새 정의를 등록했다면 서비스의 배포가 그 리비전을 실제로 가리키는지 봅니다. 반면 한 번 돌고 끝나는 변환 작업이라면 서비스를 만들지 않고 태스크를 한 번만 실행해 종료 결과를 받을 수 있습니다. 이런 프로그램을 상시 서비스에 넣으면 정상 종료해도 ECS가 빈자리를 채우려고 태스크를 계속 다시 띄웁니다.&lt;/p&gt;
+&lt;h2 id="다이제스트에서-요청까지-따라가기"&gt;다이제스트에서 요청까지 따라가기&lt;/h2&gt;
+&lt;p&gt;이 경로 가운데 네 지점의 기대값과 관측값을 표로 놓고, 처음 어긋나는 곳을 찾습니다. 아래 표의 A, B와 리비전 번호는 진단을 설명하기 위한 가상 값입니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;확인 지점&lt;/th&gt;
+&lt;th&gt;이번 배포의 기대값&lt;/th&gt;
+&lt;th&gt;예시 관측값&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CI가 ECR에 올린 이미지&lt;/td&gt;
+&lt;td&gt;다이제스트 B&lt;/td&gt;
+&lt;td&gt;B&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;서비스 배포가 선택한 태스크 정의&lt;/td&gt;
+&lt;td&gt;리비전 42, 이미지 B&lt;/td&gt;
+&lt;td&gt;리비전 41, 이미지 A&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;정상 상태인 태스크의 이미지&lt;/td&gt;
+&lt;td&gt;B&lt;/td&gt;
+&lt;td&gt;A&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;사용자 요청의 응답&lt;/td&gt;
+&lt;td&gt;r18&lt;/td&gt;
+&lt;td&gt;r17&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;이 예에서 처음 어긋나는 지점은 두 번째 행입니다. 이미지 업로드는 이미 성공했으므로, 같은 이미지를 다시 만들어 올려도 서비스가 가리키는 리비전은 바뀌지 않습니다. 대신 ECS 서비스 이벤트와 CI의 배포 로그에서 세 가지를 확인합니다. 배포 작업이 실제로 서비스를 갱신했는지, 올바른 서비스와 리비전을 골랐는지, 시작된 배포가 실패해 이전 상태로 돌아갔는지입니다.&lt;/p&gt;
+&lt;p&gt;마지막 경우는 롤링 배포의 배포 회로 차단기(deployment circuit breaker)가 동작한 결과일 수 있습니다. 회로 차단기와 자동 롤백을 켜 두면, 새 배포가 안정 상태에 이르지 못할 때 직전에 완료된 배포로 돌아갈 수 있습니다. 다만 첫 배포처럼 돌아갈 완료 이력이 없으면, 실패 원인을 해결한 리비전을 새로 배포해야 합니다. 어느 쪽이든 새 태스크가 안정 상태에 이르지 못한 이유는 아래 ‘실행 중인 태스크와 요청을 받을 준비가 된 태스크’에서 다루는 중지 사유와 대상 그룹 상태로 찾습니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"&gt;ECS 배포 회로 차단기&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="컨테이너-안에서-확인할-것"&gt;컨테이너 안에서 확인할 것&lt;/h2&gt;
+&lt;p&gt;표의 예와 달리 서비스가 리비전 42와 이미지 B를 가리키는데도 &lt;code&gt;r17&lt;/code&gt;이 나온다면, 이미지 B를 직접 띄워 원인이 이미지 안에 있는지 배포 단계에 있는지 가립니다. 예시 API는 빌드할 때 받은 릴리스 번호를 번들에 넣고 &lt;code&gt;/version&lt;/code&gt;에서 그 값을 반환합니다. 레지스트리의 B 이미지를 운영과 같은 실행 명령으로 띄우고 그 경로를 호출합니다. 여기서 이미 &lt;code&gt;r17&lt;/code&gt;이 나온다면 원인은 파이프라인 앞쪽, 즉 이미지를 만드는 과정에 있습니다. 빌드 단계에 넘긴 값, 최종 단계로 복사한 산출물, 컨테이너의 시작 명령을 확인합니다. 어떤 프레임워크든 개발 모드로 띄워서는 이 차이가 보이지 않습니다. 배포할 이미지 그 자체로 확인해야 합니다.&lt;/p&gt;
 &lt;h2 id="실행-중인-태스크와-요청을-받을-준비가-된-태스크"&gt;실행 중인 태스크와 요청을 받을 준비가 된 태스크&lt;/h2&gt;
-&lt;p&gt;예를 들어 전시 일정 API가 시작하면서 검색 색인을 읽는다고 합시다. 프로세스가 떴어도 색인을 열기 전에는 조회를 처리할 수 없습니다. 준비 상태를 나타내는 HTTP 경로를 정하고, 로드 밸런서 대상 그룹이 그 경로와 실제 리스닝 포트로 요청하도록 합니다. 대상이 비정상이면 상태 사유에서 응답 코드 불일치와 응답 시간 초과를 구별할 수 있습니다. &lt;a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"&gt;Application Load Balancer 상태 확인&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;B 이미지를 로컬에서 띄우면 &lt;code&gt;r18&lt;/code&gt;이 나오고 서비스도 리비전 42를 골랐다면, 실행 중인 태스크를 봅니다. 새 태스크가 앱 로그를 남기기도 전에 멈췄다면 태스크의 중지 사유를 보고 이미지 가져오기, 비밀값 주입, 실행 권한을 먼저 확인합니다. 권한 문제도 단계마다 다릅니다. 이미지를 올리는 CI 역할과 컨테이너를 시작하는 태스크 실행 역할은 서로 다른 지점에서 실패합니다.&lt;/p&gt;
+&lt;p&gt;태스크가 실행 중이라고 해서 요청을 받을 준비가 된 것은 아닙니다. 예시 API가 시작하면서 검색 색인을 읽는다고 합시다. 프로세스가 떴어도 색인을 열기 전에는 조회를 처리할 수 없습니다. 그래서 준비 상태를 알려 주는 HTTP 경로를 정하고, 로드 밸런서의 대상 그룹(target group)이 그 경로와 실제 리스닝 포트로 상태 확인 요청을 보내게 합니다. 대상 그룹이 태스크를 비정상으로 판정했다면 먼저 상태 사유를 보고 응답 코드 불일치인지 응답 시간 초과인지 구별합니다. 그다음 앱이 요청을 받는 포트와 준비 상태 경로에 직접 요청해 기대한 응답 코드가 나오는지 봅니다. &lt;a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"&gt;Application Load Balancer 상태 확인&lt;/a&gt;&lt;/p&gt;
+&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/aws-alb-health-reasons.png" aria-label="AWS 대상 상태 사유 원표에서 발췌한 두 행. Target.ResponseCodeMismatch는 응답 코드 불일치, Target.Timeout은 요청 시간 초과다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/aws-alb-health-reasons.png" alt="AWS 대상 상태 사유 원표에서 발췌한 두 행. Target.ResponseCodeMismatch는 응답 코드 불일치, Target.Timeout은 요청 시간 초과다." width="1660" height="148" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;AWS 문서 표에서 두 행을 발췌했습니다. 응답 코드 불일치라면 어떤 HTTP 코드가 돌아왔는지부터 봅니다. 준비 경로가 로그인 화면으로 넘기며 302를 보냈을 수도 있습니다. 시간 초과라면 제한 시간 안에 응답을 끝냈는지, 대상 포트까지 연결되는지를 봅니다. &lt;a href="https://github.com/awsdocs/elb-application-load-balancers-user-guide/blob/01a945e0dc61cc3ae8b50f9dc764c95502baf9f5/doc_source/target-group-health-checks.md#health-check-reason-codes"&gt;AWS의 상태 사유 원표&lt;/a&gt; · &lt;a href="https://creativecommons.org/licenses/by-sa/4.0/"&gt;CC BY-SA 4.0&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2 id="어느-시점의-응답인가"&gt;어느 시점의 응답인가&lt;/h2&gt;
+&lt;p&gt;롤링 교체 중에는 정상 상태인 태스크 중에도 구버전과 신버전이 섞여 있을 수 있습니다. 그래서 새 태스크 하나에서 &lt;code&gt;r18&lt;/code&gt;을 확인한 시각과 서비스가 교체를 마친 시각을 구분합니다. 교체가 끝났는데도 외부에서만 &lt;code&gt;r17&lt;/code&gt;이 보인다면, 요청한 호스트에 적용되는 리스너 규칙, 캐시, 요청이 실제로 도착한 목적지를 따라갑니다. &lt;strong&gt;릴리스 번호를 응답에서 읽은 위치와 시각&lt;/strong&gt;까지 기록해 두어야 다음 배포에서도 같은 기준으로 판정할 수 있습니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html"&gt;ECS 롤링 배포&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="현상별로-다음에-볼-기록"&gt;현상별로 다음에 볼 기록&lt;/h2&gt;
+&lt;p&gt;지금까지 본 현상별로 다음에 확인할 기록을 모으면 아래와 같습니다.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -196,8 +247,13 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/aws-alb-health-reasons.png" aria-label="AWS 대상 상태 사유 원표에서 발췌한 두 행. Target.ResponseCodeMismatch는 응답 코드 불일치, Target.Timeout은 요청 시간 초과다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/aws-alb-health-reasons.png" alt="AWS 대상 상태 사유 원표에서 발췌한 두 행. Target.ResponseCodeMismatch는 응답 코드 불일치, Target.Timeout은 요청 시간 초과다." width="1660" height="148" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;AWS 문서 표에서 두 행을 발췌했습니다. 위 사유에서는 어떤 HTTP 코드가 돌아왔는지부터 봅니다. 준비 경로가 로그인 화면으로 넘겨 302를 보냈을 수도 있습니다. 아래 사유에서는 제한 시간 안에 응답을 끝냈는지, 대상 포트까지 연결되는지를 봅니다. &lt;a href="https://github.com/awsdocs/elb-application-load-balancers-user-guide/blob/01a945e0dc61cc3ae8b50f9dc764c95502baf9f5/doc_source/target-group-health-checks.md#health-check-reason-codes"&gt;AWS의 상태 사유 원표&lt;/a&gt; · &lt;a href="https://creativecommons.org/licenses/by-sa/4.0/"&gt;CC BY-SA 4.0&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;롤링 배포에서 회로 차단기와 자동 롤백을 켜면 새 배포가 안정 상태에 이르지 못할 때 직전의 완료된 배포로 돌아갈 수 있습니다. 첫 배포처럼 돌아갈 완료 이력이 없는 경우에는 실패 원인을 해결한 리비전을 배포해야 합니다. &lt;a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"&gt;ECS 배포 회로 차단기&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;정리하면, 이미지가 레지스트리에 올라간 순간에는 아직 배포된 버전이 아닙니다. 새 이미지가 트래픽을 받는다고 말하려면 세 기록이 모두 맞아야 합니다. 서비스가 그 이미지를 담은 새 리비전으로 교체를 마치고, 그 태스크가 대상 그룹에서 정상으로 판정되고, 실제 요청이 그 태스크에서 응답을 받아야 합니다.&lt;/p&gt;
+&lt;h2 id="함께-읽은-글"&gt;함께 읽은 글&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Next.js 이미지와 실행 환경&lt;/strong&gt;  &lt;a href="https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-1-4-6216e58dcb89"&gt;Next.js 1편 · ECR과 이미지&lt;/a&gt; · &lt;a href="https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-3-4-1b200b961502"&gt;Next.js 3편 · Fargate 구성&lt;/a&gt; · &lt;a href="https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-4-4-94713de71df1"&gt;Next.js 4편 · 운영 Dockerfile&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CI 자격 증명&lt;/strong&gt;  &lt;a href="https://levelup.gitconnected.com/fully-automated-nextjs-builds-deployments-github-aws-ecr-fargate-service-ecs-part-2-4-36caa082676a"&gt;Next.js 2편 · 워크플로 인증&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NestJS 이미지와 배포 운영&lt;/strong&gt;  &lt;a href="https://levelup.gitconnected.com/12-docker-best-practices-every-developer-should-follow-in-production-fdadd3976f4a"&gt;운영 컨테이너 체크리스트 · 미리보기&lt;/a&gt; · &lt;a href="https://medium.com/@silverskytechnology/from-local-to-production-dockerizing-a-nestjs-api-e7d35ea2542d"&gt;NestJS의 로컬·운영 실행 환경&lt;/a&gt; · &lt;a href="https://towardsaws.com/deploying-nestjs-app-a-step-by-step-guide-from-dockerization-to-aws-ecs-with-ecr-fargate-07fbe7c3f8c3"&gt;NestJS 1편 · 이미지 업로드 · 미리보기&lt;/a&gt; · &lt;a href="https://towardsaws.com/mastering-nestjs-deployment-on-aws-ecs-docker-ecr-and-ci-cd-explained-part-2-4d40865428ab"&gt;NestJS 2편 · ECS 실행 · 미리보기&lt;/a&gt; · &lt;a href="https://towardsaws.com/mastering-nestjs-deployment-on-aws-ecs-docker-ecr-and-ci-cd-explained-part-3-e82aa5340e62"&gt;NestJS 3편 · 배포 파이프라인 · 미리보기&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
 </description>
         </item>
         <item>
@@ -205,13 +261,13 @@
         <link>https://expiator8.github.io/p/vpc-traffic-paths/</link>
         <pubDate>Mon, 11 May 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/p/vpc-traffic-paths/</guid>
-        <description>&lt;p&gt;사설 서브넷의 컨테이너가 이미지를 받지 못했습니다. 같은 서브넷에 있는 데이터베이스에는 연결됩니다. 두 요청이 첫 번째 네트워크 인터페이스를 공유하더라도 목적지와 경로는 다릅니다. 이럴 때는 실패한 요청 한 건의 출발지, 목적지 이름, 포트를 적어 놓고 따라가면 됩니다.&lt;/p&gt;
+        <description>&lt;p&gt;사설 서브넷의 컨테이너가 이미지를 받지 못했습니다. 그런데 같은 서브넷에 있는 데이터베이스에는 연결됩니다. 두 요청은 같은 네트워크 인터페이스에서 출발하지만 목적지가 다르고, 거쳐 가는 경로도 다릅니다. 이럴 때는 실패한 요청 한 건의 출발지, 목적지 이름, 포트를 적어 두고 따라가면 됩니다.&lt;/p&gt;
 &lt;h2 id="주소와-경로를-따로-계산하기"&gt;주소와 경로를 따로 계산하기&lt;/h2&gt;
-&lt;p&gt;IPv4에서 &lt;code&gt;/27&lt;/code&gt;은 앞의 27비트가 고정된 주소 범위입니다. 남은 5비트로 32개 주소를 표현합니다. 일반적인 AWS IPv4 서브넷은 이 가운데 앞 네 개와 마지막 한 개를 예약하므로 리소스에 할당할 수 있는 주소는 27개입니다. Fargate 태스크가 하나씩 네트워크 인터페이스를 받는다면 새 버전과 구버전이 함께 뜨는 배포 시점의 주소 수도 계산해야 합니다. &lt;a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"&gt;AWS의 서브넷 주소 계산&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;서브넷이 목적지까지 어떻게 나가는지는 연결된 라우팅 테이블에서 확인합니다. 예를 들어 공인 IPv4 주소가 없는 태스크는 퍼블릭 NAT 게이트웨이를 거쳐 인터넷의 서버로 접속할 수 있습니다. 반면 같은 VPC 안의 인터페이스 엔드포인트로 가는 요청은 사설 IP로 도착합니다. 엔드포인트의 보안 그룹이 태스크에서 오는 HTTPS 연결을 허용하는지도 확인해야 합니다.&lt;/p&gt;
-&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/aws-vpc-nat-inbound-routes.png" aria-label="AWS 참조 구성도. 외부 요청은 중앙의 로드 밸런서에서 사설 서브넷의 ECS 호스트로 들어가고, 호스트의 외부 요청은 각 가용 영역의 NAT 게이트웨이로 나간다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/aws-vpc-nat-inbound-routes.png" alt="AWS 참조 구성도. 외부 요청은 중앙의 로드 밸런서에서 사설 서브넷의 ECS 호스트로 들어가고, 호스트의 외부 요청은 각 가용 영역의 NAT 게이트웨이로 나간다." width="860" height="894" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;AWS의 EC2 기반 ECS 예시입니다. 컨테이너가 외부 이미지를 받는 경로는 아래쪽 호스트에서 시작해 같은 가용 영역의 NAT로 올라갑니다. 사용자가 보낸 요청은 가운데 로드 밸런서에서 호스트로 내려옵니다. 웹 요청이 성공해도 이미지 다운로드 경로는 따로 확인해야 합니다. &lt;a href="https://github.com/aws-samples/ecs-refarch-cloudformation/blob/a257e226b33bd9d2a721e5afd9d7e8b66dbacfdc/images/architecture-overview.png"&gt;AWS 원본 도식&lt;/a&gt; · &lt;a href="https://expiator8.github.io/img/development-notes/aws-reference-architectures-Apache-2.0.txt"&gt;Apache 2.0과 저작권 고지&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;서브넷에서는 할당할 주소가 충분한지와 목적지까지 나가는 경로가 있는지를 따로 확인합니다. 먼저 주소입니다. IPv4의 &lt;code&gt;/27&lt;/code&gt; 같은 표기(CIDR)는 앞에서부터 27비트가 고정된 주소 범위라는 뜻이고, 남은 5비트로 주소 32개를 표현합니다. 일반적인 AWS IPv4 서브넷은 이 가운데 앞 네 개와 마지막 한 개를 예약하므로, 리소스에 할당할 수 있는 주소는 27개입니다. Fargate 태스크가 하나씩 네트워크 인터페이스를 받는다면, 새 버전과 구버전이 함께 뜨는 배포 시점의 주소 수도 계산해야 합니다. &lt;a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html"&gt;AWS의 서브넷 주소 계산&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;다음은 경로입니다. 요청이 서브넷 밖의 목적지로 어떻게 나가는지는 그 서브넷에 연결된 라우팅 테이블에서 확인합니다. 예를 들어 공인 IPv4 주소가 없는 태스크는 퍼블릭 NAT 게이트웨이(사설 주소의 요청을 공인 주소로 바꿔 내보내는 장치)를 거쳐 인터넷의 서버에 접속할 수 있습니다. 반면 같은 VPC 안의 인터페이스 엔드포인트(AWS 서비스를 VPC 안의 사설 IP로 부르는 입구)로 가는 요청은 사설 IP로 도착합니다. 이때는 엔드포인트에 붙은 보안 그룹이 태스크에서 오는 HTTPS 연결을 허용하는지도 확인해야 합니다.&lt;/p&gt;
+&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/aws-vpc-nat-inbound-routes.png" aria-label="AWS 참조 구성도. 외부 요청은 중앙의 로드 밸런서에서 사설 서브넷의 ECS 호스트로 들어가고, 호스트의 외부 요청은 각 가용 영역의 NAT 게이트웨이로 나간다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/aws-vpc-nat-inbound-routes.png" alt="AWS 참조 구성도. 외부 요청은 중앙의 로드 밸런서에서 사설 서브넷의 ECS 호스트로 들어가고, 호스트의 외부 요청은 각 가용 영역의 NAT 게이트웨이로 나간다." width="860" height="894" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;AWS의 EC2 기반 ECS 예시입니다. 컨테이너가 외부 이미지를 받는 경로는 아래쪽 호스트에서 시작해 같은 가용 영역의 NAT로 올라갑니다. 사용자가 보낸 요청은 반대로 가운데 로드 밸런서에서 호스트로 내려옵니다. 그래서 웹 요청이 성공해도 이미지 다운로드 경로는 따로 확인해야 합니다. &lt;a href="https://github.com/aws-samples/ecs-refarch-cloudformation/blob/a257e226b33bd9d2a721e5afd9d7e8b66dbacfdc/images/architecture-overview.png"&gt;AWS 원본 도식&lt;/a&gt; · &lt;a href="https://expiator8.github.io/img/development-notes/aws-reference-architectures-Apache-2.0.txt"&gt;Apache 2.0과 저작권 고지&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;h2 id="이미지-한-장에-목적지가-여럿인-이유"&gt;이미지 한 장에 목적지가 여럿인 이유&lt;/h2&gt;
-&lt;p&gt;ECR에 저장한 사설 이미지를 Linux Fargate 1.4.0 이상에서 인터넷 경로 없이 받는 경우를 생각해 봅니다.&lt;/p&gt;
+&lt;p&gt;이미지 하나를 받을 때도 태스크는 여러 목적지에 접속합니다. ECR에 저장한 사설 이미지를, Linux용 Fargate 플랫폼 버전 1.4.0 이상에서 인터넷 경로 없이 받는 경우를 예로 들어 봅니다.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -238,7 +294,8 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;매니페스트를 읽은 뒤 레이어 다운로드에서 멈춘다면 첫 두 경로는 이미 일을 한 셈입니다. 그때는 S3 경로와 엔드포인트 정책부터 봅니다. DNS 응답도 연결도 정상인데 접근 거부 응답을 받았다면 태스크 실행 역할까지 확인합니다. &lt;a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html"&gt;ECR의 VPC 엔드포인트 구성&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;매니페스트(이미지가 어떤 레이어로 이루어졌는지 적은 문서)까지 읽고 레이어 다운로드에서 멈췄다면, 표의 첫 두 경로는 이미 제 할 일을 한 셈입니다. 그때는 S3 게이트웨이 엔드포인트로 가는 경로와 엔드포인트 정책부터 봅니다. DNS 응답도 오고 연결도 되는데 접근 거부 응답을 받았다면 태스크 실행 역할의 권한까지 확인합니다. &lt;a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html"&gt;ECR의 VPC 엔드포인트 구성&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;정리하면, 실패한 요청의 목적지를 먼저 정하고 그 목적지에 맞는 라우팅 테이블, 보안 그룹, 권한을 차례로 확인해야 멈춘 구간을 찾을 수 있습니다.&lt;/p&gt;
 </description>
         </item>
 

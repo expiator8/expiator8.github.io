@@ -251,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 3분</span>
+                <span class="article-time--reading">읽는 시간 4분</span>
             </div>
 
     </footer>
@@ -263,9 +263,9 @@
 </header>
 
     <section class="article-content reading-notes">
-<p>달력 앱의 언어를 영어에서 한국어로 바꿨는데, CI에서 만든 화면에는 여전히 <code>January</code>가 보입니다. 빌드 로그는 성공입니다. 로컬에서 캐시를 비우고 빌드하면 <code>1월</code>이 나옵니다. 이 경우 캐시 적중은 오히려 고장 신호입니다. 결과를 바꿔야 할 입력이 캐시 키에서 빠졌기 때문입니다.</p>
+<p>달력 앱의 표시 언어를 영어에서 한국어로 바꿨는데, CI에서 만든 화면에는 여전히 <code>January</code>가 보입니다. 빌드 로그는 성공입니다. 로컬에서 캐시를 비우고 빌드하면 <code>1월</code>이 나옵니다. 이 경우에는 캐시 적중(cache hit), 즉 빌드 도구가 입력이 같다고 보고 이전 결과를 재사용한 것이 오히려 고장 신호입니다. 결과를 바꿔야 할 입력이 캐시 키에서 빠졌기 때문입니다.</p>
 <h2 id="패키지와-작업을-따로-그려-보기">패키지와 작업을 따로 그려 보기</h2>
-<p>예시 저장소에는 <code>calendar</code>, <code>date-format</code>, <code>docs</code> 세 패키지가 있습니다. 달력은 포맷터 패키지가 빌드한 파일을 읽고, 문서 사이트는 두 패키지를 전혀 사용하지 않는다고 가정합니다.</p>
+<p>무엇을 다시 빌드할지 판단하려면 패키지 사이의 의존 관계와 각 빌드 작업이 실제로 읽는 입력을 따로 봐야 합니다. 예시 저장소에는 달력(<code>calendar</code>), 날짜 포맷터(<code>date-format</code>), 문서 사이트(<code>docs</code>) 세 패키지가 있습니다. 달력은 포맷터 패키지가 빌드한 파일을 읽고, 문서 사이트는 두 패키지를 전혀 사용하지 않는다고 가정합니다.</p>
 <div class="reading-table"><table>
 <thead>
 <tr>
@@ -292,14 +292,15 @@
 </tr>
 </tbody>
 </table></div>
-<p>pnpm workspace는 달력에서 로컬 포맷터를 참조할 수 있게 합니다. 빌드 파일을 읽는다는 사실까지 반영하려면 달력 빌드의 선행 작업으로 포맷터 빌드를 두어야 합니다. 반대로 문서 빌드가 달력의 완료를 기다릴 이유는 없습니다. 패키지 간 의존 관계를 작업 순서로 옮길 때는 이처럼 각 작업이 실제로 읽는 파일부터 확인합니다.</p>
-<figure class="reading-figure"><a href="/img/development-notes/turborepo-task-graph.webp" aria-label="Turborepo 공식 작업 그래프. 위쪽 apps/web의 build가 아래 packages/ui와 packages/utils의 build에 각각 연결돼 있다. · 원본 크기로 보기"><img src="/img/development-notes/turborepo-task-graph.webp" alt="Turborepo 공식 작업 그래프. 위쪽 apps/web의 build가 아래 packages/ui와 packages/utils의 build에 각각 연결돼 있다." width="1896" height="850" loading="lazy" decoding="async"></a><figcaption>Héla Ben Khalfallah의 모노레포 연재가 참고한 Turborepo 공식 문서의 그림입니다. 선의 양 끝은 패키지 안의 <code>build</code> 작업입니다. <code>apps/web</code> 빌드는 두 라이브러리 빌드를 모두 기다리지만, 아래 두 빌드 사이에는 선이 없어 서로 먼저 끝날 필요가 없습니다. <a href="https://turborepo.dev/docs/core-concepts/package-and-task-graph#task-graph">Turborepo 원본 도표</a> · <a href="/img/development-notes/turborepo-MIT.txt">MIT 고지</a></figcaption></figure>
+<p>pnpm workspace는 달력이 저장소 안의 포맷터 패키지를 참조할 수 있게 해 줍니다. 하지만 달력이 포맷터의 빌드된 파일을 읽는다는 사실까지 반영하려면, 포맷터 빌드를 달력 빌드의 선행 작업으로 따로 두어야 합니다. 반대로 문서 빌드는 달력 빌드가 끝나기를 기다릴 이유가 없습니다. 이처럼 패키지 간 의존 관계를 작업 순서로 옮길 때는 각 작업이 실제로 읽는 파일부터 확인합니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/turborepo-task-graph.webp" aria-label="Turborepo 공식 작업 그래프. 위쪽 apps/web의 build가 아래 packages/ui와 packages/utils의 build에 각각 연결돼 있다. · 원본 크기로 보기"><img src="/img/development-notes/turborepo-task-graph.webp" alt="Turborepo 공식 작업 그래프. 위쪽 apps/web의 build가 아래 packages/ui와 packages/utils의 build에 각각 연결돼 있다." width="1896" height="850" loading="lazy" decoding="async"></a><figcaption>Héla Ben Khalfallah가 Nx·pnpm·Turborepo를 비교한 <a href="https://medium.com/ekino-france/monorepo-insights-nx-pnpm-and-turborepo-1-4-cf7e792a87da">모노레포 연재</a>가 참고한 Turborepo 공식 문서의 그림입니다. 선의 양 끝은 각 패키지 안의 <code>build</code> 작업입니다. <code>apps/web</code> 빌드는 두 라이브러리 빌드를 모두 기다립니다. 반면 아래 두 빌드 사이에는 선이 없으므로 어느 쪽도 상대보다 먼저 끝날 필요가 없습니다. <a href="https://turborepo.dev/docs/core-concepts/package-and-task-graph#task-graph">Turborepo 원본 도표</a> · <a href="/img/development-notes/turborepo-MIT.txt">MIT 고지</a></figcaption></figure>
 <h2 id="캐시가-틀린-경우를-재현하기">캐시가 틀린 경우를 재현하기</h2>
-<p>이 예에서 달력은 <code>CALENDAR_LOCALE</code> 값을 읽어 월 이름을 번들에 넣습니다. Turborepo를 쓴다면 달력의 빌드 작업이 이 환경변수를 해시에 포함하도록 <code>env</code>에 선언하고, 생성된 번들 디렉터리를 <code>outputs</code>에 선언합니다. 선행 빌드는 <code>dependsOn</code>으로 지정합니다. 캐시에 기록할 입력, 복원할 파일, 먼저 실행할 작업은 서로 다른 설정입니다. <a href="https://turborepo.dev/docs/crafting-your-repository/configuring-tasks">Turborepo 작업 설정</a> · <a href="https://turborepo.dev/docs/crafting-your-repository/using-environment-variables">환경변수와 작업 해시</a></p>
-<figure class="reading-figure"><a href="/img/development-notes/task-cache-inputs.webp" aria-label="포맷터의 캐시된 산출물과 바뀐 표시 언어가 달력 빌드의 입력이 되는 그림 · 원본 크기로 보기"><img src="/img/development-notes/task-cache-inputs.webp" alt="포맷터의 캐시된 산출물과 바뀐 표시 언어가 달력 빌드의 입력이 되는 그림" width="1240" height="724" loading="lazy" decoding="async"></a><figcaption>언어 변경이 달력의 빌드 입력에 들어 있어야 포맷터를 재사용하면서 달력 산출물만 다시 만들 수 있습니다.</figcaption></figure>
-<p>같은 커밋에서 영어로 한 번 빌드해 화면에 <code>January</code>가 표시되는지 확인합니다. 다음 실행에서는 언어만 한국어로 바꿉니다. 아직 한국어 결과를 만든 적이 없다면 달력 빌드는 다시 실행돼야 합니다. 포맷터가 언어를 입력으로 받지 않는 이 예에서 포맷터 결과는 재사용할 수 있습니다. 마지막으로 한국어 설정을 유지한 채 달력 출력 디렉터리만 비우고 다시 실행합니다. 캐시 적중 뒤에도 번들이 복원되고 같은 ‘1월’이 보이면 입력 판정과 출력 복원을 모두 확인한 셈입니다.</p>
+<p>이 예에서 캐시가 틀린 결과를 낸 것은 달력 빌드가 읽는 언어 설정이 캐시 키에 없었기 때문입니다. 달력은 <code>CALENDAR_LOCALE</code> 환경변수를 읽어 월 이름을 번들에 넣습니다. Turborepo에서는 세 가지를 따로 선언합니다. 이 환경변수를 작업 해시(캐시 키)에 넣으려면 달력 빌드 작업의 <code>env</code>에, 생성된 번들 디렉터리는 <code>outputs</code>에, 먼저 실행할 빌드는 <code>dependsOn</code>에 적습니다. 캐시에 기록할 입력, 복원할 파일, 먼저 실행할 작업은 서로 다른 설정입니다. <a href="https://turborepo.dev/docs/crafting-your-repository/configuring-tasks">Turborepo 작업 설정</a> · <a href="https://turborepo.dev/docs/crafting-your-repository/using-environment-variables">환경변수와 작업 해시</a></p>
+<figure class="reading-figure"><a href="/img/development-notes/task-cache-inputs.webp" aria-label="포맷터의 캐시된 산출물과 바뀐 표시 언어가 달력 빌드의 입력이 되는 그림 · 원본 크기로 보기"><img src="/img/development-notes/task-cache-inputs.webp" alt="포맷터의 캐시된 산출물과 바뀐 표시 언어가 달력 빌드의 입력이 되는 그림" width="1240" height="724" loading="lazy" decoding="async"></a><figcaption>언어 변경이 달력의 빌드 입력에 들어 있어야 포맷터 산출물은 재사용하면서 달력 산출물만 다시 만들 수 있습니다.</figcaption></figure>
+<p>설정이 맞는지는 세 번 빌드해 확인합니다. 먼저 같은 커밋에서 영어로 한 번 빌드해 화면에 <code>January</code>가 표시되는지 확인합니다. 다음 실행에서는 언어만 한국어로 바꿉니다. 아직 한국어 결과를 만든 적이 없다면 달력 빌드는 다시 실행돼야 합니다. 포맷터는 언어를 입력으로 받지 않으므로, 이 예에서 포맷터 결과는 재사용할 수 있습니다. 마지막으로 한국어 설정을 유지한 채 달력 출력 디렉터리만 비우고 다시 실행합니다. 캐시가 적중한 뒤에도 번들이 복원되고 같은 ‘1월’이 보이면, 입력 판정과 출력 복원을 모두 확인한 셈입니다.</p>
 <h2 id="실행-시간을-비교할-때-남길-기록">실행 시간을 비교할 때 남길 기록</h2>
-<p>Nx와 Turborepo를 비교한다면 <strong>처음 빌드</strong>, <strong>입력이 같은 두 번째 빌드</strong>, <strong>공용 패키지 하나를 바꾼 빌드</strong>를 따로 기록합니다. 원격 캐시가 이미 채워진 도구와 비어 있는 도구를 비교하면 도구의 차이와 이전 실행의 효과가 섞입니다. 설정값이 런타임에만 쓰이는 앱이라면 처음의 언어 변경 실험은 배포 설정 검사로 옮겨야 합니다. 캐시 키에는 실제로 빌드 결과를 바꾸는 값이 들어가야 합니다.</p>
+<p>Nx와 Turborepo의 빌드 시간을 비교한다면 세 경우를 따로 기록합니다. <strong>처음 빌드</strong>, <strong>입력이 같은 두 번째 빌드</strong>, <strong>공용 패키지 하나를 바꾼 빌드</strong>입니다. 원격 캐시(여러 컴퓨터가 함께 쓰는 빌드 결과 저장소)가 이미 채워진 도구와 비어 있는 도구를 비교하면, 도구 자체의 차이와 이전 실행의 효과가 섞입니다.</p>
+<p>앱이 설정값을 빌드할 때가 아니라 실행할 때만 읽는다면, 그 값은 빌드 결과를 바꾸지 않습니다. 이런 앱에서는 처음의 언어 변경 실험을 빌드 캐시가 아니라 배포 설정 검사로 옮겨야 합니다. 결국 캐시 키에는 빌드 결과를 실제로 바꾸는 값이 들어가야 합니다. 하나라도 빠지면 이 글의 달력처럼 캐시 적중이 틀린 결과를 돌려줍니다.</p>
 <h2 id="함께-읽은-글">함께 읽은 글</h2>
 <details class="reading-references"><summary>참고 링크 4개 보기</summary>
 

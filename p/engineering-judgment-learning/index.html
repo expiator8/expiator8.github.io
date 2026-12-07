@@ -187,8 +187,8 @@
 
         <div class="widget--toc">
             <nav id="TableOfContents"><ol>
-<li><a href="#%EB%A8%BC%EC%A0%80-%EB%AC%B4%EC%97%87%EC%9D%84-%EA%B3%B5%EC%9C%A0%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94%EC%A7%80-%EC%84%BC%EB%8B%A4">먼저 무엇을 공유할 수 있는지 센다</a></li>
-<li><a href="#3%EC%B4%88%EC%97%90%EB%8A%94-%EC%84%9C%EB%A1%9C-%EB%8B%A4%EB%A5%B8-%EC%8B%9C%EA%B3%84%EA%B0%80-%EC%9E%88%EB%8B%A4">‘3초’에는 서로 다른 시계가 있다</a></li>
+<li><a href="#%EB%A8%BC%EC%A0%80-%EB%AC%B4%EC%97%87%EC%9D%84-%EA%B3%B5%EC%9C%A0%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94%EC%A7%80-%EC%85%89%EB%8B%88%EB%8B%A4">먼저 무엇을 공유할 수 있는지 셉니다</a></li>
+<li><a href="#3%EC%B4%88%EC%97%90%EB%8A%94-%EC%84%9C%EB%A1%9C-%EB%8B%A4%EB%A5%B8-%EC%8B%9C%EA%B3%84%EA%B0%80-%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4">‘3초’에는 서로 다른 시계가 있습니다</a></li>
 <li><a href="#%EA%B0%99%EC%9D%80-%EA%B5%AC%ED%98%84%EC%9D%84-%EB%91%90%EA%B3%A0-%EB%A9%B4%EC%A0%91%EA%B4%80%EC%9D%B4-%EB%8B%A4%EB%A5%B4%EA%B2%8C-%EB%AC%BC%EC%9D%84-%EB%95%8C">같은 구현을 두고 면접관이 다르게 물을 때</a></li>
 <li><a href="#%EB%8D%94-%EC%9D%BD%EA%B8%B0">더 읽기</a></li>
 </ol></nav>
@@ -251,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 5분</span>
+                <span class="article-time--reading">읽는 시간 6분</span>
             </div>
 
     </footer>
@@ -263,12 +263,14 @@
 </header>
 
     <section class="article-content reading-notes">
-<p>“정류장 도착 정보 API를 캐시하면 어떨까요?” 다루는 요청 수를 줄일 수 있다는 말에는 동의하기 쉽다. 그러나 방금 정류장을 지나간 버스가 화면에는 여전히 ‘곧 도착’으로 뜬다면, 응답이 빨라졌다는 수치만 가지고는 변경을 승인하기 어렵다. 면접 답변과 코드 리뷰 양쪽에서 이 제안을 어떻게 설명할까?</p>
-<h2 id="먼저-무엇을-공유할-수-있는지-센다">먼저 무엇을 공유할 수 있는지 센다</h2>
-<p>가상의 정류장 두 곳에 전광판이 각각 30개 있고, 모든 전광판이 3초마다 그 정류장의 같은 데이터를 읽는다고 하자. 원본 API를 바로 부르면 평균 초당 20회다. 정류장별로 3초 동안 응답을 공유하고 같은 시각에 들어온 갱신 요청도 하나로 합치면, 정상적으로 계속 조회되는 조건에서 원본 호출은 두 정류장을 합쳐 3초당 약 두 번이다. 이 계산에는 응답이 빠르게 도착하고 갱신에 실패하지 않는다는 가정이 들어 있다.</p>
-<p>동료가 “갱신을 합친다는 조건은 코드 어디에 있나요?”라고 묻는다면 좋은 리뷰가 시작된다. 만료 순간에 각 전광판이 캐시를 조회한 뒤 모두 같은 원본 API를 부르는 구조라면, 평소의 낮은 평균 뒤에 동시 호출이 숨을 수 있다. 가짜 시계로 캐시를 한 번 만료시킨 뒤 같은 정류장 요청 30개를 동시에 보내고, 원본 호출 횟수를 세 본다. 합치기가 제대로 작동하면 하나가 진행되는 동안 나머지는 그 결과를 기다린다. 정류장이 다르면 한쪽의 지연이 다른 쪽을 막지 않아야 한다.</p>
-<h2 id="3초에는-서로-다른-시계가-있다">‘3초’에는 서로 다른 시계가 있다</h2>
-<p>10시 00분 00초에 원본이 준 응답에 차량 관측 시각은 9시 59분 40초로 들어 있었다고 하자. 10시 00분 02초에 이 값을 꺼내면 캐시에 있던 시간은 2초지만 차량 위치는 이미 22초 전이다. 승객에게 중요한 것은 마지막 관측 이후 흐른 시간이다. ‘자료가 15초 넘게 오래되면 도착 예정 문구 대신 마지막 관측 시각을 보여 준다’는 제품 조건을 합의했다면 이 요청은 두 번째 화면으로 가야 한다.</p>
+<p>“정류장 도착 정보 API를 캐시하면 어떨까요?” 원본 API가 받는 요청 수를 줄일 수 있다는 말에는 쉽게 동의하게 됩니다. 그런데 방금 정류장을 지나간 버스가 화면에는 여전히 ‘곧 도착’으로 뜬다면 어떨까요? 응답이 빨라졌다는 수치만으로는 이 변경을 승인하기 어렵습니다. 이 제안을 면접 답변과 코드 리뷰에서 각각 어떻게 설명하면 좋을까요?</p>
+<h2 id="먼저-무엇을-공유할-수-있는지-셉니다">먼저 무엇을 공유할 수 있는지 셉니다</h2>
+<p>캐시의 효과는 여러 요청이 같은 응답을 나눠 쓸 때 생깁니다. 그래서 어떤 요청이 같은 응답을 받는지부터 셉니다. 가상의 정류장 두 곳에 전광판이 30개씩 있고, 전광판마다 3초에 한 번 자기 정류장의 같은 데이터를 읽는다고 해 봅시다. 전광판이 원본 API를 바로 부르면 평균 초당 20회(전광판 60개 ÷ 3초)입니다.</p>
+<p>이제 정류장마다 받은 응답을 3초 동안 공유합니다. 캐시가 만료된 순간 동시에 들어온 갱신 요청도 하나로 합칩니다(요청 합치기, request coalescing). 그러면 전광판이 계속 조회하는 동안 원본 호출은 두 정류장을 합쳐 3초에 약 두 번으로 줄어듭니다. 단, 이 계산은 원본 응답이 빨리 오고 갱신이 실패하지 않는다고 가정한 값입니다.</p>
+<p>리뷰에서 동료가 “갱신 요청을 합치는 코드는 어디에 있나요?”라고 묻는다면 좋은 리뷰가 시작된 것입니다. 캐시가 만료되는 순간 전광판마다 캐시를 확인하고, 값이 없으니 각자 같은 원본 API를 부르는 구조일 수도 있기 때문입니다. 그러면 낮은 평균 호출 수 뒤에 만료 순간의 동시 호출이 숨습니다. 이를 확인하려면 테스트에서 가짜 시계(fake clock, 코드로 시간을 직접 움직이는 시계)로 캐시를 한 번 만료시킵니다. 그다음 같은 정류장 요청 30개를 동시에 보내고 원본 호출 횟수를 셉니다. 합치기가 제대로 작동하면 요청 하나가 원본을 부르는 동안 나머지는 그 결과를 기다립니다. 정류장이 다르면 한쪽 원본 호출이 늦어져도 다른 정류장의 요청은 기다리지 않아야 합니다.</p>
+<h2 id="3초에는-서로-다른-시계가-있습니다">‘3초’에는 서로 다른 시계가 있습니다</h2>
+<p>응답이 캐시에 머문 시간과 버스 위치가 실제로 얼마나 오래된 정보인지는 따로 재야 합니다. 원본이 10시 00분 00초에 응답을 주었고, 그 응답 안의 차량 관측 시각은 9시 59분 40초였다고 해 봅시다. 10시 00분 02초에 이 값을 캐시에서 꺼내면 캐시에 머문 시간은 2초입니다. 하지만 차량 위치는 이미 22초 전의 것입니다. 승객에게 중요한 것은 뒤쪽, 즉 마지막 관측 이후 흐른 시간입니다. 팀이 ‘자료가 15초 넘게 오래되면 도착 예정 문구 대신 마지막 관측 시각을 보여 준다’는 제품 조건에 합의했다면, 이 요청에는 마지막 관측 시각을 보여 줘야 합니다.</p>
+<p>리뷰에서는 질문마다 확인할 값이 다릅니다.</p>
 <div class="reading-table"><table>
 <thead>
 <tr>
@@ -278,33 +280,33 @@
 </thead>
 <tbody>
 <tr>
-<td>승객이 오래된 예측을 보았나?</td>
-<td>표시 시각에서 차량 관측 시각을 뺀 값과 오래된 데이터의 표시 방식</td>
+<td>승객이 오래된 예측을 보았나요?</td>
+<td>표시 시각에서 차량 관측 시각을 뺀 값, 오래된 데이터를 어떻게 표시했는지</td>
 </tr>
 <tr>
-<td>원본 시스템 부담이 줄었나?</td>
-<td>정류장별 원본 호출 수, 만료 직후 동시 호출 수</td>
+<td>원본 시스템의 부담이 줄었나요?</td>
+<td>정류장별 원본 호출 수, 캐시 만료 직후의 동시 호출 수</td>
 </tr>
 <tr>
-<td>요청이 서로 기다리다 느려졌나?</td>
-<td>정상 응답과 원본 지연 시의 응답 시간 분포, 대기 요청 수</td>
+<td>요청이 서로 기다리느라 느려졌나요?</td>
+<td>정상일 때와 원본이 느릴 때의 응답 시간 분포, 대기 중인 요청 수</td>
 </tr>
 </tbody>
 </table></div>
-<p>이를 면접에서 설명할 때에도 “캐시를 도입했다”보다 세 문장이 더 많은 것을 전한다. 어떤 요청이 같은지 밝히고, 원본 호출을 얼마까지 줄일 수 있는지 가정과 함께 계산한 뒤, 새로운 실패를 잡을 관찰을 하나 제시한다. 사용자별 접근성 설정까지 원본 응답에 들어간다면 공유할 수 있는 것은 공통 차량 정보까지다. 이 조건 하나가 바뀌면 캐시 키나 데이터를 조립하는 위치도 다시 결정해야 한다. <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE의 사용자 관점 모니터링과 지연 분포</a></p>
+<p>면접에서 이 작업을 설명할 때도 “캐시를 도입했다”는 한 문장보다 다음 세 문장이 더 많은 것을 전합니다. 첫째, 어떤 요청들이 같은 응답을 받는지 밝힙니다. 둘째, 원본 호출을 얼마까지 줄일 수 있는지 가정과 함께 계산합니다. 셋째, 캐시 때문에 새로 생길 실패를 잡아낼 관찰 방법을 하나 제시합니다. 조건이 바뀌면 답도 바뀝니다. 원본 응답에 사용자별 접근성 설정까지 들어 있다면, 여러 사용자가 공유할 수 있는 것은 공통 차량 정보까지입니다. 이 조건 하나 때문에 캐시 키를 무엇으로 삼을지, 공통 정보와 사용자별 설정을 어디에서 합칠지도 다시 정해야 합니다. <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE의 사용자 관점 모니터링과 지연 분포</a></p>
 <h2 id="같은-구현을-두고-면접관이-다르게-물을-때">같은 구현을 두고 면접관이 다르게 물을 때</h2>
-<p>Adarsh Gupta는 멘토와 나눈 대화와 일부 스타트업 창업자의 경험을 소개한다. 그가 든 대기업 면접에서는 자료구조와 알고리즘을 물었고, 창업자들은 도구를 고른 이유, AI가 작성한 코드의 문제를 찾는 과정, 실제로 출시할 수 있는지를 물었다. 앞의 정류장 예제로 두 종류의 질문을 만들어 보면 그 차이를 연습할 수 있다.</p>
-<p>“정류장이 늘어나도 진행 중인 갱신을 빠르게 찾으려면 무엇을 저장하겠습니까?” 여기서는 정류장 ID를 키로, 진행 중인 요청을 값으로 삼은 해시 맵을 그려 볼 수 있다. 같은 ID로 들어온 두 번째 조회는 첫 요청의 결과를 기다린다. 요청이 끝나면 성공과 실패 어느 쪽이든 맵에서 항목을 지운다. 실패한 요청을 남겨 두면 다음 버스가 들어와도 같은 오류를 되받기 때문이다.</p>
-<p>“AI가 이 방식으로 만든 코드는 테스트를 통과했습니다. 서버 세 대에 오늘 배포해도 될까요?” 이번에는 맵이 어디에 있는지부터 확인해야 한다. 프로세스마다 맵을 하나씩 두면 같은 정류장의 캐시가 만료될 때 서버 세 대가 각각 원본을 부를 수 있다. 테스트 환경에서 각 서버에 동시에 요청을 보내 원본 호출 수를 센다. 원본이 이 세 건을 감당한다면 단순한 구현으로 출시할 근거가 생긴다. 한 건만 허용된다면 프로세스 사이에서 누가 갱신을 맡을지 정하고 다시 시험해야 한다. 첫 질문에서 익힌 자료구조의 유효 범위가 두 번째 질문의 출시 판단에 그대로 쓰인다.</p>
-<p>리뷰가 끝나면 다음 사람이 재사용할 수 있는 실패 기록을 한 줄 남긴다. 가령 “서버 세 대의 캐시가 한꺼번에 만료되자 원본 호출도 세 건이었다. 진행 중인 요청은 프로세스마다 따로 보관했다.” 이 두 문장을 다음 기능을 맡은 동료에게 주면, 그 사람은 새 정류장이 늘었을 때 어느 시각에 무엇을 세어야 할지 스스로 시험할 수 있다.</p>
+<p>같은 구현을 두고도 면접관에 따라 자료구조를 묻기도 하고, 지금 출시해도 되는지를 묻기도 합니다. Adarsh Gupta는 <a href="https://medium.com/write-a-catalyst/an-honest-recruiter-told-me-why-average-developers-are-slowly-disappearing-85a015d65d56">개발자의 역량을 다룬 글</a>에서 멘토와 나눈 대화와 몇몇 스타트업 창업자의 경험을 소개합니다. 그가 예로 든 대기업 면접에서는 자료구조와 알고리즘을 물었습니다. 반면 창업자들은 도구를 고른 이유, AI가 작성한 코드에서 문제를 찾는 과정, 실제로 출시할 수 있는지를 물었습니다. 앞의 정류장 예제로 두 종류의 질문을 하나씩 만들어 보면 이 차이를 연습할 수 있습니다.</p>
+<p>첫 번째는 자료구조 질문입니다. “정류장이 늘어나도 진행 중인 갱신을 빠르게 찾으려면 무엇을 저장하겠습니까?” 정류장 ID를 키로, 진행 중인 원본 요청을 값으로 둔 해시 맵을 그려 볼 수 있습니다. 같은 정류장 ID로 두 번째 조회가 들어오면 맵에 있는 첫 요청의 결과를 기다립니다. 요청이 끝나면 성공했든 실패했든 맵에서 그 항목을 지웁니다. 실패한 요청을 남겨 두면 다음 버스가 들어와도 같은 오류를 계속 받기 때문입니다.</p>
+<p>두 번째는 출시 판단 질문입니다. “AI가 이 방식으로 만든 코드는 테스트를 통과했습니다. 서버 세 대에 오늘 배포해도 될까요?” 이번에는 그 맵이 어디에 있는지부터 확인합니다. 프로세스마다 맵을 따로 두면, 같은 정류장의 캐시가 만료될 때 서버 세 대가 각자 원본을 부를 수 있습니다. 테스트 환경에서 세 서버에 동시에 요청을 보내 원본 호출 수를 세어 봅니다. 원본이 이 세 건을 감당할 수 있다면 지금의 단순한 구현으로 출시할 근거가 생깁니다. 원본이 한 건만 허용한다면, 여러 프로세스 가운데 누가 갱신을 맡을지 정하고 다시 시험해야 합니다. 첫 질문에서 그린 맵이 어디까지 공유되는지가 두 번째 질문의 출시 판단을 그대로 좌우하는 셈입니다.</p>
+<p>리뷰가 끝나면 다음 사람이 다시 쓸 수 있도록 실패 기록을 짧게 남깁니다. 가령 “서버 세 대의 캐시가 한꺼번에 만료되자 원본 호출도 세 건이었다. 진행 중인 요청은 프로세스마다 따로 보관했다.” 같은 두 문장입니다. 이 기록을 받은 동료는 정류장이 늘었을 때 어느 시점에 무엇을 세어야 할지 스스로 시험할 수 있습니다. 면접에서든 리뷰에서든 캐시 제안의 근거는 “빨라졌다”는 수치 하나가 아닙니다. 어떤 요청이 응답을 공유하는지, 승객이 보는 정보가 얼마나 오래됐는지, 동시 호출이 어디서 생기는지를 직접 센 결과입니다.</p>
 <h2 id="더-읽기">더 읽기</h2>
 <details class="reading-references"><summary>참고 링크 10개 보기</summary>
 
 <ul>
-<li>Adarsh Gupta가 소개한 면접의 질문 차이와 기본기·전문성을 쌓는 데 대한 조언은 <a href="https://medium.com/write-a-catalyst/an-honest-recruiter-told-me-why-average-developers-are-slowly-disappearing-85a015d65d56">채용 담당자와 나눈 개발 역량 이야기 · 저자 공유 전문</a>에서 읽을 수 있다.</li>
-<li><a href="https://blog.stackademic.com/i-got-laid-off-and-did-11-technical-interviews-in-60-days-here-is-the-pattern-nobody-tells-you-1bc2d2ca6097">여러 기술 면접에서 발견한 차이</a>은 코딩·설계·행동 면접에서 받은 서로 다른 평가, <a href="https://medium.com/@kakamber07/senior-developers-are-becoming-the-new-juniors-and-no-ones-ready-7aad68260584">시스템 설계 면접에서 놓친 요구 · 공개 부분</a>은 확장성 답변이 원래 요구를 놓치는 경우, <a href="https://medium.com/womenintechnology/how-i-learn-new-technical-skills-fast-81f8275efe48">기술을 실제 작업에 옮기는 학습법</a>은 작은 과제를 끝내며 배우는 경험을 다룬다.</li>
-<li><a href="https://medium.com/@jankammerath/fake-it-until-you-break-it-the-end-of-non-technical-managers-in-software-engineering-dawns-271f42b66f39">소프트웨어 팀의 기술적 의사결정</a>은 관리자와 기술 제약을 논의하는 문제, <a href="https://blog.stackademic.com/my-best-senior-engineer-quit-last-month-her-exit-interview-was-scheduled-for-forty-minutes-5f2e1d29180d">코드 검토에 쏠린 시니어 업무</a>는 코드 생성 이후 늘어난 검토 부담, <a href="https://medium.com/realworld-ai-use-cases/senior-developers-the-world-owes-you-an-apology-514f6ee92101">숙련 개발자가 맡아 온 일 · 저자 공유 전문</a>은 숙련자의 장애 기록과 동료 교육을 다룬다.</li>
-<li><a href="https://medium.com/write-a-catalyst/over-126-000-tech-jobs-gone-in-2025-heres-exactly-which-skills-are-now-untouchable-1ecfce1b80dc">기술 직무와 역량 수요에 대한 칼럼 · 공개 부분</a>은 직무 수요, <a href="https://javascript.plainenglish.io/software-developers-will-be-thriving-in-5-years-despite-what-your-youtube-feed-says-4898d4af4663">개발자의 역할에 대한 전망 · 공개 부분</a>은 개발자 역할에 대한 전망, <a href="https://medium.com/data-science-collective/should-you-still-learn-to-code-in-2026-034685e17707">코딩을 배울 이유에 대한 현업자의 질문 · 공개 부분</a>는 도구를 쓰면서 무엇을 배울지에 관한 개인적 관점이다.</li>
+<li>Adarsh Gupta가 소개한 면접의 질문 차이와 기본기·전문성을 쌓는 데 대한 조언은 <a href="https://medium.com/write-a-catalyst/an-honest-recruiter-told-me-why-average-developers-are-slowly-disappearing-85a015d65d56">채용 담당자와 나눈 개발 역량 이야기 · 저자 공유 전문</a>에서 읽을 수 있습니다.</li>
+<li><a href="https://blog.stackademic.com/i-got-laid-off-and-did-11-technical-interviews-in-60-days-here-is-the-pattern-nobody-tells-you-1bc2d2ca6097">여러 기술 면접에서 발견한 차이</a>는 코딩·설계·행동 면접에서 받은 서로 다른 평가, <a href="https://medium.com/@kakamber07/senior-developers-are-becoming-the-new-juniors-and-no-ones-ready-7aad68260584">시스템 설계 면접에서 놓친 요구 · 공개 부분</a>은 확장성 답변이 원래 요구를 놓치는 경우, <a href="https://medium.com/womenintechnology/how-i-learn-new-technical-skills-fast-81f8275efe48">기술을 실제 작업에 옮기는 학습법</a>은 작은 과제를 끝내며 배우는 경험을 다룹니다.</li>
+<li><a href="https://medium.com/@jankammerath/fake-it-until-you-break-it-the-end-of-non-technical-managers-in-software-engineering-dawns-271f42b66f39">소프트웨어 팀의 기술적 의사결정</a>은 관리자와 기술 제약을 논의하는 문제, <a href="https://blog.stackademic.com/my-best-senior-engineer-quit-last-month-her-exit-interview-was-scheduled-for-forty-minutes-5f2e1d29180d">코드 검토에 쏠린 시니어 업무</a>는 코드 생성 이후 늘어난 검토 부담, <a href="https://medium.com/realworld-ai-use-cases/senior-developers-the-world-owes-you-an-apology-514f6ee92101">숙련 개발자가 맡아 온 일 · 저자 공유 전문</a>은 숙련자의 장애 기록과 동료 교육을 다룹니다.</li>
+<li><a href="https://medium.com/write-a-catalyst/over-126-000-tech-jobs-gone-in-2025-heres-exactly-which-skills-are-now-untouchable-1ecfce1b80dc">기술 직무와 역량 수요에 대한 칼럼 · 공개 부분</a>은 직무 수요, <a href="https://javascript.plainenglish.io/software-developers-will-be-thriving-in-5-years-despite-what-your-youtube-feed-says-4898d4af4663">개발자의 역할에 대한 전망 · 공개 부분</a>은 개발자 역할에 대한 전망, <a href="https://medium.com/data-science-collective/should-you-still-learn-to-code-in-2026-034685e17707">코딩을 배울 이유에 대한 현업자의 질문 · 공개 부분</a>은 도구를 쓰면서 무엇을 배울지에 관한 개인적 관점입니다.</li>
 </ul>
 </details>
 </section>

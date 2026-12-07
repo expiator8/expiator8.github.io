@@ -91,20 +91,6 @@
         <description></description>
         </item>
         <item>
-        <title>DOM</title>
-        <link>https://expiator8.github.io/tags/dom/</link>
-        <pubDate>Wed, 22 Jul 2026 12:00:00 +0900</pubDate>
-        <guid>https://expiator8.github.io/tags/dom/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Javascript</title>
-        <link>https://expiator8.github.io/tags/javascript/</link>
-        <pubDate>Wed, 22 Jul 2026 12:00:00 +0900</pubDate>
-        <guid>https://expiator8.github.io/tags/javascript/</guid>
-        <description></description>
-        </item>
-        <item>
         <title>JWT</title>
         <link>https://expiator8.github.io/tags/jwt/</link>
         <pubDate>Fri, 19 Jun 2026 12:00:00 +0900</pubDate>
@@ -130,6 +116,13 @@
         <link>https://expiator8.github.io/tags/sqlalchemy/</link>
         <pubDate>Mon, 01 Jun 2026 12:00:00 +0900</pubDate>
         <guid>https://expiator8.github.io/tags/sqlalchemy/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Javascript</title>
+        <link>https://expiator8.github.io/tags/javascript/</link>
+        <pubDate>Wed, 08 Jan 2025 00:00:00 +0000</pubDate>
+        <guid>https://expiator8.github.io/tags/javascript/</guid>
         <description></description>
         </item>
         <item>
