@@ -6,7 +6,7 @@
         <description>Recent content in SQLAlchemy on Markdown 파일 정리하기</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Mon, 07 Dec 2026 13:07:46 +0900</lastBuildDate><atom:link href="https://expiator8.github.io/tags/sqlalchemy/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 07 Dec 2026 13:09:31 +0900</lastBuildDate><atom:link href="https://expiator8.github.io/tags/sqlalchemy/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>ORM의 기본값은 언제 채워질까?</title>
         <link>https://expiator8.github.io/p/orm-defaults-and-write-paths/</link>
         <pubDate>Mon, 01 Jun 2026 12:00:00 +0900</pubDate>
@@ -44,7 +44,7 @@ created_at = mapped_column(DateTime(timezone=True), default=utc_now)
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/sqlalchemy-default-flush.png" aria-label="두 SQLAlchemy 객체의 flush 전후 값. 생성 직후에는 모두 None이다. 저장 뒤 선언 시점에 만든 값은 둘 다 tick-1, 행마다 호출한 함수 결과는 tick-2와 tick-3이다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/sqlalchemy-default-flush.png" alt="두 SQLAlchemy 객체의 flush 전후 값. 생성 직후에는 모두 None이다. 저장 뒤 선언 시점에 만든 값은 둘 다 tick-1, 행마다 호출한 함수 결과는 tick-2와 tick-3이다." width="950" height="414" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;SQLAlchemy 2.1.9의 일반 선언형 모델과 메모리 SQLite에서 직접 실행했습니다. 시계 대신 호출할 때마다 다음 번호를 주는 함수를 써서 순서가 보이게 했습니다. frozen에는 선언할 때 얻은 tick-1이 두 번 저장되고, per_row에는 각 행의 INSERT를 준비할 때 얻은 값이 하나씩 들어갑니다. &lt;a href="https://docs.sqlalchemy.org/en/20/core/defaults.html#python-executed-functions"&gt;SQLAlchemy의 파이썬 기본값 설명&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class="reading-figure"&gt;&lt;a href="https://expiator8.github.io/img/development-notes/sqlalchemy-default-flush.png" aria-label="두 SQLAlchemy 객체의 flush 전후 값. 생성 직후에는 모두 None이다. flush 뒤 선언 시점에 만든 값은 둘 다 tick-1, 행마다 호출한 함수 결과는 tick-2와 tick-3이다. · 원본 크기로 보기"&gt;&lt;img src="https://expiator8.github.io/img/development-notes/sqlalchemy-default-flush.png" alt="두 SQLAlchemy 객체의 flush 전후 값. 생성 직후에는 모두 None이다. flush 뒤 선언 시점에 만든 값은 둘 다 tick-1, 행마다 호출한 함수 결과는 tick-2와 tick-3이다." width="950" height="414" loading="lazy" decoding="async"&gt;&lt;/a&gt;&lt;figcaption&gt;SQLAlchemy 2.1.9의 일반 선언형 모델과 메모리 SQLite에서 직접 실행했습니다. 시계 대신 호출할 때마다 다음 번호를 주는 함수를 써서 순서가 보이게 했습니다. 두 INSERT의 frozen 값은 선언할 때 얻은 tick-1입니다. per_row에는 각 행의 INSERT를 준비할 때 얻은 값이 하나씩 들어갑니다. &lt;a href="https://docs.sqlalchemy.org/en/20/core/defaults.html#python-executed-functions"&gt;SQLAlchemy의 파이썬 기본값 설명&lt;/a&gt;&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;h2 id="저장-경로를-바꾸면-훅도-달라집니다"&gt;저장 경로를 바꾸면 훅도 달라집니다&lt;/h2&gt;
 &lt;p&gt;Django에서 &lt;code&gt;save()&lt;/code&gt;를 재정의해 제목에서 검색용 문자열을 계산했다면 &lt;code&gt;QuerySet.update()&lt;/code&gt;로 제목을 일괄 수정할 때는 그 계산이 실행되지 않습니다. &lt;code&gt;update()&lt;/code&gt;는 바로 SQL을 실행하며 모델의 &lt;code&gt;save()&lt;/code&gt;와 &lt;code&gt;pre_save&lt;/code&gt;, &lt;code&gt;post_save&lt;/code&gt; 시그널을 거치지 않습니다. 두 경로의 결과를 같게 유지해야 한다면 일괄 갱신에도 계산값을 함께 전달하거나, 모든 쓰기 경로에 적용될 DB 제약이나 생성 컬럼을 검토합니다. &lt;a href="https://docs.djangoproject.com/en/5.2/ref/models/querysets/#update"&gt;Django QuerySet.update&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;TypeORM의 구독자에서도 같은 질문이 통합니다. &lt;code&gt;repository.update()&lt;/code&gt;의 수정 이벤트에는 전달한 일부 필드만 있을 수 있습니다. 구독자가 수정 전 행이나 기본 키를 항상 받는다고 전제하면 호출자가 저장 방식을 바꾸는 순간 잘못된 값을 사용하게 됩니다. &lt;a href="https://typeorm.io/docs/listeners-and-subscribers"&gt;TypeORM 구독자&lt;/a&gt;&lt;/p&gt;
