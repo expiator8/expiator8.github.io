@@ -27,6 +27,10 @@ tags: [개발 노트]
 
 이 표는 해당 기능의 요구사항과 함께 두고, 구현 PR에서 변경한 행을 가리킵니다. 모든 작업에 적용되는 프로젝트 문서에는 공통으로 쓰는 검사 명령과 테스트 데이터 위치를 둡니다. 기한이 두 시간으로 바뀔 때 프로젝트 문서, 프롬프트, 화면 설명에서 각각 다른 값을 찾아 고쳐야 한다면 규칙의 원본이 너무 많습니다.
 
+![GitHub Spec Kit의 초기 데모에서 /spe를 입력하자 Claude Code가 명세를 만드는 /specify와 구현을 계획하는 /plan의 용도를 표시한 화면](/img/development-notes/spec-kit-command-choices.png)
+
+*GitHub Spec Kit의 초기 시연에서 명령 선택 부분을 발췌했습니다. 당시의 `/specify`는 기능 명세와 브랜치를 만들고, `/plan`은 그 명세의 구현 계획을 세웁니다. 좌석 사례에서 ‘14시 정각에는 거절한다’는 앞 단계에서 정할 결과이고, 요청을 받았을 때 어느 시계를 참조할지는 다음 단계에서 결정할 구현입니다. [프로젝트의 원본 시연](https://github.com/github/spec-kit/blob/a7b439174f1cbd773cea7011dfe40e248965005e/media/bootstrap-claude-code.gif) · [MIT 라이선스](/img/development-notes/spec-kit-MIT.txt)*
+
 표의 각 행을 인수 조건으로 옮길 때는 준비한 제안, 사용자의 요청, 결과로 남은 예약 수를 기록합니다. Cucumber의 Given–When–Then도 이런 순서로 선행 상태, 사건, 관찰 가능한 결과를 나눕니다. 프레임워크를 쓰지 않는 팀은 같은 행을 일반 테스트로 표현하면 됩니다. [Gherkin 시나리오 문법](https://cucumber.io/docs/gherkin/reference/)
 
 ## 리뷰에서는 반대 입력을 넣어 보기

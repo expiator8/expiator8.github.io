@@ -20,6 +20,10 @@ tags: [개발 노트]
 
 처음 어긋나는 지점은 두 번째 행입니다. 이미지 업로드까지 성공했으므로 같은 이미지를 다시 만들어도 서비스가 참조하는 리비전은 바뀌지 않습니다. 배포 작업이 실제로 서비스를 갱신했는지, 올바른 서비스와 리비전을 선택했는지, 시작했던 배포가 실패해 돌아갔는지를 서비스 이벤트에서 확인합니다. 같은 태그를 덮어쓰는 팀이라면 태그만 비교해서는 두 빌드를 구분할 수 없습니다. [ECS 태스크 정의의 이미지 지정](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html)
 
+![Docker 빌드 액션의 출력 표. imageid는 이미지 ID, digest는 이미지 다이제스트, metadata는 빌드 결과 메타데이터다.](/img/development-notes/docker-build-outputs.png)
+
+*Docker의 build-push-action 설명서에서 출력 표를 직접 캡처했습니다. 레지스트리로 푸시한 배포 후보를 기록할 때는 두 번째 행의 digest를 사용합니다. 서비스가 같은 레지스트리 참조를 선택했는지 대조하고, 멀티플랫폼 이미지라면 목록의 다이제스트와 각 플랫폼 이미지의 다이제스트도 구분합니다. [Docker의 원본 표](https://github.com/docker/build-push-action/blob/10e90e3645eae34f1e60eeb005ba3a3d33f178e8/README.md#outputs) · [Apache 2.0과 저작권 고지](/img/development-notes/docker-build-outputs-Apache-2.0.txt)*
+
 ## 컨테이너 안에서 확인할 것
 
 예시 앱은 빌드할 때 받은 릴리스 번호를 번들에 넣고 `/version`에서 반환합니다. 레지스트리의 B 이미지를 동일한 실행 명령으로 띄워 그 경로를 호출했는데 이미 `r17`이 나온다면, 원인을 찾을 곳은 파이프라인 앞쪽입니다. 빌드 단계에 넘긴 값, 최종 단계로 복사한 산출물, 컨테이너의 시작 명령을 확인합니다. Next.js든 NestJS든 개발 모드가 아닌 배포할 이미지 자체로 확인해야 이 차이를 발견할 수 있습니다.

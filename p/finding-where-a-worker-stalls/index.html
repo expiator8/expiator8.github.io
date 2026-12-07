@@ -10,11 +10,12 @@
 <meta property='og:description' content="Nginx에서 앱 서버, 브로커, 워커로 이어지는 경로에서 마지막으로 확인한 지점을 찾습니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/finding-where-a-worker-stalls/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="서버 운영"><meta property="article:tag" content="Celery"><meta property='article:published_time' content='2026-11-27T12:00:00+09:00'/><meta property='article:modified_time' content='2026-11-27T12:00:00+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="서버 운영"><meta property="article:tag" content="Celery"><meta property='article:published_time' content='2026-11-27T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T13:04:26+09:00'/>
 <meta name="twitter:title" content="웹 요청은 끝났는데 백그라운드 작업이 멈춰 있을 때">
 <meta name="twitter:description" content="Nginx에서 앱 서버, 브로커, 워커로 이어지는 경로에서 마지막으로 확인한 지점을 찾습니다.">
     <link rel="shortcut icon" href="/favicon.png" />
 
+    <link rel="stylesheet" href="/scss/reading-notes.css">
     </head>
     <body class="
     article-page
@@ -260,13 +261,13 @@
 
 </header>
 
-    <section class="article-content">
+    <section class="article-content reading-notes">
 <p>보고서 생성을 요청했더니 웹 서버는 곧바로 접수 번호를 줬지만 한참이 지나도 파일은 생기지 않습니다. 운영자가 확인해야 할 것은 ‘서버가 살아 있는가’보다 구체적입니다. <strong>이 접수 번호에 해당하는 작업을 마지막으로 확인한 곳은 어디인가?</strong></p>
 <h2 id="http-응답까지는-어느-경로를-거쳤나">HTTP 응답까지는 어느 경로를 거쳤나</h2>
 <p>Nginx가 요청을 받아 Gunicorn의 웹 프로세스로 전달하고, 앱이 Celery 브로커에 작업을 발행하는 구성을 예로 들어 봅니다. Nginx의 접근 로그에 202가 남아 있으면 서버가 접수 응답을 보냈다는 사실을 알 수 있습니다. 하지만 큐에서 작업을 가져간 시각이나 보고서 저장 성공 여부는 그 로그로 확인할 수 없습니다.</p>
 <p>반대로 응답부터 502라면 Nginx 오류 로그의 시각과 원인을 먼저 봅니다. <code>connection refused</code>라면 upstream 주소·포트에 프로세스가 리스닝 중인지, 유닉스 소켓의 <code>permission denied</code>라면 Nginx 프로세스에 해당 소켓과 상위 경로 접근 권한이 있는지 확인합니다. 프록시 설정을 고친 뒤에는 <code>nginx -t</code>로 검사한 다음 Nginx를 리로드해 반영합니다. <a href="https://gunicorn.org/deploy/">Gunicorn 배포 안내</a></p>
 <h2 id="접수-뒤에는-큐와-워커를-따라갑니다">접수 뒤에는 큐와 워커를 따라갑니다</h2>
-<table>
+<div class="reading-table"><table>
 <thead>
 <tr>
 <th>마지막으로 확인한 지점</th>
@@ -291,10 +292,11 @@
 <td>보고서가 저장된 위치와 조회 화면이 참조하는 결과를 확인합니다.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>systemd가 관리하는 워커라면 예를 들어 <code>systemctl status report-worker.service</code>로 현재 상태를, <code>journalctl -u report-worker.service --since &quot;30 min ago&quot;</code>로 해당 시간대 기록을 봅니다. 서비스의 실행 사용자, 작업 디렉터리, 실행 파일의 절대 경로를 함께 확인하면 ‘터미널에서는 된다’는 증상도 좁힐 수 있습니다. 컨테이너 환경이면 종료된 컨테이너까지 보이는 <code>docker ps -a</code>와 <code>docker logs</code>가 같은 역할을 합니다.</p>
 <h2 id="대기와-계산을-나누면-대응이-달라집니다">대기와 계산을 나누면 대응이 달라집니다</h2>
 <p>워커가 모두 바쁠 때는 처리 시간을 ‘외부 응답을 기다린 시간’과 ‘직접 계산한 시간’으로 나눠 봅니다. 동시 실행 수를 늘리면 외부 응답 대기를 겹칠 수 있지만, 같은 CPU에서 압축이나 렌더링을 더 많이 시작하면 작업들이 코어를 나눠 쓸 뿐입니다. Node.js에서도 CPU를 오래 쓰는 동기 함수에 <code>async</code>를 붙이는 것만으로는 다른 요청이 끼어들지 못합니다. 계산은 제한된 수의 워커 스레드나 별도 프로세스에 맡기고, 큐 대기 시간과 실행 시간을 각각 재면 병목이 옮겨갔는지 알 수 있습니다. <a href="https://nodejs.org/api/worker_threads.html">Node.js 워커 스레드</a></p>
+<figure class="reading-figure"><a href="/img/development-notes/flower-worker-timing.webp" aria-label="Flower 공식 Grafana 대시보드. 위에는 워커에서 작업을 실행한 평균 시간, 아래에는 워커가 미리 받아 둔 작업의 실행 전 대기 시간이 초 단위로 표시된다. · 원본 크기로 보기"><img src="/img/development-notes/flower-worker-timing.webp" alt="Flower 공식 Grafana 대시보드. 위에는 워커에서 작업을 실행한 평균 시간, 아래에는 워커가 미리 받아 둔 작업의 실행 전 대기 시간이 초 단위로 표시된다." width="3658" height="768" loading="lazy" decoding="async"></a><figcaption>Flower의 Grafana 예제에서 두 패널을 발췌했습니다. 초록 선을 따라가면 아래쪽 대기가 40초를 넘는 동안 위쪽 실행 시간은 약 12초입니다. 이때는 워커가 이미 받아 둔 일의 양부터 확인합니다. 브로커에서 워커가 가져가기까지 걸린 시간은 아래 그래프에도 들어가지 않습니다. <a href="https://flower.readthedocs.io/en/latest/prometheus-integration.html#available-metrics">Flower의 원본 화면과 지표 정의</a> · <a href="/img/development-notes/flower-BSD.txt">BSD 3-Clause 고지</a></figcaption></figure>
 <p>원인을 찾기 전에 작업을 다시 발행하면 같은 보고서가 두 번 만들어질 수 있습니다. 처리 결과가 같은 저장 키에 안전하게 반영되는지, 중복 알림 같은 외부 효과가 생기는지 확인합니다. 재시도는 작업이 어느 지점까지 진행됐는지 알고 있을 때 설계할 수 있습니다. <a href="https://docs.celeryq.dev/en/stable/userguide/tasks.html">Celery 작업과 멱등성</a></p>
 </section>
 

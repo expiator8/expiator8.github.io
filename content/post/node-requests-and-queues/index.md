@@ -46,6 +46,10 @@ interval.unref();
 
 이 값은 특정 보고서 한 건의 CPU 사용 시간이 아닙니다. 같은 시간대에 대용량 동기 계산, 로그 직렬화, 가비지 컬렉션 등 무엇이 있었는지를 좁히는 단서입니다. 요청 본문을 통째로 로그에 넣는 방식은 관측 자체가 처리 시간을 늘릴 수 있습니다. [Node.js 이벤트 루프 지연 측정](https://nodejs.org/api/perf_hooks.html) · [이벤트 루프와 워커 풀](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop)
 
+![Node.js의 monitorEventLoopDelay 실측. 10ms 간격으로 관측했을 때 유휴 구간의 최대값은 11.1ms, 동기 계산 100ms를 넣은 구간에서는 108.1ms였다.](/img/development-notes/node-event-loop-delay.png)
+
+*Node.js 24.14.0에서 직접 실행했습니다. 10ms 간격으로 이벤트 루프를 관측하고 유휴 구간과 100ms짜리 동기 계산을 넣은 구간의 최댓값을 따로 읽었습니다. 아래 숫자는 이 프로세스에서 타이머가 늦어진 흔적입니다. 앞 예시의 800ms처럼 워커가 작업을 집기까지 걸린 시간은 작업 시각에서 따로 구합니다. [Node.js의 이벤트 루프 지연 히스토그램](https://nodejs.org/api/perf_hooks.html#perf_hooksmonitoreventloopdelayoptions)*
+
 ## 숫자가 줄었을 때 다시 세어야 할 것
 
 보고서 100건을 넣어 워커 수를 바꿨다면 대기 시간뿐 아니라 고유한 작업의 접수·시작·완료 건수를 대조합니다. 워커가 결과를 저장한 직후 종료되고 메시지를 다시 받는 경우도 포함합니다. 대기열은 빨리 줄었지만 결과가 누락되거나 알림이 두 번 갔다면 해결한 문제가 달라진 것입니다. 브로커 선택이나 워커 증설은 이 관측에서 실제로 밀린 구간과 필요한 재전송 보장을 확인한 뒤 판단할 수 있습니다.

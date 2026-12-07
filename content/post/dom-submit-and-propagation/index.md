@@ -31,4 +31,8 @@ tags: ["JavaScript", "DOM"]
 
 `preventDefault()`는 취소할 수 있는 이벤트에만 효과가 있고, `passive` 리스너에서는 기본 동작을 막을 수 없습니다. `stopPropagation()`은 같은 요소의 다른 리스너 실행까지 막지는 않습니다. 또 자식이 처리할 때에는 이미 부모의 캡처 단계 리스너가 실행됐을 수 있습니다. [DOM 이벤트 명세](https://dom.spec.whatwg.org/#interface-event)
 
+![같은 설문에서 도움말을 눌렀을 때 왼쪽 폼은 submit을, 오른쪽 폼은 버블링된 click을 기록한 화면](/img/development-notes/survey-native-submit.png)
+
+*두 폼에 같은 주제를 입력하고 도움말을 한 번씩 눌러 직접 재현했습니다. 왼쪽은 클릭 전파를 끊었어도 폼의 제출 이벤트가 발생했습니다. 오른쪽은 일반 버튼이어서 폼까지 클릭만 전달됐습니다. 기록을 남기기 위해 양쪽 모두 제출 리스너에서 페이지 이동을 취소했습니다. [MDN의 폼 제출 이벤트](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event)*
+
 비동기 제출에서는 취소 시점도 중요합니다. 폼 리스너의 첫 부분에서 `event.preventDefault()`를 호출한 뒤 서버 응답을 기다립니다. 첫 `await`를 지나서 취소하려 하면 브라우저가 이미 기본 동작을 실행할 수 있습니다. 확인할 때는 도움말 클릭, 제출 버튼 클릭, 입력칸에서 Enter의 세 경로를 따로 시도합니다. 세 경로를 나누면 ‘버튼 종류가 잘못됐다’와 ‘폼 리스너가 기본 동작을 취소하지 않았다’를 바로 구분할 수 있습니다.

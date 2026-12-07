@@ -21,13 +21,17 @@ tags: [개발 노트]
 
 pnpm workspace는 달력에서 로컬 포맷터를 참조할 수 있게 합니다. 빌드 파일을 읽는다는 사실까지 반영하려면 달력 빌드의 선행 작업으로 포맷터 빌드를 두어야 합니다. 반대로 문서 빌드가 달력의 완료를 기다릴 이유는 없습니다. 패키지 간 의존 관계를 작업 순서로 옮길 때는 이처럼 각 작업이 실제로 읽는 파일부터 확인합니다.
 
-![포맷터의 캐시된 산출물과 바뀐 표시 언어가 달력 빌드의 입력이 되는 그림](/img/development-notes/task-cache-inputs.webp)
+![Turborepo 공식 작업 그래프. 위쪽 apps/web의 build가 아래 packages/ui와 packages/utils의 build에 각각 연결돼 있다.](/img/development-notes/turborepo-task-graph.webp)
 
-*언어 변경이 달력의 빌드 입력에 들어 있어야 포맷터를 재사용하면서 달력 산출물만 다시 만들 수 있습니다.*
+*Héla Ben Khalfallah의 모노레포 연재가 참고한 Turborepo 공식 문서의 그림입니다. 선의 양 끝은 패키지 안의 `build` 작업입니다. `apps/web` 빌드는 두 라이브러리 빌드를 모두 기다리지만, 아래 두 빌드 사이에는 선이 없어 서로 먼저 끝날 필요가 없습니다. [Turborepo 원본 도표](https://turborepo.dev/docs/core-concepts/package-and-task-graph#task-graph) · [MIT 고지](/img/development-notes/turborepo-MIT.txt)*
 
 ## 캐시가 틀린 경우를 재현하기
 
 이 예에서 달력은 `CALENDAR_LOCALE` 값을 읽어 월 이름을 번들에 넣습니다. Turborepo를 쓴다면 달력의 빌드 작업이 이 환경변수를 해시에 포함하도록 `env`에 선언하고, 생성된 번들 디렉터리를 `outputs`에 선언합니다. 선행 빌드는 `dependsOn`으로 지정합니다. 캐시에 기록할 입력, 복원할 파일, 먼저 실행할 작업은 서로 다른 설정입니다. [Turborepo 작업 설정](https://turborepo.dev/docs/crafting-your-repository/configuring-tasks) · [환경변수와 작업 해시](https://turborepo.dev/docs/crafting-your-repository/using-environment-variables)
+
+![포맷터의 캐시된 산출물과 바뀐 표시 언어가 달력 빌드의 입력이 되는 그림](/img/development-notes/task-cache-inputs.webp)
+
+*언어 변경이 달력의 빌드 입력에 들어 있어야 포맷터를 재사용하면서 달력 산출물만 다시 만들 수 있습니다.*
 
 같은 커밋에서 영어로 한 번 빌드해 화면에 `January`가 표시되는지 확인합니다. 다음 실행에서는 언어만 한국어로 바꿉니다. 아직 한국어 결과를 만든 적이 없다면 달력 빌드는 다시 실행돼야 합니다. 포맷터가 언어를 입력으로 받지 않는 이 예에서 포맷터 결과는 재사용할 수 있습니다. 마지막으로 한국어 설정을 유지한 채 달력 출력 디렉터리만 비우고 다시 실행합니다. 캐시 적중 뒤에도 번들이 복원되고 같은 ‘1월’이 보이면 입력 판정과 출력 복원을 모두 확인한 셈입니다.
 

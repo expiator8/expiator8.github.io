@@ -39,4 +39,8 @@ python manage.py dumpdata catalog.Author catalog.Book --indent 2 -o reading-room
 python manage.py loaddata reading-room.json
 ```
 
+![Django 관리자에서 한여름을 검색하자 전체 세 권 중 제목이 다른 두 권이 같은 저자로 표시된 목록](/img/development-notes/django-admin-author-search.png)
+
+*Django 5.2 관리자에서 예제 도서 세 권으로 직접 재현한 검색 결과입니다. 검색어 ‘한여름’은 두 제목에 모두 없지만 저자 열에는 두 번 나옵니다. 따라서 제목 검색만으로는 이 화면을 만들 수 없습니다. [Django 관리자 검색 설정](https://docs.djangoproject.com/en/5.2/ref/contrib/admin/#django.contrib.admin.ModelAdmin.search_fields) · [Django Software Foundation 및 기여자, BSD 3-Clause](/img/development-notes/django-admin-BSD.txt)*
+
 외래 키가 가리키는 저자도 함께 담아야 새 DB에서 관계를 복원할 수 있습니다. `loaddata`는 픽스처 값을 그대로 저장하므로 모델의 사용자 정의 `save()`가 평소에 채우던 필드도 확인합니다. 전체 DB를 내보내면 검색 재현에 필요 없는 사용자·권한까지 섞일 수 있습니다. 마이그레이션으로 자동 생성되는 권한과 콘텐츠 타입의 기본 키도 환경마다 달라질 수 있습니다. 모델 두 개로 좁힌 예시는 검색 동작이 바뀐 것인지 초기 데이터가 달라진 것인지를 구별하기 쉽습니다. [Django 픽스처](https://docs.djangoproject.com/en/5.2/topics/db/fixtures/)

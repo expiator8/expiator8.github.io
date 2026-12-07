@@ -15,6 +15,10 @@ IPv4에서 `/27`은 앞의 27비트가 고정된 주소 범위입니다. 남은 
 
 서브넷이 목적지까지 어떻게 나가는지는 연결된 라우팅 테이블에서 확인합니다. 예를 들어 공인 IPv4 주소가 없는 태스크는 퍼블릭 NAT 게이트웨이를 거쳐 인터넷의 서버로 접속할 수 있습니다. 반면 같은 VPC 안의 인터페이스 엔드포인트로 가는 요청은 사설 IP로 도착합니다. 엔드포인트의 보안 그룹이 태스크에서 오는 HTTPS 연결을 허용하는지도 확인해야 합니다.
 
+![AWS 참조 구성도. 외부 요청은 중앙의 로드 밸런서에서 사설 서브넷의 ECS 호스트로 들어가고, 호스트의 외부 요청은 각 가용 영역의 NAT 게이트웨이로 나간다.](/img/development-notes/aws-vpc-nat-inbound-routes.png)
+
+*AWS의 EC2 기반 ECS 예시입니다. 컨테이너가 외부 이미지를 받는 경로는 아래쪽 호스트에서 시작해 같은 가용 영역의 NAT로 올라갑니다. 사용자가 보낸 요청은 가운데 로드 밸런서에서 호스트로 내려옵니다. 웹 요청이 성공해도 이미지 다운로드 경로는 따로 확인해야 합니다. [AWS 원본 도식](https://github.com/aws-samples/ecs-refarch-cloudformation/blob/a257e226b33bd9d2a721e5afd9d7e8b66dbacfdc/images/architecture-overview.png) · [Apache 2.0과 저작권 고지](/img/development-notes/aws-reference-architectures-Apache-2.0.txt)*
+
 ## 이미지 한 장에 목적지가 여럿인 이유
 
 ECR에 저장한 사설 이미지를 Linux Fargate 1.4.0 이상에서 인터넷 경로 없이 받는 경우를 생각해 봅니다.

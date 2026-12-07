@@ -26,6 +26,10 @@ created_at = mapped_column(DateTime(timezone=True), default=utc_now)
 | ORM이 INSERT를 실행할 때 | 클라이언트 측 컬럼 기본값 | 해당 필드를 생략하고 저장한 뒤 읽습니다. |
 | SQL을 직접 보내는 경우까지 | DB 컬럼의 DEFAULT | 직접 INSERT하며 해당 컬럼을 생략해 봅니다. 명시적으로 보낸 NULL은 별도 입력입니다. |
 
+![두 SQLAlchemy 객체의 flush 전후 값. 생성 직후에는 모두 None이다. 저장 뒤 선언 시점에 만든 값은 둘 다 tick-1, 행마다 호출한 함수 결과는 tick-2와 tick-3이다.](/img/development-notes/sqlalchemy-default-flush.png)
+
+*SQLAlchemy 2.1.9의 일반 선언형 모델과 메모리 SQLite에서 직접 실행했습니다. 시계 대신 호출할 때마다 다음 번호를 주는 함수를 써서 순서가 보이게 했습니다. frozen에는 선언할 때 얻은 tick-1이 두 번 저장되고, per_row에는 각 행의 INSERT를 준비할 때 얻은 값이 하나씩 들어갑니다. [SQLAlchemy의 파이썬 기본값 설명](https://docs.sqlalchemy.org/en/20/core/defaults.html#python-executed-functions)*
+
 ## 저장 경로를 바꾸면 훅도 달라집니다
 
 Django에서 `save()`를 재정의해 제목에서 검색용 문자열을 계산했다면 `QuerySet.update()`로 제목을 일괄 수정할 때는 그 계산이 실행되지 않습니다. `update()`는 바로 SQL을 실행하며 모델의 `save()`와 `pre_save`, `post_save` 시그널을 거치지 않습니다. 두 경로의 결과를 같게 유지해야 한다면 일괄 갱신에도 계산값을 함께 전달하거나, 모든 쓰기 경로에 적용될 DB 제약이나 생성 컬럼을 검토합니다. [Django QuerySet.update](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#update)

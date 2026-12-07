@@ -29,6 +29,10 @@ ORDER BY connections DESC;
 
 ## 잠깐 기다리는 상태와 교착 상태
 
+![PostgreSQL에서 대기 세션과 차단 세션을 조회한 결과. seat-B가 Lock 유형의 transactionid를 기다리고 있으며 이를 막은 세션은 seat-A다.](/img/development-notes/psql-blocking-session.png)
+
+*같은 재고 행을 두 세션으로 갱신하고 첫 트랜잭션을 열어 둔 채, 세 번째 psql 연결에서 직접 조회했습니다. 대기 종류는 pg_stat_activity에서, 상대는 pg_blocking_pids로 찾았습니다. 이 한 행은 B가 A를 기다린다는 증거입니다. 교착 상태를 판단하려면 A도 다른 세션을 기다리는지 계속 따라가야 합니다. [PostgreSQL의 세션 정보 함수](https://www.postgresql.org/docs/16/functions-info.html#FUNCTIONS-INFO-SESSION)*
+
 두 트랜잭션이 각각 1번과 2번 행을 잠근 뒤 상대가 가진 행을 요청하면 어느 쪽도 진행할 수 없습니다. DB는 교착 상태를 감지해 한 트랜잭션을 중단할 수 있습니다. 여러 행을 수정하는 모든 경로가 항상 작은 ID부터 잠그면 이 예시의 순환이 사라집니다. 실패 후에는 같은 트랜잭션 안에서 마지막 SQL만 반복할 수 없으므로, 이미 외부로 보낸 작업이 중복되지 않는지도 확인한 뒤 트랜잭션 전체를 재시도합니다. [PostgreSQL 교착 상태](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS)
 
 ## 저장소가 바뀌면 측정 단위도 바뀝니다

@@ -21,4 +21,8 @@ SQS의 가시성 제한 시간 동안에는 수신한 메시지가 보통 다른
 
 ## 재생 버튼을 켜는 기준
 
+![AWS의 주문형 영상 변환 구성도. 입력 S3에서 변환 작업을 접수하고, MediaConvert가 결과를 대상 S3에 기록한다. 작업 상태 이벤트는 EventBridge를 거쳐 완료 처리 함수로 간다.](/img/development-notes/aws-vod-foundation-events.png)
+
+*위쪽의 1→3→8은 원본을 읽어 결과 파일을 만드는 경로입니다. 아래쪽의 5→6은 작업 상태를 받아 후속 처리를 시작하는 경로입니다. 변환을 접수한 함수(2)가 성공했을 때는 출력 버킷(8)에 무엇이 생겼는지 아직 알 수 없습니다. [AWS의 원본 구성도](https://github.com/aws-solutions-library-samples/video-on-demand-on-aws-foundation/blob/8c3b59bb0a13310590c3e01a92307eb8af7ab94f/architecture.png) · [Apache 2.0과 저작권 고지](/img/development-notes/aws-reference-architectures-Apache-2.0.txt)*
+
 변환 요청을 MediaConvert에 보내며 받은 작업 ID를 저장합니다. 접수 직후에는 화면에 ‘처리 중’을 표시합니다. EventBridge로 받은 `COMPLETE`가 현재 입력 버전의 작업과 일치하면 결과 경로를 저장하고 재생 버튼을 엽니다. `ERROR`일 때는 실패한 작업 ID와 오류 코드를 남깁니다. 사용자가 영상을 교체한 뒤 예전 작업의 완료 알림이 늦게 도착하더라도 현재 버전의 결과를 덮어쓰지 않게 됩니다. [MediaConvert 작업 상태 이벤트](https://docs.aws.amazon.com/mediaconvert/latest/ug/mediaconvert_event_list.html)

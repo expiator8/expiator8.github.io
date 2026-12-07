@@ -30,4 +30,8 @@ systemd가 관리하는 워커라면 예를 들어 `systemctl status report-work
 
 워커가 모두 바쁠 때는 처리 시간을 ‘외부 응답을 기다린 시간’과 ‘직접 계산한 시간’으로 나눠 봅니다. 동시 실행 수를 늘리면 외부 응답 대기를 겹칠 수 있지만, 같은 CPU에서 압축이나 렌더링을 더 많이 시작하면 작업들이 코어를 나눠 쓸 뿐입니다. Node.js에서도 CPU를 오래 쓰는 동기 함수에 `async`를 붙이는 것만으로는 다른 요청이 끼어들지 못합니다. 계산은 제한된 수의 워커 스레드나 별도 프로세스에 맡기고, 큐 대기 시간과 실행 시간을 각각 재면 병목이 옮겨갔는지 알 수 있습니다. [Node.js 워커 스레드](https://nodejs.org/api/worker_threads.html)
 
+![Flower 공식 Grafana 대시보드. 위에는 워커에서 작업을 실행한 평균 시간, 아래에는 워커가 미리 받아 둔 작업의 실행 전 대기 시간이 초 단위로 표시된다.](/img/development-notes/flower-worker-timing.webp)
+
+*Flower의 Grafana 예제에서 두 패널을 발췌했습니다. 초록 선을 따라가면 아래쪽 대기가 40초를 넘는 동안 위쪽 실행 시간은 약 12초입니다. 이때는 워커가 이미 받아 둔 일의 양부터 확인합니다. 브로커에서 워커가 가져가기까지 걸린 시간은 아래 그래프에도 들어가지 않습니다. [Flower의 원본 화면과 지표 정의](https://flower.readthedocs.io/en/latest/prometheus-integration.html#available-metrics) · [BSD 3-Clause 고지](/img/development-notes/flower-BSD.txt)*
+
 원인을 찾기 전에 작업을 다시 발행하면 같은 보고서가 두 번 만들어질 수 있습니다. 처리 결과가 같은 저장 키에 안전하게 반영되는지, 중복 알림 같은 외부 효과가 생기는지 확인합니다. 재시도는 작업이 어느 지점까지 진행됐는지 알고 있을 때 설계할 수 있습니다. [Celery 작업과 멱등성](https://docs.celeryq.dev/en/stable/userguide/tasks.html)

@@ -26,4 +26,8 @@ ECR은 이미지를 보관합니다. ECS의 태스크 정의에는 이미지, �
 | 새 태스크가 실행 중인데 요청에 실패함 | 대상 그룹의 상태 사유, 앱의 준비 상태 응답, 리스너의 대상 그룹 |
 | 구버전이 계속 응답함 | 새 배포의 진행·실패·롤백 상태와 요청이 도착한 서비스 버전 |
 
+![AWS 대상 상태 사유 원표에서 발췌한 두 행. Target.ResponseCodeMismatch는 응답 코드 불일치, Target.Timeout은 요청 시간 초과다.](/img/development-notes/aws-alb-health-reasons.png)
+
+*AWS 문서 표에서 두 행을 발췌했습니다. 위 사유에서는 어떤 HTTP 코드가 돌아왔는지부터 봅니다. 준비 경로가 로그인 화면으로 넘겨 302를 보냈을 수도 있습니다. 아래 사유에서는 제한 시간 안에 응답을 끝냈는지, 대상 포트까지 연결되는지를 봅니다. [AWS의 상태 사유 원표](https://github.com/awsdocs/elb-application-load-balancers-user-guide/blob/01a945e0dc61cc3ae8b50f9dc764c95502baf9f5/doc_source/target-group-health-checks.md#health-check-reason-codes) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)*
+
 롤링 배포에서 회로 차단기와 자동 롤백을 켜면 새 배포가 안정 상태에 이르지 못할 때 직전의 완료된 배포로 돌아갈 수 있습니다. 첫 배포처럼 돌아갈 완료 이력이 없는 경우에는 실패 원인을 해결한 리비전을 배포해야 합니다. [ECS 배포 회로 차단기](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html)

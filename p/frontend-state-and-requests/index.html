@@ -10,7 +10,7 @@
 <meta property='og:description' content="색상 모드, 입력 중인 값, 서버 데이터, 실시간 갱신을 예로 들어 프런트엔드에서 상태가 바뀌는 지점을 찾습니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/frontend-state-and-requests/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-02-05T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T12:13:38+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-02-05T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T13:04:26+09:00'/>
 <meta name="twitter:title" content="화면의 상태를 누가 소유할까?">
 <meta name="twitter:description" content="색상 모드, 입력 중인 값, 서버 데이터, 실시간 갱신을 예로 들어 프런트엔드에서 상태가 바뀌는 지점을 찾습니다.">
     <link rel="shortcut icon" href="/favicon.png" />
@@ -251,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 3분</span>
+                <span class="article-time--reading">읽는 시간 4분</span>
             </div>
 
     </footer>
@@ -298,6 +298,7 @@
 </tbody>
 </table></div>
 <p>마지막 단계에서 버그를 재현하려면 B가 먼저 끝나게 해야 합니다. 요청을 항상 생성 순서대로 끝내는 테스트는 이 오류를 놓칩니다. 키 입력을 묶는 디바운스는 서버로 나가는 요청 수를 줄일 수 있지만 이미 나간 두 요청의 완료 순서를 정하지는 않습니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/search-stale-response.png" aria-label="봄밤 요청이 먼저 응답하고 봄 요청이 마지막에 응답했지만 검색창과 결과가 봄밤으로 유지된 화면 · 원본 크기로 보기"><img src="/img/development-notes/search-stale-response.png" alt="봄밤 요청이 먼저 응답하고 봄 요청이 마지막에 응답했지만 검색창과 결과가 봄밤으로 유지된 화면" width="1326" height="938" loading="lazy" decoding="async"></a><figcaption>예제 검색 화면을 로컬 서버에 연결해 직접 재현했습니다. 표의 세 번째 줄에서 ‘봄밤 관측회’를 표시한 뒤, 네 번째 줄에서 이전 요청의 응답을 받습니다. 마지막으로 받은 응답과 화면에 남길 응답이 달라지는 순간입니다. <a href="https://react.dev/reference/react/useEffect#fetching-data-with-effects">React 문서의 비동기 요청 순서 예시</a></figcaption></figure>
 <h2 id="서버가-가진-결과와-지금-화면에-필요한-결과">서버가 가진 결과와 지금 화면에 필요한 결과</h2>
 <p>검색어는 타이핑하는 사람이 즉시 바꾸는 값입니다. 응답은 특정 검색어의 특정 실행에서 관찰한 값입니다. 다음 코드는 실행 번호를 클로저에 남겨 <strong>현재 실행만</strong> 결과나 오류를 표시하게 합니다. <code>findEvents</code>와 두 표시 함수는 각각 검색 API와 화면 갱신 함수라고 가정합니다.</p>
 <pre><code class="language-js">let latestRequest = 0;

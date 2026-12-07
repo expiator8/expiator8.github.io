@@ -10,7 +10,7 @@
 <meta property='og:description' content="입력 단위, 근거 위치, 구조화된 출력과 로컬 모델 평가를 작은 문서 처리 예시로 연결합니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/ai-document-evaluation/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-11-12T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T12:13:38+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-11-12T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T13:04:26+09:00'/>
 <meta name="twitter:title" content="문서를 읽는 AI는 무엇을 맞혀야 할까?">
 <meta name="twitter:description" content="입력 단위, 근거 위치, 구조화된 출력과 로컬 모델 평가를 작은 문서 처리 예시로 연결합니다.">
     <link rel="shortcut icon" href="/favicon.png" />
@@ -251,7 +251,7 @@
 
 
 
-                <span class="article-time--reading">읽는 시간 4분</span>
+                <span class="article-time--reading">읽는 시간 5분</span>
             </div>
 
     </footer>
@@ -314,6 +314,7 @@
 <h2 id="틀린-답을-수정할-곳-찾기">틀린 답을 수정할 곳 찾기</h2>
 <p>둘째 쪽이 검색 결과에 없었다면 문서 분할이나 검색 경로부터 봅니다. 정정란까지 모델에 전달됐는데도 첫 날짜를 골랐다면 우선순위 규칙이나 출력 판정을 봅니다. 원본에 장소가 없다면 모델 변경보다 ‘미확정’을 표시하는 화면이 필요한 경우입니다. 로컬 모델 선택에서도 속도와 메모리 외에 이 세 실패가 얼마나 자주 생기는지 따로 봅니다. 생성 문서나 이미지를 입력으로 받는 경우에는 내용 추출과 출처·이용 조건 확인도 별개의 작업입니다.</p>
 <p><strong>검색 결과에는 정정란이 있는데 모델이 받은 입력에서는 잘렸다면 어떨까요?</strong> Fareed Khan의 문헌 질의 실험에서는 관련 초록을 찾고도 뒷부분이 모델에 전달되지 않았습니다. 같은 질문 1,000개와 같은 검색 결과에서 초록마다 전달하는 한도만 1,100자에서 3,000자로 바꾸자 정확도가 67.9%에서 82.4%로 올랐습니다. 문서 B도 검색 결과의 페이지 번호만 기록하면 두 번째 쪽을 ‘찾았다’고 셉니다. 실제로 모델에 건넨 텍스트에 ‘4월 4일로 변경합니다’까지 남았는지 보면, 검색은 성공했지만 입력을 만드는 단계에서 정답을 잃은 경우를 가려낼 수 있습니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/fareed-khan-abstract-truncation.png" aria-label="왼쪽은 문서당 1,100~4,000자를 전달했을 때의 정답률, 오른쪽은 초록 길이 분포 위에 표시한 1,100자와 3,000자의 절단 위치 · 원본 크기로 보기"><img src="/img/development-notes/fareed-khan-abstract-truncation.png" alt="왼쪽은 문서당 1,100~4,000자를 전달했을 때의 정답률, 오른쪽은 초록 길이 분포 위에 표시한 1,100자와 3,000자의 절단 위치" width="1309" height="444" loading="lazy" decoding="async"></a><figcaption>Fareed Khan이 공개한 실험 저장소의 그림입니다. 왼쪽에서 같은 질문 1,000개의 정답률은 초록당 3,000자와 4,000자에서 모두 82.4%입니다. 오른쪽에서 1,100자의 빨간 선은 초록 길이 분포의 봉우리보다 왼쪽에 있습니다. 3,000자는 이 표본에서 추가 개선이 멈춘 지점이므로 공연 안내문의 적정 길이는 그 자료로 따로 재야 합니다. <a href="https://github.com/FareedKhan-dev/agentic-knowledge-graph/blob/b825aa7eecaab6ee9025da473db63a7a48b73aa4/figures/truncation_effect.png">저자의 실험 도표</a> · <a href="/img/development-notes/fareed-khan-rag-MIT.txt">MIT 라이선스</a></figcaption></figure>
 <p>Khan은 글 말미에 출처를 찾아가는 경로와 답의 정확성을 다시 비교합니다. 그의 실험에서는 경로가 확인됐다는 사실만으로 이미 생성된 답의 정오를 가려내지 못했습니다. 공연 안내에서도 ‘정정 공지를 인용했다’와 ‘그 공지가 지정한 날짜를 반환했다’를 따로 채점해야 하는 이유입니다.</p>
 <h2 id="함께-읽은-글">함께 읽은 글</h2>
 <details class="reading-references"><summary>참고 링크 9개 보기</summary>

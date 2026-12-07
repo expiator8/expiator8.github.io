@@ -33,6 +33,10 @@ NestJS에서는 가드가 인터셉터와 파이프보다 앞서 실행됩니다
 
 예약이 확정된 뒤 달력 서비스와 안내 메일이 반응한다고 합시다. 메일 발송 실패로 사용자에게 예약 자체가 실패했다고 응답하면, 사용자는 이미 만든 예약을 다시 요청할 수 있습니다. 반대로 예약 사실을 누락 없이 전달해야 한다면 저장 성공과 알림 발행 사이에서 프로세스가 종료되는 경우를 처리해야 합니다. 요청 안에서 다른 서비스를 호출할지, 저장한 사건을 나중에 전달할지는 **현 시점에 확정해야 할 결과**로 결정합니다. 추적 ID는 각 경로의 상황을 연결하고, 예약 식별자는 어느 예약의 후속 작업인지를 구분합니다.
 
+![Jaeger에서 주문 요청 하나를 펼친 화면. order-service의 outbox-write 아래로 kafka-connect와 shipment-service의 작업이 시간순으로 이어진다.](/img/development-notes/debezium-jaeger.webp)
+
+*Debezium의 Quarkus 주문 예제를 Jaeger로 추적한 실제 화면입니다. 위쪽 `order-service`의 요청 구간이 끝난 뒤에도 오른쪽에는 배송을 처리하는 `shipment-service`의 막대가 이어집니다. 예약 API에서도 응답 시간과 후속 알림의 완료 시간을 이렇게 나눠 보면 어느 쪽이 늦었는지 알 수 있습니다. [Debezium 예제의 추적 화면](https://github.com/debezium/debezium-examples/blob/c0588b594e9b28d3300073e881a6717be18b7e2f/outbox/jaeger.png) · [Apache 2.0](/img/development-notes/debezium-Apache-2.0.txt)*
+
 ## 함께 읽은 글
 
 - **수명주기와 접근 판단**  [미들웨어·가드·인터셉터의 차이](https://medium.com/@parasbhatiwal/middleware-guards-and-interceptors-in-nestjs-do-we-really-need-all-three-f06e981cb9cc) · [가드의 판단 순서와 비용](https://medium.com/@connect.hashblock/10-nestjs-guard-patterns-that-boost-performance-07982ec0739d) · [라우트와 입력에 붙이는 데코레이터 · 미리보기](https://medium.com/@priyansu011/10-nestjs-decorators-youll-use-every-day-and-why-they-re-awesome-663b1536a7e8)

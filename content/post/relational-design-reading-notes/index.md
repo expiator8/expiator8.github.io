@@ -40,6 +40,10 @@ CREATE UNIQUE INDEX loans_one_active_per_copy
 
 현재 대출자를 찾는 조건은 `copy_id = … AND returned_at IS NULL`이어서 위 인덱스와 맞습니다. 한 독자의 과거 대출 내역을 최근순으로 보는 화면은 다른 질문입니다. 이때 읽는 행 수와 정렬 비용을 `EXPLAIN (ANALYZE, BUFFERS)`를 붙인 SELECT로 확인합니다. 실제 데이터 분포에서 시간이 많이 든다면 대출자와 대출 시각을 대상으로 한 인덱스를 검토합니다. 실물별 유일성을 보장한다는 사실만으로 독자별 이력 조회도 빨라지지는 않습니다. [PostgreSQL 실행 계획 읽기](https://www.postgresql.org/docs/current/using-explain.html)
 
+![실행 계획 두 개. 실물 17의 현재 대출은 부분 인덱스 탐색을 쓰고, 독자 17의 대출 이력은 테이블을 순차 탐색한 뒤 대출일로 정렬한다.](/img/development-notes/psql-library-plans.png)
+
+*PostgreSQL 16.14에 반납 이력 3만 행과 현재 대출 한 행을 넣고 통계를 갱신한 뒤 실행한 EXPLAIN 결과입니다. 위쪽의 Index Cond에는 실물 번호가 보입니다. 독자 번호용 인덱스가 없는 아래쪽에서는 Seq Scan의 Filter로 독자를 고르고, 남은 행을 Sort에서 정렬합니다. [PostgreSQL의 실행 계획 해설](https://www.postgresql.org/docs/16/using-explain.html)*
+
 ## 창구와 통계 담당자가 같은 이력을 읽을 때
 
 이력을 볼 때는 시각의 의미도 따져야 합니다. Vinod Pal은 소급 입력한 수수료와 이미 지급한 급여가 서로 들어맞지 않는 사례를 듭니다. 도서관에서도 월요일에 반납한 책을 수요일에 뒤늦게 등록하면 월요일이 실제 반납일입니다. 화요일에 왜 연체 안내가 발송됐는지까지 설명해야 한다면, 반납 사실을 시스템에 등록한 수요일이라는 정보도 보존해야 합니다.

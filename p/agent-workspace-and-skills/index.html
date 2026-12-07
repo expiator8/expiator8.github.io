@@ -10,7 +10,7 @@
 <meta property='og:description' content="자료 보관, 재사용할 절차, 도구 호출을 나누어 에이전트가 실제로 다룰 대상을 명확히 합니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/agent-workspace-and-skills/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-08-26T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T12:13:38+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-08-26T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T13:04:26+09:00'/>
 <meta name="twitter:title" content="코딩 에이전트를 위한 작업 폴더와 스킬 설계">
 <meta name="twitter:description" content="자료 보관, 재사용할 절차, 도구 호출을 나누어 에이전트가 실제로 다룰 대상을 명확히 합니다.">
     <link rel="shortcut icon" href="/favicon.png" />
@@ -297,6 +297,7 @@
 </tbody>
 </table></div>
 <p>9월호 입력 목록에는 <code>hours = sources/hours-r2.md</code>를 적는다. 발행일과 적용일이 다를 때도 8월 방문자용 문서를 만들면 옛 시간표를 지정할 수 있다. 스킬에는 달마다 바뀌는 ‘18시’를 넣을 이유가 없다. ‘대상 호의 목록에서 시간표를 읽고, 요일과 시간을 옮긴 뒤 원문의 같은 줄과 대조한다’가 다음 호에도 쓸 수 있는 절차다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/tolaria-markdown-properties.png" aria-label="Tolaria에서 연 마크다운 파일의 머리말. Published 상태와 날짜 아래 Readings 항목에 참고 자료 두 개가 파일 링크로 적혀 있다. · 원본 크기로 보기"><img src="/img/development-notes/tolaria-markdown-properties.png" alt="Tolaria에서 연 마크다운 파일의 머리말. Published 상태와 날짜 아래 Readings 항목에 참고 자료 두 개가 파일 링크로 적혀 있다." width="1632" height="974" loading="lazy" decoding="async"></a><figcaption>Tolaria의 공식 사용 화면에서는 <code>Status</code>, <code>Date</code>, <code>Readings</code>가 파일 맨 앞에 적혀 있다. 사람과 에이전트가 같은 파일을 읽으면 게시 상태와 참고한 문서 두 개를 함께 볼 수 있다. 전시 안내문에는 이와 별도로 ‘언제부터 적용하는 시간표인가’가 필요하다. 화면의 게시 날짜만으로는 그 답을 알 수 없다. <a href="https://github.com/refactoringhq/tolaria/blob/ed3ded4714cdc597b1a893354c2c5dc3e490abcd/site/public/landing/yaml%20frontmatter.png">Tolaria 원본 화면</a> · <a href="/img/development-notes/tolaria-AGPL-3.0.txt">AGPL 3.0 라이선스</a></figcaption></figure>
 <h2 id="사진-한-장이-빠졌을-때-어디까지-만들까">사진 한 장이 빠졌을 때 어디까지 만들까</h2>
 <p>시간표와 사진 12번을 받아 작업을 시작한다. 먼저 대상 호와 시간표의 적용 기간이 겹치는지 보고, 본문에 ‘수요일은 오후 6시에 문을 닫습니다’라고 쓴다. 사진 목록에서 12번의 설명은 찾았지만 필수 표기인 촬영자명이 비어 있다면, 시간표까지 완성한 초안을 남기고 사진은 보류한다. 검토자에게는 ‘9월호 사진 12번의 촬영자명 필요’라는 한 건의 질문이 생긴다. 정답을 모른 채 작가 이름을 추측한 문장은 발행본에 들어가지 않는다.</p>
 <p>담당자가 사진 목록을 보충한 뒤 같은 입력으로 다시 만든다. 출력에 새 안내문을 덧붙이면 시간표가 두 번 들어간다. 해당 호의 생성 구역을 통째로 다시 작성하거나, 사람의 편집이 필요한 인사말을 별도 파일로 분리해 마지막에 합친다. 검수할 때는 수요일 시간이 한 번만 나오는지, 사진 바로 아래에 입력 목록의 촬영자명이 붙는지, 8월호 결과가 그대로인지 세 군데를 본다.</p>

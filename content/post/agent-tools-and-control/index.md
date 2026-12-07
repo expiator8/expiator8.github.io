@@ -21,6 +21,10 @@ tags: [개발 노트]
 
 왜 지문까지 필요할까요? 첫 실행이 멈춘 사이 같은 이름의 사진을 다른 사람이 넣었을 수 있기 때문입니다. 확인 뒤에 파일을 바꾸는 짧은 틈에도 다른 프로세스가 쓸 수 있다면 단순한 사전 검사만으로는 부족합니다. 이 예에서는 전용 작업 폴더와 단일 실행기를 씁니다. 공동 폴더라면 다른 쓰기와 충돌하지 않도록 원자적인 변경 방식과 별도의 소유권 확인이 필요합니다.
 
+![MCP Inspector의 Tools 탭. echo 도구에 ping을 전달해 Echo: ping을 받았으며 History에 tools/list 다음 tools/call이 보인다.](/img/development-notes/mcp-inspector-echo.png)
+
+*공식 MCP Inspector의 시연 화면입니다. 가운데 목록은 호출할 수 있는 도구를, 오른쪽은 실제로 입력한 `ping`과 반환된 `Echo: ping`을 보여 줍니다. 아래 History에서는 목록 조회와 호출 순서도 확인할 수 있습니다. 파일 작업에서도 같은 순서로 요청과 반환을 추적할 수 있지만, 디스크에 남은 결과는 파일을 다시 읽어 확인해야 합니다. [공식 README의 시연](https://github.com/modelcontextprotocol/inspector/blob/0.16.0/README.md) · [MIT 라이선스](/img/development-notes/mcp-inspector-MIT.txt)*
+
 ## 컨테이너가 감춰 주지 않는 것
 
 모델이 폴더를 열어 보는 동안에는 원본을 읽기 전용으로 마운트할 수 있습니다. 결과를 보여 주는 데는 이름 대응표를 쓸 작은 출력 폴더만 있으면 됩니다. 실제 변경 단계에서 필요한 쓰기 권한은 실행기에만 줍니다. 컨테이너에 원본 디렉터리를 쓰기 가능하게 마운트하면 컨테이너 안에서 한 변경은 호스트의 그 디렉터리에도 반영됩니다. [Docker의 바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/)

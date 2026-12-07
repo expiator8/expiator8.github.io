@@ -21,6 +21,10 @@ git diff --cached -- local-report.json
 
 첫 명령에 파일명이 나오면 Git이 추적하는 파일입니다. 아래 두 명령을 나란히 보면 커밋할 변경과 아직 폴더에만 있는 변경을 구별할 수 있습니다. 편집기에서 추가·수정·삭제 표시의 색을 바꿔도 이 상태는 그대로입니다. [Git status](https://git-scm.com/docs/git-status) · [VS Code 소스 제어](https://code.visualstudio.com/docs/sourcecontrol/overview)
 
+![VS Code의 변경 비교에서 수정 묶음 둘 사이에 각각 스테이징 버튼이 있고 위쪽 버튼에 Stage Block 도움말이 표시된 화면](/img/development-notes/vscode-stage-specific-lines.png)
+
+*Microsoft의 공식 화면입니다. 비교 창 중앙에서 위쪽 더하기 버튼을 누르면 위쪽 변경 묶음만 스테이징합니다. 아래쪽 수정도 작업 폴더에 남아 있으므로, 한 파일이 커밋할 변경과 아직 스테이징하지 않은 변경 양쪽에 나타날 수 있습니다. [VS Code 문서 원본](https://code.visualstudio.com/docs/sourcecontrol/staging-commits#_stage-specific-lines-or-code-blocks) · [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)*
+
 ## 다음 커밋부터 추적을 끝내는 경우
 
 팀이 생성 파일을 공유하지 않기로 했다면 `.gitignore`에 규칙을 적고 `git rm --cached -- local-report.json`으로 해당 경로만 인덱스에서 제거합니다. 현재 폴더의 파일은 남지만, 다음 커밋에는 추적 중이던 파일을 삭제하는 변경이 들어갑니다. 이 커밋을 받는 다른 작업 폴더에는 저장소 버전의 파일 삭제가 반영되므로, 각자 보관해야 하는 파일이라면 적용 전에 사본을 준비합니다. [Git ignore](https://git-scm.com/docs/gitignore) · [Git rm](https://git-scm.com/docs/git-rm)

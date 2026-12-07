@@ -21,6 +21,10 @@ git worktree list
 
 두 폴더는 커밋과 일반 브랜치 참조를 공유합니다. 작업 파일, 인덱스, 현재 체크아웃한 브랜치는 따로 관리합니다. 새 폴더에는 원래 폴더의 추적되지 않은 설정이나 설치된 패키지가 자동 복사되지 않습니다. Python은 프로젝트에서 정한 인터프리터로 가상환경을 만들고 잠금 파일에 따라 복원합니다. Node 프로젝트에서는 `.nvmrc`가 있다면 `nvm use`로 버전을 맞춘 뒤 잠금 파일에 맞게 설치합니다. 개발 폴더의 의존성을 그대로 가리키면 애초에 재현하려던 환경이 달라질 수 있습니다. [Git worktree](https://git-scm.com/docs/git-worktree)
 
+![VS Code 소스 제어의 Repositories 목록. travel-blog 저장소의 main 행 바로 아래에 signin-experience 작업 트리와 그 브랜치가 따로 보인다.](/img/development-notes/vscode-worktree-repositories.png)
+
+*Microsoft의 VS Code 문서 화면입니다. 위 행을 선택하자 커밋 입력란에도 `main`이 표시됩니다. 핫픽스를 담기 전에는 아래 작업 트리를 선택하고 그 브랜치 이름이 입력란과 맞는지 확인합니다. [VS Code 원본 화면과 사용법](https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees) · [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/)*
+
 ## 수정이 끝나는 조건을 정합니다
 
 재현 입력을 작게 하나 고릅니다. 예를 들어 화면에 ‘2026-01-09’로 보여야 하는 날짜가 한 자리 월과 일에서도 제대로 나오는지 확인합니다. 팀원이나 코딩 에이전트에게 위임할 때도 기준 태그, 이 입력, 기대 출력, 실행할 검사를 함께 넘깁니다. 작업을 이어받을 때는 대화 기록과 별도로 실제 브랜치와 변경 파일을 확인합니다.

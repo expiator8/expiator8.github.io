@@ -10,7 +10,7 @@
 <meta property='og:description' content="디자인 규칙, 화면 피드백, 평가 입력을 공유해 같은 템플릿으로 수렴하는 문제를 살펴봅니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/designing-ai-assisted-interfaces/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-11-18T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T12:13:38+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-11-18T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T13:04:26+09:00'/>
 <meta name="twitter:title" content="AI로 만든 화면에 제품의 사용 맥락을 남기는 방법">
 <meta name="twitter:description" content="디자인 규칙, 화면 피드백, 평가 입력을 공유해 같은 템플릿으로 수렴하는 문제를 살펴봅니다.">
     <link rel="shortcut icon" href="/favicon.png" />
@@ -304,6 +304,7 @@
 <h2 id="디자인-검토를-상태-전환으로-해봅니다">디자인 검토를 상태 전환으로 해봅니다</h2>
 <p>10시 8분의 마지막 측정을 넣고 화면 시계를 10시 9분 59초에서 10시 10분으로 넘깁니다. 새 응답이 없어도 지연 문구가 나타나야 합니다. 다음 요청을 실패시켜 재시도 동작을 확인하고, 재시도에서 10시 10분의 새 값을 받은 뒤 뒤늦은 10시 7분 응답을 전달합니다. 마지막 화면은 새 측정값을 유지해야 합니다.</p>
 <p>Developer Awam은 매장용 앱에서 영수증 전송에 실패하면 프린터 연결 상태와 재시도 동작을 함께 보여 주고 키보드 포커스도 확인합니다. 온실에서는 “오류” 한 단어 대신 “센서 응답 없음 · 10:08 마지막 측정”을 보여 주고 버튼에 “센서에 다시 요청”이라고 씁니다. 키보드만으로 이 버튼을 찾아 실행한 뒤 새 측정이 올 때까지 마지막 값이 유지되는지도 검토합니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/sensor-keyboard-retry.png" aria-label="센서 응답 없음 안내, 10시 8분의 마지막 측정 21.4도와 재시도 버튼에 남은 키보드 포커스 · 원본 크기로 보기"><img src="/img/development-notes/sensor-keyboard-retry.png" alt="센서 응답 없음 안내, 10시 8분의 마지막 측정 21.4도와 재시도 버튼에 남은 키보드 포커스" width="1326" height="870" loading="lazy" decoding="async"></a><figcaption>예제 센서에 Tab과 Enter로 다시 요청한 뒤 서버가 503을 돌려주는 상황을 직접 재현했습니다. 파란 테두리는 키보드 초점입니다. 화면 시계는 10시 10분이지만 그래프는 마지막 측정이 도착한 10시 8분에서 끝납니다. <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">W3C의 키보드 초점 표시 해설</a></figcaption></figure>
 <p>시안 한 장에서는 늦게 도착한 응답과 최신 측정이 서로 다를 수 있다는 문제가 보이지 않습니다. 디자인 파일에 이 순서와 기대 문구를 함께 남기면 디자이너, 구현자, 생성 도구가 같은 실패 장면을 다시 구성할 수 있습니다.</p>
 <h2 id="함께-읽은-글">함께 읽은 글</h2>
 <details class="reading-references"><summary>참고 링크 10개 보기</summary>

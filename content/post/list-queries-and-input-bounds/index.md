@@ -32,4 +32,8 @@ for book in books:
 
 QuerySet은 보통 실제 순회할 때 평가됩니다. 조회식을 만드는 한 줄만 감싸서 시간을 재면 템플릿이나 직렬화기가 각 행의 관계를 읽으며 낸 쿼리를 놓칩니다. Django의 `assertNumQueries`나 `CaptureQueriesContext` 안에서 목록 전체를 순회하고 출력 필드를 읽습니다. 같은 데이터 모양에서 책을 1권에서 20권으로 늘렸을 때 쿼리 수가 따라 늘어나는지가 좋은 단서입니다. 관리자 목록의 계산 열에도 같은 방법을 쓸 수 있습니다. [Django 쿼리 수 검사](https://docs.djangoproject.com/en/5.2/topics/testing/tools/#django.test.TransactionTestCase.assertNumQueries)
 
+![도서를 1·5·10·20권 읽을 때 개별 관계 조회는 3·11·21·41회, JOIN과 서평 수 집계를 결합한 조회는 모든 표본에서 1회를 기록한 그래프와 표](/img/development-notes/django-related-query-counts.png)
+
+*Django 5.2와 SQLite로 두 조회를 직접 실행해 재현한 결과입니다. 목록 쿼리 한 번에 출판사 조회와 서평 수 조회가 책마다 한 번씩 더해져 20권에서 41회가 됩니다. 같은 값을 JOIN과 집계로 읽으면 한 번입니다. 세로축의 단위는 실행한 SQL 문장의 수입니다.*
+
 쿼리 수가 일정해도 응답 하나가 모든 책과 서평을 메모리에 올리면 느릴 수 있습니다. 목록 크기의 상한을 API 입력에서 검사하고 그 제한을 실제 조회에도 전달합니다. 예를 들어 FastAPI에서는 `limit: Annotated[int, Query(ge=1, le=50)] = 20`으로 1~50의 정수를 받도록 선언할 수 있습니다. 이 경우 기본 검증에서 0이나 51은 요청 오류가 되고, 생략하면 조회 코드가 20을 받습니다. [FastAPI 숫자 범위 검증](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/)

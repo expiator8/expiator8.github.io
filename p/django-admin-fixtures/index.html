@@ -10,11 +10,12 @@
 <meta property='og:description' content="도서 목록으로 관계 필드, 관리자 검색, 개발 픽스처가 맞물리는 지점을 확인합니다.">
 <meta property='og:url' content='https://expiator8.github.io/p/django-admin-fixtures/'>
 <meta property='og:site_name' content='Markdown 파일 정리하기'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="Django"><meta property='article:published_time' content='2026-11-19T12:00:00+09:00'/><meta property='article:modified_time' content='2026-11-19T12:00:00+09:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="Django"><meta property='article:published_time' content='2026-11-19T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-07T13:04:26+09:00'/>
 <meta name="twitter:title" content="Django 관리자 검색을 작은 데이터로 검증하기">
 <meta name="twitter:description" content="도서 목록으로 관계 필드, 관리자 검색, 개발 픽스처가 맞물리는 지점을 확인합니다.">
     <link rel="shortcut icon" href="/favicon.png" />
 
+    <link rel="stylesheet" href="/scss/reading-notes.css">
     </head>
     <body class="
     article-page
@@ -259,7 +260,7 @@
 
 </header>
 
-    <section class="article-content">
+    <section class="article-content reading-notes">
 <p>사서가 저자 이름으로 책을 찾고 제목을 확인하는 화면을 만든다고 가정해 봅니다. 관리자 목록에 저자 열을 추가해도 저자 이름을 검색할 수 있는 것은 아닙니다. 어떤 값을 저장할지, 어떤 열을 표시할지, 입력한 문자열을 어떻게 비교할지는 각각 따로 결정합니다.</p>
 <h2 id="표시할-값과-찾을-값을-따로-선언하기">표시할 값과 찾을 값을 따로 선언하기</h2>
 <p>다음 예시는 <code>Book</code>에 <code>title</code> 필드와 <code>Author</code>를 가리키는 <code>author</code> 외래 키가 있고, 저자가 <code>name</code> 필드를 가진 모델을 전제로 합니다.</p>
@@ -281,6 +282,7 @@ class BookAdmin(admin.ModelAdmin):
 <pre><code class="language-sh">python manage.py dumpdata catalog.Author catalog.Book --indent 2 -o reading-room.json
 python manage.py loaddata reading-room.json
 </code></pre>
+<figure class="reading-figure"><a href="/img/development-notes/django-admin-author-search.png" aria-label="Django 관리자에서 한여름을 검색하자 전체 세 권 중 제목이 다른 두 권이 같은 저자로 표시된 목록 · 원본 크기로 보기"><img src="/img/development-notes/django-admin-author-search.png" alt="Django 관리자에서 한여름을 검색하자 전체 세 권 중 제목이 다른 두 권이 같은 저자로 표시된 목록" width="992" height="462" loading="lazy" decoding="async"></a><figcaption>Django 5.2 관리자에서 예제 도서 세 권으로 직접 재현한 검색 결과입니다. 검색어 ‘한여름’은 두 제목에 모두 없지만 저자 열에는 두 번 나옵니다. 따라서 제목 검색만으로는 이 화면을 만들 수 없습니다. <a href="https://docs.djangoproject.com/en/5.2/ref/contrib/admin/#django.contrib.admin.ModelAdmin.search_fields">Django 관리자 검색 설정</a> · <a href="/img/development-notes/django-admin-BSD.txt">Django Software Foundation 및 기여자, BSD 3-Clause</a></figcaption></figure>
 <p>외래 키가 가리키는 저자도 함께 담아야 새 DB에서 관계를 복원할 수 있습니다. <code>loaddata</code>는 픽스처 값을 그대로 저장하므로 모델의 사용자 정의 <code>save()</code>가 평소에 채우던 필드도 확인합니다. 전체 DB를 내보내면 검색 재현에 필요 없는 사용자·권한까지 섞일 수 있습니다. 마이그레이션으로 자동 생성되는 권한과 콘텐츠 타입의 기본 키도 환경마다 달라질 수 있습니다. 모델 두 개로 좁힌 예시는 검색 동작이 바뀐 것인지 초기 데이터가 달라진 것인지를 구별하기 쉽습니다. <a href="https://docs.djangoproject.com/en/5.2/topics/db/fixtures/">Django 픽스처</a></p>
 </section>
 
