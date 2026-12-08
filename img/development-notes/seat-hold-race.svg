@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="462" viewBox="0 0 720 462" role="img" aria-labelledby="title desc">
+<title id="title">A12의 상태를 언제 검사할까?</title><desc id="desc">두 요청이 모두 빈 좌석을 읽었다. 저장할 때 조건을 검사하면 나중에 쓴 H2는 0행을 변경한다.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="462" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 37</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">A12의 상태를 언제 검사할까?</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<rect x="26" y="96" width="325" height="340" rx="16" fill="#ffffff"/>
+<rect x="26" y="96" width="325" height="52" rx="12" fill="#ffead6"/>
+<text x="188" y="130" font-size="23" font-weight="800" fill="#a04416" text-anchor="middle">읽을 때만 검사</text>
+<path d="M51 182 L51 247" stroke="#dbe5ee" stroke-width="3" fill="none"/>
+<circle cx="51" cy="182" r="7" fill="#172f43"/>
+<text x="72" y="189" font-size="20" font-weight="600" fill="#172f43" text-anchor="start">H1 · H2 모두 빈자리 확인</text>
+<path d="M51 247 L51 312" stroke="#dbe5ee" stroke-width="3" fill="none"/>
+<circle cx="51" cy="247" r="7" fill="#172f43"/>
+<text x="72" y="254" font-size="20" font-weight="600" fill="#172f43" text-anchor="start">H1 저장</text>
+<rect x="204" y="228" width="129" height="38" rx="18" fill="#deeaff"/>
+<text x="268" y="254" font-size="19" font-weight="700" fill="#265caa" text-anchor="middle">1행 · 성공</text>
+<circle cx="51" cy="312" r="7" fill="#172f43"/>
+<text x="72" y="319" font-size="20" font-weight="600" fill="#172f43" text-anchor="start">H2 저장</text>
+<rect x="204" y="293" width="129" height="38" rx="18" fill="#deeaff"/>
+<text x="268" y="319" font-size="19" font-weight="700" fill="#265caa" text-anchor="middle">1행 · 성공</text>
+<path d="M42 353 L335 353" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="188" y="388" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">두 요청 모두 성공한 횟수</text>
+<text x="188" y="421" font-size="26" font-weight="800" fill="#a04416" text-anchor="middle">100 / 100회</text>
+<rect x="369" y="96" width="325" height="340" rx="16" fill="#ffffff"/>
+<rect x="369" y="96" width="325" height="52" rx="12" fill="#d4f4e9"/>
+<text x="531" y="130" font-size="23" font-weight="800" fill="#007364" text-anchor="middle">쓸 때 다시 검사</text>
+<path d="M394 182 L394 247" stroke="#dbe5ee" stroke-width="3" fill="none"/>
+<circle cx="394" cy="182" r="7" fill="#172f43"/>
+<text x="415" y="189" font-size="20" font-weight="600" fill="#172f43" text-anchor="start">H1 · H2 모두 빈자리 확인</text>
+<path d="M394 247 L394 312" stroke="#dbe5ee" stroke-width="3" fill="none"/>
+<circle cx="394" cy="247" r="7" fill="#172f43"/>
+<text x="415" y="254" font-size="20" font-weight="600" fill="#172f43" text-anchor="start">H1 저장</text>
+<rect x="547" y="228" width="129" height="38" rx="18" fill="#deeaff"/>
+<text x="611" y="254" font-size="19" font-weight="700" fill="#265caa" text-anchor="middle">1행 · 성공</text>
+<circle cx="394" cy="312" r="7" fill="#172f43"/>
+<text x="415" y="319" font-size="20" font-weight="600" fill="#172f43" text-anchor="start">H2 저장</text>
+<rect x="547" y="293" width="129" height="38" rx="18" fill="#eaf0f6"/>
+<text x="611" y="319" font-size="19" font-weight="700" fill="#476177" text-anchor="middle">0행 · 거절</text>
+<path d="M385 353 L678 353" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="531" y="388" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">두 요청 모두 성공한 횟수</text>
+<text x="531" y="421" font-size="26" font-weight="800" fill="#007364" text-anchor="middle">0 / 100회</text>
+</g>
+</svg>
