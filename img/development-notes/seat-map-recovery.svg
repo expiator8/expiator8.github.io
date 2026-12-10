@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="492" viewBox="0 0 720 492" role="img" aria-labelledby="title desc">
+<title id="title">42번이 빠졌을 때 B07은 어떻게 될까?</title><desc id="desc">중복을 무시하고 번호가 비면 전체 좌석표를 조회한다. 뒤늦은 42번은 이미 반영되어 있다.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="492" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 38</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">42번이 빠졌을 때 B07은 어떻게 될까?</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="84" y="115" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">수신</text>
+<text x="266" y="115" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">처리</text>
+<text x="477" y="115" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">A12</text>
+<text x="621" y="115" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">B07</text>
+<path d="M84 157 L84 223" stroke="#b3c5d5" stroke-width="3" fill="none"/>
+<circle cx="84" cy="157" r="23" fill="#172f43"/>
+<text x="84" y="164" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">40</text>
+<text x="267" y="165" font-size="21" font-weight="700" fill="#172f43" text-anchor="middle">초기 좌석표</text>
+<rect x="418" y="136" width="118" height="42" rx="12" fill="#d4f4e9"/>
+<text x="477" y="164" font-size="20" font-weight="700" fill="#007364" text-anchor="middle">빈자리</text>
+<rect x="562" y="136" width="118" height="42" rx="12" fill="#ffead6"/>
+<text x="621" y="164" font-size="20" font-weight="700" fill="#a04416" text-anchor="middle">선점</text>
+<path d="M84 223 L84 289" stroke="#b3c5d5" stroke-width="3" fill="none"/>
+<circle cx="84" cy="223" r="23" fill="#172f43"/>
+<text x="84" y="230" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">41</text>
+<text x="267" y="231" font-size="21" font-weight="700" fill="#172f43" text-anchor="middle">다음 번호 반영</text>
+<rect x="418" y="202" width="118" height="42" rx="12" fill="#ffead6"/>
+<text x="477" y="230" font-size="20" font-weight="700" fill="#a04416" text-anchor="middle">선점</text>
+<rect x="562" y="202" width="118" height="42" rx="12" fill="#ffead6"/>
+<text x="621" y="230" font-size="20" font-weight="700" fill="#a04416" text-anchor="middle">선점</text>
+<path d="M84 289 L84 355" stroke="#b3c5d5" stroke-width="3" fill="none"/>
+<circle cx="84" cy="289" r="23" fill="#476177"/>
+<text x="84" y="296" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">41</text>
+<text x="267" y="297" font-size="21" font-weight="700" fill="#172f43" text-anchor="middle">중복 무시</text>
+<rect x="418" y="268" width="118" height="42" rx="12" fill="#ffead6"/>
+<text x="477" y="296" font-size="20" font-weight="700" fill="#a04416" text-anchor="middle">선점</text>
+<rect x="562" y="268" width="118" height="42" rx="12" fill="#ffead6"/>
+<text x="621" y="296" font-size="20" font-weight="700" fill="#a04416" text-anchor="middle">선점</text>
+<rect x="24" y="324" width="672" height="62" rx="12" fill="#d4f4e9"/>
+<path d="M84 355 L84 421" stroke="#b3c5d5" stroke-width="3" fill="none"/>
+<circle cx="84" cy="355" r="23" fill="#007364"/>
+<text x="84" y="362" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">43</text>
+<text x="267" y="363" font-size="21" font-weight="700" fill="#007364" text-anchor="middle">전체 다시 읽기</text>
+<rect x="418" y="334" width="118" height="42" rx="12" fill="#172f43"/>
+<text x="477" y="362" font-size="20" font-weight="700" fill="white" text-anchor="middle">판매</text>
+<rect x="562" y="334" width="118" height="42" rx="12" fill="white"/>
+<text x="621" y="362" font-size="20" font-weight="700" fill="#007364" text-anchor="middle">빈자리</text>
+<circle cx="84" cy="421" r="23" fill="#476177"/>
+<text x="84" y="428" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">42</text>
+<text x="267" y="429" font-size="21" font-weight="700" fill="#172f43" text-anchor="middle">이전 번호 무시</text>
+<rect x="418" y="400" width="118" height="42" rx="12" fill="#172f43"/>
+<text x="477" y="428" font-size="20" font-weight="700" fill="white" text-anchor="middle">판매</text>
+<rect x="562" y="400" width="118" height="42" rx="12" fill="#d4f4e9"/>
+<text x="621" y="428" font-size="20" font-weight="700" fill="#007364" text-anchor="middle">빈자리</text>
+<path d="M26 457 L694 457" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+</g>
+</svg>
