@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="가상의 예매 문의를 요청 번호, 선점 번호, 좌석 순으로 추적하고 같은 오류가 두 번 울리는 이유를 살폈습니다.">
+<title>결제 응답이 끊긴 뒤, 로그 일곱 줄로 어디까지 알 수 있을까?</title>
+
+<link rel='canonical' href='https://expiator8.github.io/p/booking-log-trace/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="결제 응답이 끊긴 뒤, 로그 일곱 줄로 어디까지 알 수 있을까?">
+<meta property='og:description' content="가상의 예매 문의를 요청 번호, 선점 번호, 좌석 순으로 추적하고 같은 오류가 두 번 울리는 이유를 살폈습니다.">
+<meta property='og:url' content='https://expiator8.github.io/p/booking-log-trace/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property="article:tag" content="개발 노트"><meta property='article:published_time' content='2026-12-12T12:00:00+09:00'/><meta property='article:modified_time' content='2026-12-14T12:00:00+09:00'/>
+<meta name="twitter:title" content="결제 응답이 끊긴 뒤, 로그 일곱 줄로 어디까지 알 수 있을까?">
+<meta name="twitter:description" content="가상의 예매 문의를 요청 번호, 선점 번호, 좌석 순으로 추적하고 같은 오류가 두 번 울리는 이유를 살폈습니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    <link rel="stylesheet" href="/scss/reading-notes.css">
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#%EA%B2%80%EC%83%89-%EB%B2%94%EC%9C%84%EB%A5%BC-%EC%84%B8-%EB%B2%88-%EB%B0%94%EA%BF%A8%EB%8B%A4">검색 범위를 세 번 바꿨다</a></li>
+<li><a href="#%EC%98%88%EC%99%B8-%EC%9D%B4%EB%A6%84%EC%9C%BC%EB%A1%9C-%EA%B2%BD%EB%B3%B4%EB%A5%BC-%EC%A0%95%ED%95%98%EC%A7%80-%EC%95%8A%EC%9D%80-%EC%9D%B4%EC%9C%A0">예외 이름으로 경보를 정하지 않은 이유</a></li>
+<li><a href="#%EC%88%98%EC%A7%91-%EA%B2%BD%EB%A1%9C%EC%99%80-%EA%B2%BD%EB%B3%B4-%EA%B8%B0%EC%A4%80%EC%9D%84-%EB%94%B0%EB%A1%9C-%EC%84%A4%EA%B3%84%ED%96%88%EB%8B%A4">수집 경로와 경보 기준을 따로 설계했다</a></li>
+<li><a href="#%EC%9E%AC%ED%98%84%ED%95%9C-%EA%B2%B0%EA%B3%BC%EB%A5%BC-%EB%AC%B8%EC%9D%98-%EB%8B%B5%EB%B3%80%EC%9C%BC%EB%A1%9C-%EB%B0%94%EA%BE%B8%EA%B8%B0">재현한 결과를 문의 답변으로 바꾸기</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+
+    <header class="article-category"><a href="/categories/software/">Software</a></header>
+
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/booking-log-trace/">결제 응답이 끊긴 뒤, 로그 일곱 줄로 어디까지 알 수 있을까?</a>
+        </h2>
+
+
+        <h3 class="article-subtitle">
+            가상의 예매 문의를 요청 번호, 선점 번호, 좌석 순으로 추적하고 같은 오류가 두 번 울리는 이유를 살폈습니다.
+        </h3>
+
+    </div>
+
+
+
+
+
+    <footer class="article-time">
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-12-12T12:00:00+09:00">Dec 12, 2026</time>
+            </div>
+
+
+
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <span class="article-time--reading">읽는 시간 5분</span>
+            </div>
+
+    </footer>
+
+
+
+</div>
+
+</header>
+
+    <section class="article-content reading-notes study-notes">
+<nav class="study-series" aria-label="연재 목차"><div><a href="/study/#part-7">실험 노트 40편</a> · 39 / 40</div><strong>예매 시스템 종합 실습</strong><ol><li><a href="/p/seat-hold-race/">좌석 선점</a></li><li><a href="/p/seat-map-recovery/">실시간 좌석표</a></li><li><span aria-current="page">요청 추적</span></li><li><a href="/p/popular-shows-window/">인기 순위</a></li></ol></nav>
+<p>“결제 버튼을 누르고 기다렸는데 시간이 초과됐어요. 다시 들어가니 제 자리가 팔렸습니다.” 이 문의를 받았다고 가정했습니다. 예매 API의 마지막 줄에는 <code>timeout</code>이 찍혀 있습니다. 이 한 줄을 보고 고객에게 다시 결제하라고 안내해도 될까요?</p>
+<p><a href="/p/seat-hold-race/">좌석 선점 실험</a>에서 만료 직후 자리가 넘어가는 상황을 가져왔습니다. 두 API 서버와 두 작업자가 남길 법한 로그 일곱 개를 만들고, 어떤 정보가 있어야 이 질문에 답할 수 있는지 따라가 봤습니다.</p>
+<h2 id="검색-범위를-세-번-바꿨다">검색 범위를 세 번 바꿨다</h2>
+<p>처음에는 요청마다 번호를 붙이면 충분하다고 생각했습니다. 그런데 API에서 기다리던 요청이 끝난 뒤 별도 작업자가 결과를 처리한다면 둘은 요청 번호가 다릅니다. 반대로 회차와 좌석만 검색하면 다른 사람의 예매까지 한데 섞입니다.</p>
+<figure class="reading-figure"><a href="/img/development-notes/booking-log-trace.svg" aria-label="요청 r2에 해당하는 기록은 한 줄, H1 선점 이력은 다섯 줄, 7회차 A12 기록은 일곱 줄이다. 원본 크기로 보기"><img src="/img/development-notes/booking-log-trace.svg" width="720" height="555" alt="요청 r2에 해당하는 기록은 한 줄, H1 선점 이력은 다섯 줄, 7회차 A12 기록은 일곱 줄이다." loading="lazy"></a><figcaption>같은 일곱 건을 세 가지 키로 조회했습니다. 색이 칠해진 칸이 각 검색에서 반환된 기록입니다.</figcaption></figure>
+<div class="reading-table"><table>
+<thead>
+<tr><th>경과 시간</th><th>서버와 요청</th><th>선점</th><th>관찰한 결과</th></tr>
+</thead><tbody>
+<tr><td>0초</td><td>api-1 · r1</td><td>H1</td><td>선점 생성</td></tr>
+<tr><td>299초</td><td>api-2 · r2</td><td>H1</td><td>확정 응답 대기 시간 초과</td></tr>
+<tr><td>300초</td><td>api-1 · r3</td><td>H2</td><td>같은 자리 선점</td></tr>
+<tr><td>301초</td><td>worker-1 · r4</td><td>H1</td><td>유효하지 않은 선점이라 확정 거절</td></tr>
+<tr><td>302초</td><td>worker-2 · r5</td><td>H2</td><td>판매 확정</td></tr>
+<tr><td>305초</td><td>api-2 · r6</td><td>H1</td><td>승인 상태 확인 보류</td></tr>
+<tr><td>312초</td><td>api-1 · r7</td><td>H1</td><td>다시 확인했지만 여전히 보류</td></tr>
+</tbody></table></div>
+<p><code>request_id=r2</code>로는 시간 초과 한 건을 찾았습니다. 그 줄에서 얻은 <code>hold_id=H1</code>으로 바꾸니 재확인 두 건을 포함해 다섯 건이 나왔습니다. 마지막으로 <code>show_id=7</code>과 <code>seat=A12</code>를 함께 조회해 다른 선점 H2의 판매를 확인했습니다.</p>
+<p>여기서 답할 수 있는 범위는 분명합니다. <strong>기록상 A12를 확정한 선점은 H2입니다. H1의 외부 결제가 승인됐는지는 아직 모릅니다.</strong> 실제 응대라면 내부 주문과 결제사 거래 내역을 대조하고, 그 결과를 확인할 때까지 재결제 안내를 보류하겠습니다.</p>
+<h2 id="예외-이름으로-경보를-정하지-않은-이유">예외 이름으로 경보를 정하지 않은 이유</h2>
+<p>자바 컴파일러가 처리나 선언을 요구하는지와, 운영자가 지금 개입해야 하는지는 별개의 판단입니다. 같은 시간 초과라도 뒤에서 결과를 확인하는 중일 수 있고, 확인 수단까지 사라졌을 수도 있습니다.</p>
+<p>이번 예제에서는 선점과 판매가 정상적으로 끝나면 INFO, 시간 초과와 늦은 확정 거절은 WARN으로 뒀습니다. 기한 내 결과 확인에 실패해 따로 살펴봐야 하는 경우는 ERROR로 뒀습니다. 어디서 예외가 났는지와 그 결과 업무가 어떤 상태에 남았는지를 함께 적었습니다.</p>
+<pre><code class="language-json">{
+  "t": 305,
+  "instance": "api-2",
+  "request_id": "r6",
+  "hold_id": "H1",
+  "show_id": 7,
+  "seat": "A12",
+  "event": "reconcile",
+  "outcome": "pending",
+  "level": "ERROR"
+}</code></pre>
+<p>예시의 <code>t</code>는 실험 시작부터 경과한 초입니다. 실제 로그에서는 발생 시각과 수집 시각을 구별하고, 작업자에 넘기는 메시지에도 선점 번호를 포함하겠습니다. 요청 본문을 통째로 출력할 필요 없이 위 필드로 세 가지 조회가 가능했습니다.</p>
+<h2 id="수집-경로와-경보-기준을-따로-설계했다">수집 경로와 경보 기준을 따로 설계했다</h2>
+<p>로컬에서는 Logback으로 콘솔에서 읽기 좋게 출력하고, 운영 환경에서는 같은 필드를 구조화해 수집하는 구성을 그렸습니다. Spring 프로필이 달라도 필드 이름은 유지합니다. 서버마다 파일을 열지 않아도 되도록 Logstash에서 필드를 정리하고 Elasticsearch에 저장한 뒤 Kibana에서 검색하는 흐름입니다.</p>
+<p>예를 들어 Kibana에서 <code>hold_id: "H1" and event: "reconcile"</code>을 조회하면 마지막 두 건이 보여야 합니다. 이 예에서는 두 줄이 같은 분에 속합니다. 오류 한 줄마다 알림을 보내면 두 번 울리지만 확인할 선점은 하나입니다. 로그를 통째로 두 번 넣어 보니 오류 행은 네 줄, 선점 수는 여전히 하나였습니다.</p>
+<p>운영 경보에는 한 단계가 더 필요합니다. 뒤에 해결 기록이 도착하면 그 건을 제외해야 합니다. 그래서 미해결 건수는 주문 상태에서 조회하고, 로그는 해당 주문의 경위를 찾는 데 쓰겠습니다. 이렇게 하면 어제 발생해 오늘까지 남은 건도 확인할 수 있습니다.</p>
+<h2 id="재현한-결과를-문의-답변으로-바꾸기">재현한 결과를 문의 답변으로 바꾸기</h2>
+<p><a href="/p/booking-log-trace/trace.py" download>실험 코드 trace.py</a>를 저장하고 <code>python3 trace.py</code>를 실행하면 조회 결과 1·5·7건과 보류된 선점 수를 확인합니다. 합성 로그를 메모리에서 필터링했습니다. Logback부터 Kibana까지의 연결은 설계안이며 외부 결제나 수집 서버를 사용하지 않았습니다.</p>
+<p>이 시점에 가능한 안내는 “요청하신 선점 번호로 좌석이 확정되지는 않았습니다. 결제 승인 여부는 확인 중입니다”까지입니다. 두 번째 선점자의 정보는 문의 답변에 필요하지 않습니다.</p>
+<p>같은 기록으로도 <a href="/p/alert-window-policy/">오류가 몇 번 발생했는지와 몇 건이 실패했는지</a>는 다른 결과가 나옵니다. 알림을 받을 때는 어느 숫자를 기준으로 삼았는지부터 확인하겠습니다.</p>
+</section>
+
+
+    <footer class="article-footer">
+
+    <section class="article-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C-%EB%85%B8%ED%8A%B8/">개발 노트</a></section>
+
+
+
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+
+</article>
+
+
+
+
+
+
+
+
+
+
+    <script src="https://utteranc.es/client.js"
+        repo="expiator8/expiator8.github.io"
+        issue-term="url"
+
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

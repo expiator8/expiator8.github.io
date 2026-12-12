@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="555" viewBox="0 0 720 555" role="img" aria-labelledby="title desc">
+<title id="title">같은 로그를 세 가지 범위로 찾기</title><desc id="desc">요청 r2는 1건, 선점 H1은 5건, 회차와 좌석 기준으로 7건을 찾았다.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="555" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 39</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">같은 로그를 세 가지 범위로 찾기</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="68" y="117" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">경과</text>
+<text x="161" y="117" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">요청</text>
+<text x="248" y="117" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">선점</text>
+<text x="368" y="117" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">r2</text>
+<text x="486" y="117" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">H1</text>
+<text x="628" y="117" font-size="20" font-weight="600" fill="#476177" text-anchor="middle">7회차 A12</text>
+<rect x="26" y="134" width="668" height="42" rx="6" fill="#fff"/>
+<text x="68" y="162" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">0초</text>
+<text x="161" y="162" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">r1</text>
+<text x="248" y="162" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">H1</text>
+<path d="M362 155 L374 155" stroke="#a6bacd" stroke-width="3" fill="none"/>
+<rect x="444" y="140" width="84" height="30" rx="7" fill="#265caa"/>
+<path d="M478 155 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="586" y="140" width="84" height="30" rx="7" fill="#007364"/>
+<path d="M620 155 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="26" y="180" width="668" height="42" rx="6" fill="#eaf0f6"/>
+<text x="68" y="208" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">299초</text>
+<text x="161" y="208" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">r2</text>
+<text x="248" y="208" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">H1</text>
+<rect x="326" y="186" width="84" height="30" rx="7" fill="#a04416"/>
+<path d="M360 201 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="444" y="186" width="84" height="30" rx="7" fill="#265caa"/>
+<path d="M478 201 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="586" y="186" width="84" height="30" rx="7" fill="#007364"/>
+<path d="M620 201 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="26" y="226" width="668" height="42" rx="6" fill="#fff"/>
+<text x="68" y="254" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">300초</text>
+<text x="161" y="254" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">r3</text>
+<text x="248" y="254" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">H2</text>
+<path d="M362 247 L374 247" stroke="#a6bacd" stroke-width="3" fill="none"/>
+<path d="M480 247 L492 247" stroke="#a6bacd" stroke-width="3" fill="none"/>
+<rect x="586" y="232" width="84" height="30" rx="7" fill="#007364"/>
+<path d="M620 247 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="26" y="272" width="668" height="42" rx="6" fill="#eaf0f6"/>
+<text x="68" y="300" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">301초</text>
+<text x="161" y="300" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">r4</text>
+<text x="248" y="300" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">H1</text>
+<path d="M362 293 L374 293" stroke="#a6bacd" stroke-width="3" fill="none"/>
+<rect x="444" y="278" width="84" height="30" rx="7" fill="#265caa"/>
+<path d="M478 293 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="586" y="278" width="84" height="30" rx="7" fill="#007364"/>
+<path d="M620 293 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="26" y="318" width="668" height="42" rx="6" fill="#fff"/>
+<text x="68" y="346" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">302초</text>
+<text x="161" y="346" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">r5</text>
+<text x="248" y="346" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">H2</text>
+<path d="M362 339 L374 339" stroke="#a6bacd" stroke-width="3" fill="none"/>
+<path d="M480 339 L492 339" stroke="#a6bacd" stroke-width="3" fill="none"/>
+<rect x="586" y="324" width="84" height="30" rx="7" fill="#007364"/>
+<path d="M620 339 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="26" y="364" width="668" height="42" rx="6" fill="#eaf0f6"/>
+<text x="68" y="392" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">305초</text>
+<text x="161" y="392" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">r6</text>
+<text x="248" y="392" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">H1</text>
+<path d="M362 385 L374 385" stroke="#a6bacd" stroke-width="3" fill="none"/>
+<rect x="444" y="370" width="84" height="30" rx="7" fill="#265caa"/>
+<path d="M478 385 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="586" y="370" width="84" height="30" rx="7" fill="#007364"/>
+<path d="M620 385 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="26" y="410" width="668" height="42" rx="6" fill="#fff"/>
+<text x="68" y="438" font-size="18" font-weight="600" fill="#476177" text-anchor="middle">312초</text>
+<text x="161" y="438" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">r7</text>
+<text x="248" y="438" font-size="20" font-weight="600" fill="#172f43" text-anchor="middle">H1</text>
+<path d="M362 431 L374 431" stroke="#a6bacd" stroke-width="3" fill="none"/>
+<rect x="444" y="416" width="84" height="30" rx="7" fill="#265caa"/>
+<path d="M478 431 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<rect x="586" y="416" width="84" height="30" rx="7" fill="#007364"/>
+<path d="M620 431 l6 6 l11 -12" fill="none" stroke="white" stroke-width="3"/>
+<path d="M26 468 L694 468" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="50" y="518" font-size="22" font-weight="600" fill="#172f43" text-anchor="start">검색 결과</text>
+<text x="368" y="518" font-size="25" font-weight="800" fill="#a04416" text-anchor="middle">1건</text>
+<text x="486" y="518" font-size="25" font-weight="800" fill="#265caa" text-anchor="middle">5건</text>
+<text x="628" y="518" font-size="25" font-weight="800" fill="#007364" text-anchor="middle">7건</text>
+</g>
+</svg>
