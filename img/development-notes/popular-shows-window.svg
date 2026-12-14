@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="455" viewBox="0 0 720 455" role="img" aria-labelledby="title desc">
+<title id="title">두 구간의 1위와 합계의 1위</title><desc id="desc">공연 A는 5건, B는 5건, C는 4건과 4건을 합해 8건이다.</desc>
+<g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="720" height="455" rx="0" fill="#f7fafc"/>
+<rect x="26" y="24" width="76" height="32" rx="7" fill="#172f43"/>
+<text x="64" y="47" font-size="17" font-weight="700" fill="white" text-anchor="middle">실험 40</text>
+<text x="117" y="49" font-size="26" font-weight="800" fill="#172f43" text-anchor="start">두 구간의 1위와 합계의 1위</text>
+<path d="M26 76 L694 76" stroke="#dbe5ee" stroke-width="2" fill="none"/>
+<text x="141" y="126" font-size="21" font-weight="700" fill="#172f43" text-anchor="middle">첫 1분</text>
+<rect x="61" y="344" width="40" height="19" rx="3" fill="#265caa"/>
+<rect x="61" y="322" width="40" height="19" rx="3" fill="#265caa"/>
+<rect x="61" y="300" width="40" height="19" rx="3" fill="#265caa"/>
+<rect x="61" y="278" width="40" height="19" rx="3" fill="#265caa"/>
+<rect x="61" y="256" width="40" height="19" rx="3" fill="#265caa"/>
+<text x="81" y="240" font-size="22" font-weight="800" fill="#265caa" text-anchor="middle">5</text>
+<text x="81" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">A</text>
+<text x="141" y="350" font-size="22" font-weight="800" fill="#a05223" text-anchor="middle">0</text>
+<text x="141" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">B</text>
+<rect x="181" y="344" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="181" y="322" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="181" y="300" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="181" y="278" width="40" height="19" rx="3" fill="#007364"/>
+<text x="201" y="262" font-size="22" font-weight="800" fill="#007364" text-anchor="middle">4</text>
+<text x="201" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">C</text>
+<path d="M51 369 L231 369" stroke="#476177" stroke-width="2" fill="none"/>
+<text x="359" y="126" font-size="21" font-weight="700" fill="#172f43" text-anchor="middle">다음 1분</text>
+<text x="299" y="350" font-size="22" font-weight="800" fill="#265caa" text-anchor="middle">0</text>
+<text x="299" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">A</text>
+<rect x="339" y="344" width="40" height="19" rx="3" fill="#a05223"/>
+<rect x="339" y="322" width="40" height="19" rx="3" fill="#a05223"/>
+<rect x="339" y="300" width="40" height="19" rx="3" fill="#a05223"/>
+<rect x="339" y="278" width="40" height="19" rx="3" fill="#a05223"/>
+<rect x="339" y="256" width="40" height="19" rx="3" fill="#a05223"/>
+<text x="359" y="240" font-size="22" font-weight="800" fill="#a05223" text-anchor="middle">5</text>
+<text x="359" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">B</text>
+<rect x="399" y="344" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="399" y="322" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="399" y="300" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="399" y="278" width="40" height="19" rx="3" fill="#007364"/>
+<text x="419" y="262" font-size="22" font-weight="800" fill="#007364" text-anchor="middle">4</text>
+<text x="419" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">C</text>
+<path d="M269 369 L449 369" stroke="#476177" stroke-width="2" fill="none"/>
+<rect x="464" y="88" width="228" height="339" rx="14" fill="#e6f5f0"/>
+<text x="577" y="126" font-size="21" font-weight="700" fill="#172f43" text-anchor="middle">2분 합계</text>
+<rect x="497" y="344" width="40" height="19" rx="3" fill="#265caa"/>
+<rect x="497" y="322" width="40" height="19" rx="3" fill="#265caa"/>
+<rect x="497" y="300" width="40" height="19" rx="3" fill="#265caa"/>
+<rect x="497" y="278" width="40" height="19" rx="3" fill="#265caa"/>
+<rect x="497" y="256" width="40" height="19" rx="3" fill="#265caa"/>
+<text x="517" y="240" font-size="22" font-weight="800" fill="#265caa" text-anchor="middle">5</text>
+<text x="517" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">A</text>
+<rect x="557" y="344" width="40" height="19" rx="3" fill="#a05223"/>
+<rect x="557" y="322" width="40" height="19" rx="3" fill="#a05223"/>
+<rect x="557" y="300" width="40" height="19" rx="3" fill="#a05223"/>
+<rect x="557" y="278" width="40" height="19" rx="3" fill="#a05223"/>
+<rect x="557" y="256" width="40" height="19" rx="3" fill="#a05223"/>
+<text x="577" y="240" font-size="22" font-weight="800" fill="#a05223" text-anchor="middle">5</text>
+<text x="577" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">B</text>
+<rect x="617" y="344" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="617" y="322" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="617" y="300" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="617" y="278" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="617" y="256" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="617" y="234" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="617" y="212" width="40" height="19" rx="3" fill="#007364"/>
+<rect x="617" y="190" width="40" height="19" rx="3" fill="#007364"/>
+<text x="637" y="174" font-size="22" font-weight="800" fill="#007364" text-anchor="middle">8</text>
+<text x="637" y="392" font-size="20" font-weight="700" fill="#172f43" text-anchor="middle">C</text>
+<path d="M487 369 L667 369" stroke="#476177" stroke-width="2" fill="none"/>
+</g>
+</svg>
