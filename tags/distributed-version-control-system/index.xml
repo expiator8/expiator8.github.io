@@ -6,10 +6,10 @@
         <description>Recent content in Distributed Version Control System on juhyeong 정리 블로그</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Tue, 27 Aug 2024 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/distributed-version-control-system/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 27 Aug 2022 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/distributed-version-control-system/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>git pull 에러 - error: Your local changes to the following files would be overwritten by merge</title>
         <link>http://localhost:1313/p/git-pull-%EC%97%90%EB%9F%AC-error-your-local-changes-to-the-following-files-would-be-overwritten-by-merge/</link>
-        <pubDate>Tue, 27 Aug 2024 00:00:00 +0000</pubDate>
+        <pubDate>Sat, 27 Aug 2022 00:00:00 +0000</pubDate>
         
         <guid>http://localhost:1313/p/git-pull-%EC%97%90%EB%9F%AC-error-your-local-changes-to-the-following-files-would-be-overwritten-by-merge/</guid>
         <description>&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -30,7 +30,7 @@
         <item>
         <title>git push 에러 - error: src refspec master does not match any. error: failed to push some refs to &#39;ssh://xxxxx.com/project.git&#39;</title>
         <link>http://localhost:1313/p/git-push-%EC%97%90%EB%9F%AC-error-src-refspec-master-does-not-match-any.-error-failed-to-push-some-refs-to-ssh/xxxxx.com/project.git/</link>
-        <pubDate>Tue, 27 Aug 2024 00:00:00 +0000</pubDate>
+        <pubDate>Sat, 27 Aug 2022 00:00:00 +0000</pubDate>
         
         <guid>http://localhost:1313/p/git-push-%EC%97%90%EB%9F%AC-error-src-refspec-master-does-not-match-any.-error-failed-to-push-some-refs-to-ssh/xxxxx.com/project.git/</guid>
         <description>&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -47,7 +47,7 @@
         <item>
         <title>Git 명령어 간단 정리</title>
         <link>http://localhost:1313/p/git-%EB%AA%85%EB%A0%B9%EC%96%B4-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC/</link>
-        <pubDate>Tue, 27 Aug 2024 00:00:00 +0000</pubDate>
+        <pubDate>Sat, 27 Aug 2022 00:00:00 +0000</pubDate>
         
         <guid>http://localhost:1313/p/git-%EB%AA%85%EB%A0%B9%EC%96%B4-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC/</guid>
         <description>&lt;h2 id=&#34;git-명령어-간단-정리&#34;&gt;Git 명령어 간단 정리

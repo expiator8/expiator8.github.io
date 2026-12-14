@@ -6,10 +6,10 @@
         <description>Recent content in Thread on juhyeong&#39;s blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Mon, 09 Sep 2024 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/categories/thread/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 11 Sep 2022 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/categories/thread/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>Celery와 Thread를 활용한 비동기&amp;병렬 작업(feat. FastAPI)</title>
         <link>http://localhost:1313/p/celery%EC%99%80-thread%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EB%B9%84%EB%8F%99%EA%B8%B0%EB%B3%91%EB%A0%AC-%EC%9E%91%EC%97%85feat.-fastapi/</link>
-        <pubDate>Mon, 09 Sep 2024 00:00:00 +0000</pubDate>
+        <pubDate>Sun, 11 Sep 2022 00:00:00 +0000</pubDate>
         
         <guid>http://localhost:1313/p/celery%EC%99%80-thread%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EB%B9%84%EB%8F%99%EA%B8%B0%EB%B3%91%EB%A0%AC-%EC%9E%91%EC%97%85feat.-fastapi/</guid>
         <description>&lt;h2 id=&#34;목표-시나리오&#34;&gt;목표 시나리오

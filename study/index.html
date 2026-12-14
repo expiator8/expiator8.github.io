@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="로그 한 줄부터 예매 시스템까지, 작은 예제로 설계 결정을 검증한 40편의 기록입니다.">
+<title>백엔드 설계 실험 노트</title>
+
+<link rel='canonical' href='https://expiator8.github.io/study/'>
+
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="백엔드 설계 실험 노트">
+<meta property='og:description' content="로그 한 줄부터 예매 시스템까지, 작은 예제로 설계 결정을 검증한 40편의 기록입니다.">
+<meta property='og:url' content='https://expiator8.github.io/study/'>
+<meta property='og:site_name' content='Markdown 파일 정리하기'>
+<meta property='og:type' content='website'>
+<meta name="twitter:title" content="백엔드 설계 실험 노트">
+<meta name="twitter:description" content="로그 한 줄부터 예매 시스템까지, 작은 예제로 설계 결정을 검증한 40편의 기록입니다.">
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    <link rel="stylesheet" href="/scss/reading-notes.css">
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "dark");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+
+
+            <figure class="site-avatar">
+                <a href="/">
+
+
+
+
+
+                        <img src="/img/avatar_hu7498518043194513332.png" width="300"
+                            height="228" class="site-logo" loading="lazy" alt="Avatar">
+
+
+                </a>
+
+            </figure>
+
+
+
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Markdown 파일 정리하기</a></h1>
+            <h2 class="site-description">Markdown 파일 정리하기!</h2>
+        </div>
+    </header><ol class="menu-social">
+
+                <li>
+                    <a
+                        href='https://github.com/expiator8'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+
+                    </a>
+                </li>
+
+        </ol><ol class="menu" id="main-menu">
+
+
+
+        <li >
+            <a href='/archives/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+
+                <span>Archives</span>
+            </a>
+        </li>
+
+
+        <li >
+            <a href='/search/' >
+
+
+
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+
+                <span>Search</span>
+            </a>
+        </li>
+
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+
+
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">주제별 목차</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents"><ol>
+<li><a href="#part-1">로그와 장애 분석</a></li>
+<li><a href="#part-2">트래픽과 서비스 운영</a></li>
+<li><a href="#part-3">캐시와 분산 저장소</a></li>
+<li><a href="#part-4">비동기 처리와 데이터 수집</a></li>
+<li><a href="#part-5">서비스별 설계 실험</a></li>
+<li><a href="#part-6">검색과 데이터 모델링</a></li>
+<li><a href="#part-7">예매 시스템 종합 실습</a></li>
+</ol></nav>
+        </div>
+    </section>
+
+
+
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+<header class="article-header">
+<div class="article-details">
+    <div class="article-title-wrapper">
+        <h1 class="article-title">백엔드 설계 실험 노트</h1>
+        <h3 class="article-subtitle">7가지 주제 · Python 실험 40편</h3>
+    </div>
+</div>
+</header>
+<div class="article-content reading-notes study-index">
+<p>빈 좌석을 두 사람이 동시에 고르면 어떤 요청이 성공할까? 같은 로그를 두 번 받으면 알림도 두 번 울릴까? 설계가 어긋나는 순간을 작은 입력으로 재현했습니다. 각 글에는 직접 실행할 수 있는 Python 코드와 결과를 실었습니다. 트래픽과 처리 시간은 설계안을 비교하기 위해 가정한 값입니다.</p>
+<nav class="study-nav" aria-label="주제별 바로가기"><a href="#part-1">로그와 장애 분석</a>
+<a href="#part-2">트래픽과 서비스 운영</a>
+<a href="#part-3">캐시와 분산 저장소</a>
+<a href="#part-4">비동기 처리와 데이터 수집</a>
+<a href="#part-5">서비스별 설계 실험</a>
+<a href="#part-6">검색과 데이터 모델링</a>
+<a href="#part-7">예매 시스템 종합 실습</a></nav>
+<p>한 서비스를 따라가려면 <a href="#part-7">예매 시스템 실습 네 편</a>부터 읽어 보세요.</p>
+<section id="part-1"><h2><small>01</small>로그와 장애 분석</h2><ol>
+<li><a href="/p/short-link-events/"><span>01</span><b>단축 주소가 열리지 않을 때 어떤 로그가 필요할까?</b><small>똑같은 404 응답을 남긴 두 요청을 구분하고, 만료 시각과 조회 결과가 빠졌을 때 잃는 정보를 비교했습니다.</small></a></li>
+<li><a href="/p/one-exception-one-trace/"><span>02</span><b>예외 하나가 오류 로그 세 줄이 된 이유</b><small>저장소에서 발생한 실패가 세 계층으로 전파될 때 스택을 남길 위치와 재시도 기록을 구분했습니다.</small></a></li>
+<li><a href="/p/logback-profile-check/"><span>03</span><b>로컬에서는 보이던 로그가 운영 파일에서 사라진다면</b><small>로거 수준과 출력 대상의 필터를 따로 바꾸며 어느 단계에서 이벤트가 걸러지는지 추적했습니다.</small></a></li>
+<li><a href="/p/log-ingestion-replay/"><span>04</span><b>로그 수집기를 재시작했더니 어제 오류가 다시 들어왔다</b><small>파일 두 개를 합치고 일부를 재전송해 Elasticsearch 문서 ID로 어떤 값을 쓸지 비교했습니다.</small></a></li>
+<li><a href="/p/kibana-time-window/"><span>05</span><b>자정 직전의 오류가 오늘 검색에서 사라진 이유</b><small>발생 시각과 수집 시각을 따로 두고 Kibana에서 어떤 시간 범위로 장애를 찾아야 할지 정리했습니다.</small></a></li>
+<li><a href="/p/alert-window-policy/"><span>06</span><b>오류 열 건이 울렸을 때 실제로 몇 명이 실패했을까?</b><small>로그 레벨, 요청 실패율, 연속 관측 조건을 조합해 경보를 보낼 시점을 비교했습니다.</small></a></li>
+</ol></section>
+<section id="part-2"><h2><small>02</small>트래픽과 서비스 운영</h2><ol>
+<li><a href="/p/opening-minute-capacity/"><span>07</span><b>하루 86만 건으로는 개장 첫 1분을 설명할 수 없다</b><small>하루 평균 처리량으로 잡은 서버 수를 개장 직후의 대기 시간과 비교했습니다.</small></a></li>
+<li><a href="/p/load-balancer-work/"><span>08</span><b>요청은 세 건씩 나눴는데 왜 한 서버만 바쁠까?</b><small>처리 시간이 다른 여섯 작업을 두 서버에 배정하며 라운드 로빈의 한계를 살폈습니다.</small></a></li>
+<li><a href="/p/cdn-region-switch/"><span>09</span><b>리전을 바꿨는데 이전 포스터가 계속 보인다면</b><small>DNS 응답과 CDN 객체에 서로 다른 유효 시간을 주고 리전 전환 뒤 어떤 사본이 보이는지 추적했습니다.</small></a></li>
+<li><a href="/p/rate-limit-boundary/"><span>10</span><b>분당 세 번인데 2초 동안 여섯 번이 통과했다</b><small>고정 구간, 이동 구간, 토큰 버킷에 같은 요청을 넣어 허용한 호출 수를 비교했습니다.</small></a></li>
+<li><a href="/p/gateway-time-budget/"><span>11</span><b>추천 목록 하나가 늦어져도 상품 페이지를 열려면</b><small>세 서비스에 응답 시간 예산을 나누고 선택 기능을 기다릴 때와 생략할 때의 차이를 계산했습니다.</small></a></li>
+<li><a href="/p/config-revision-watch/"><span>12</span><b>실행 중 설정을 바꿀 때 알림 두 개가 뒤집힌다면</b><small>설정 변경 알림의 역전과 누락을 재현하고 마지막으로 검증한 버전을 복구 기준으로 삼았습니다.</small></a></li>
+</ol></section>
+<section id="part-3"><h2><small>03</small>캐시와 분산 저장소</h2><ol>
+<li><a href="/p/lru-scan-pollution/"><span>13</span><b>야간 배치가 끝난 뒤 인기 상품 조회가 느려진 이유</b><small>최근 사용 순으로 세 칸을 관리하는 캐시에 일회성 조회를 섞고 인기 키가 사라지는 순서를 따라갔습니다.</small></a></li>
+<li><a href="/p/cache-refill-race/"><span>14</span><b>캐시를 지운 직후 옛 가격이 되살아났다</b><small>읽기와 쓰기 순서를 엇갈리게 실행해 캐시 삭제만으로 막지 못하는 오래된 값의 재삽입을 재현했습니다.</small></a></li>
+<li><a href="/p/hash-ring-rebalance/"><span>15</span><b>캐시 서버 한 대를 늘리면 몇 개의 키가 이사할까?</b><small>열두 키의 위치를 나머지 연산과 해시 링으로 각각 계산하고 새 서버가 떠안는 구간을 비교했습니다.</small></a></li>
+<li><a href="/p/quorum-overlap/"><span>16</span><b>복제본 세 개 중 두 개만 읽으면 최신 값일까?</b><small>쓰기에 응답한 노드와 읽기에 응답할 노드의 조합을 열거해 정족수의 보장 범위를 확인했습니다.</small></a></li>
+<li><a href="/p/replica-range-repair/"><span>17</span><b>복제본에서 한 블록만 달라졌을 때 차이가 난 구간 찾기</b><small>머클 트리의 상위 해시부터 비교해 한 블록만 바뀐 사본을 찾고 모든 블록이 바뀌는 경우와 비교했습니다.</small></a></li>
+<li><a href="/p/distributed-id-clock/"><span>18</span><b>같은 밀리초에 발급한 주문 번호가 겹치지 않으려면</b><small>시간·작업자·순번에 비트를 나눠 주고 순번 소진과 시계 역행을 재현했습니다.</small></a></li>
+</ol></section>
+<section id="part-4"><h2><small>04</small>비동기 처리와 데이터 수집</h2><ol>
+<li><a href="/p/notification-delivery-key/"><span>19</span><b>한 주문의 푸시와 이메일을 둘 다 보내면서 중복만 막기</b><small>같은 이벤트를 세 경로로 전달해 중복 제거 키를 어느 단위로 만들어야 하는지 확인했습니다.</small></a></li>
+<li><a href="/p/stream-watermark-delay/"><span>20</span><b>광고 클릭 창을 닫지 못하게 붙잡는 파티션 찾기</b><small>두 입력의 이벤트 시각 차이가 1분 집계의 종료 시점에 미치는 영향을 계산했습니다.</small></a></li>
+<li><a href="/p/ad-campaign-budget/"><span>21</span><b>광고 입찰이 동시에 끝나면 예산은 언제 차감할까?</b><small>낙찰과 노출 확인 사이에 들어온 새 입찰이 예산을 초과하는 상황을 예약 금액으로 제어했습니다.</small></a></li>
+<li><a href="/p/metric-label-budget/"><span>22</span><b>Grafana 그래프 하나에 요청 번호를 붙이지 않은 이유</b><small>Prometheus 지표에 남길 레이블을 바꾸고 같은 1,200건에서 만들어지는 시계열 개수를 셌습니다.</small></a></li>
+<li><a href="/p/video-ready-state/"><span>23</span><b>영상 업로드가 끝나도 재생 버튼을 바로 켜지 않는 이유</b><small>YouTube 형태의 업로드 흐름을 작업 그래프로 나누고 저화질부터 공개할 수 있는 시점을 계산했습니다.</small></a></li>
+<li><a href="/p/drive-block-boundaries/"><span>24</span><b>파일 맨 앞에 한 글자를 넣었는데 왜 전부 다시 올릴까?</b><small>고정 길이로 자른 블록과 내용에 따라 자른 블록의 재사용 가능량을 비교했습니다.</small></a></li>
+</ol></section>
+<section id="part-5"><h2><small>05</small>서비스별 설계 실험</h2><ol>
+<li><a href="/p/feed-fanout-threshold/"><span>25</span><b>팔로워가 많은 계정의 글은 언제 피드에 넣을까?</b><small>Twitter 형태의 피드에서 발행할 때 복사하는 비용과 읽을 때 합치는 비용을 계정별로 계산했습니다.</small></a></li>
+<li><a href="/p/chat-device-cursor/"><span>26</span><b>휴대폰에서 읽은 메시지가 태블릿에는 없는 이유</b><small>WhatsApp 형태의 다중 기기 동기화에서 전달 위치와 읽음 위치를 따로 관리했습니다.</small></a></li>
+<li><a href="/p/mutual-match-race/"><span>27</span><b>서로 동시에 좋아요를 눌렀는데 매칭이 사라졌다</b><small>두 사용자가 서로의 반응을 읽고 저장하는 여섯 순서를 나열해 누락과 중복이 생기는 조건을 찾았습니다.</small></a></li>
+<li><a href="/p/ride-cell-edge/"><span>28</span><b>바로 옆의 기사가 배차 후보에서 빠지는 위치</b><small>Uber 형태의 근거리 탐색에서 같은 격자만 조회했을 때의 누락과 주변 격자를 조회한 뒤의 오차를 비교했습니다.</small></a></li>
+<li><a href="/p/contest-score-replay/"><span>29</span><b>채점 결과가 거꾸로 도착하면 순위도 달라질까?</b><small>온라인 코딩 대회의 제출 시각과 채점 완료 시각을 나눠 동점 처리와 재채점을 검증했습니다.</small></a></li>
+<li><a href="/p/worker-priority-aging/"><span>30</span><b>급한 작업부터 꺼내면 오래된 작업은 언제 끝날까?</b><small>우선순위 큐에 같은 간격으로 긴급 작업을 넣고 대기 시간에 따라 순위를 올리는 정책을 비교했습니다.</small></a></li>
+</ol></section>
+<section id="part-6"><h2><small>06</small>검색과 데이터 모델링</h2><ol>
+<li><a href="/p/short-code-space/"><span>31</span><b>짧은 주소 네 글자는 언제 부족해질까?</b><small>Base62로 만든 주소의 수용량과 임의 문자열을 뽑을 때 생기는 충돌을 따로 계산했습니다.</small></a></li>
+<li><a href="/p/document-frontier/"><span>32</span><b>문서 한 곳의 수집 지연이 다른 자료까지 막을 때</b><small>세 출처의 문서를 읽는 모형에서 한 줄로 선 큐와 출처별로 나눈 큐의 작업 시각을 비교했습니다.</small></a></li>
+<li><a href="/p/suggest-prefix-cache/"><span>33</span><b>‘도서’까지 입력했을 때 무엇을 미리 계산해 둘까?</b><small>트라이의 접두어별 추천 후보를 두 개씩 저장한 뒤 검색량이 바뀌었을 때 갱신 범위를 확인했습니다.</small></a></li>
+<li><a href="/p/search-postings/"><span>34</span><b>두 단어가 모두 있는 문서와 문구가 일치하는 문서</b><small>공백으로 나눈 작은 역색인에 단어 위치를 더해 구문 검색의 결과가 달라지는 이유를 확인했습니다.</small></a></li>
+<li><a href="/p/catalog-read-model/"><span>35</span><b>책 제목을 한 번 고쳤는데 세 화면에 옛 제목이 남았다</b><small>정규화한 원본과 대출 목록에 복사해 둔 제목을 비교하며 어떤 값을 언제 갱신할지 결정했습니다.</small></a></li>
+<li><a href="/p/library-return-outbox/"><span>36</span><b>도서 반납은 됐는데 예약자 알림이 사라진 틈</b><small>SQLite에서 반납 직후 오류를 일으키고 상태 변경과 발송할 일을 한 트랜잭션으로 묶어 복구 경로를 확인했습니다.</small></a></li>
+</ol></section>
+<section id="part-7"><h2><small>07</small>예매 시스템 종합 실습</h2><ol>
+<li><a href="/p/seat-hold-race/"><span>37</span><b>좌석은 한 개인데 왜 두 사람 모두 성공했을까?</b><small>같은 좌석을 두 연결에서 100번씩 선점해 보고, 5분 뒤 도착한 확정 요청까지 검사했습니다.</small></a></li>
+<li><a href="/p/seat-map-recovery/"><span>38</span><b>연결이 끊긴 좌석표는 어떻게 최신 상태를 되찾을까?</b><small>좌석 변경 알림을 중복시키거나 순서를 뒤집고, 마지막 한 건이 사라진 경우까지 재현했습니다.</small></a></li>
+<li><a href="/p/booking-log-trace/"><span>39</span><b>결제 응답이 끊긴 뒤, 로그 일곱 줄로 어디까지 알 수 있을까?</b><small>가상의 예매 문의를 요청 번호, 선점 번호, 좌석 순으로 추적하고 같은 오류가 두 번 울리는 이유를 살폈습니다.</small></a></li>
+<li><a href="/p/popular-shows-window/"><span>40</span><b>1분마다 1위를 저장했더니 가장 인기 있는 공연이 사라졌다</b><small>클릭 18건으로 인기 순위를 계산하고, 중복 전송과 집계 마감 5초 뒤에 도착한 이벤트가 결과에 미치는 영향을 확인했습니다.</small></a></li>
+</ol></section>
+</div>
+</article>
+<footer class="site-footer">
+    <section class="copyright">
+        &copy;
+
+        2026 Markdown 파일 정리하기
+    </section>
+
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+
+    <div class="pswp__bg"></div>
+
+
+    <div class="pswp__scroll-wrap">
+
+
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link
+                rel="stylesheet"
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+
+                >
+            </script><script type="text/javascript" src="/ts/main.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

@@ -6,10 +6,10 @@
         <description>Recent content in Thread on Markdown 파일 정리하기</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Wed, 11 Dec 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://expiator8.github.io/tags/thread/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 11 Dec 2022 00:00:00 +0000</lastBuildDate><atom:link href="https://expiator8.github.io/tags/thread/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>스레드, 프로세스, 동시성과 병렬성</title>
         <link>https://expiator8.github.io/p/%EC%8A%A4%EB%A0%88%EB%93%9C-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%8F%99%EC%8B%9C%EC%84%B1%EA%B3%BC-%EB%B3%91%EB%A0%AC%EC%84%B1/</link>
-        <pubDate>Wed, 11 Dec 2024 00:00:00 +0000</pubDate>
+        <pubDate>Sun, 11 Dec 2022 00:00:00 +0000</pubDate>
         
         <guid>https://expiator8.github.io/p/%EC%8A%A4%EB%A0%88%EB%93%9C-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%8F%99%EC%8B%9C%EC%84%B1%EA%B3%BC-%EB%B3%91%EB%A0%AC%EC%84%B1/</guid>
         <description>&lt;h2 id=&#34;cpu&#34;&gt;CPU
@@ -646,7 +646,7 @@ cost-effective(비용 효율)&lt;/p&gt;
         <item>
         <title>Celery와 Thread를 활용한 비동기 작업(feat. FastAPI)</title>
         <link>https://expiator8.github.io/p/celery%EC%99%80-thread%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EB%B9%84%EB%8F%99%EA%B8%B0-%EC%9E%91%EC%97%85feat.-fastapi/</link>
-        <pubDate>Fri, 15 Nov 2024 00:00:00 +0000</pubDate>
+        <pubDate>Tue, 15 Nov 2022 00:00:00 +0000</pubDate>
         
         <guid>https://expiator8.github.io/p/celery%EC%99%80-thread%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EB%B9%84%EB%8F%99%EA%B8%B0-%EC%9E%91%EC%97%85feat.-fastapi/</guid>
         <description>&lt;h2 id=&#34;목표-시나리오&#34;&gt;목표 시나리오
@@ -1557,7 +1557,7 @@ prefork | eventlet | gevent | solo | processes | threads | custom&lt;/p&gt;
         <item>
         <title>동기와 비동기</title>
         <link>https://expiator8.github.io/p/%EB%8F%99%EA%B8%B0%EC%99%80-%EB%B9%84%EB%8F%99%EA%B8%B0/</link>
-        <pubDate>Wed, 13 Nov 2024 00:00:00 +0000</pubDate>
+        <pubDate>Sun, 13 Nov 2022 00:00:00 +0000</pubDate>
         
         <guid>https://expiator8.github.io/p/%EB%8F%99%EA%B8%B0%EC%99%80-%EB%B9%84%EB%8F%99%EA%B8%B0/</guid>
         <description>&lt;h2 id=&#34;목표&#34;&gt;목표
